@@ -1,4 +1,5 @@
 import { EVENTS_DATA, EVENTS_BY_SLUG } from './event-data.js';
+import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -54,10 +55,10 @@ function renderEventDetail() {
   const event = (requestedSlug && EVENTS_BY_SLUG[requestedSlug]) || EVENTS_DATA[0];
   if (!event) return;
 
-  document.title = `${event.title} | Wonderful Indonesia — East Asia & Oceania`;
+  document.title = `${t(event.title)} | ${t('Wonderful Indonesia — East Asia & Oceania')}`;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && event.overview[0]) {
-    metaDesc.setAttribute('content', event.overview[0]);
+    metaDesc.setAttribute('content', t(event.overview[0]));
   }
 
   // Hero Banner
@@ -69,7 +70,7 @@ function renderEventDetail() {
 
   // Title
   const titleEl = document.getElementById('event-title');
-  if (titleEl) titleEl.textContent = event.title;
+  if (titleEl) titleEl.textContent = t(event.title);
 
   // Main Narrative + Event Information Bullet List
   const contentEl = document.getElementById('event-content');
@@ -78,13 +79,13 @@ function renderEventDetail() {
 
     for (const para of event.overview) {
       const p = document.createElement('p');
-      p.textContent = para;
+      p.textContent = t(para);
       frag.append(p);
     }
 
     const infoHeading = document.createElement('p');
     infoHeading.className = 'event-detail-info-heading';
-    infoHeading.textContent = 'Event Information:';
+    infoHeading.textContent = t('Event Information:');
     frag.append(infoHeading);
 
     const ul = document.createElement('ul');
@@ -92,15 +93,15 @@ function renderEventDetail() {
     for (const item of event.infoList) {
       const li = document.createElement('li');
       const strong = document.createElement('strong');
-      strong.textContent = `${item.label}: `;
-      li.append(strong, document.createTextNode(item.value));
+      strong.textContent = `${t(`${item.label}:`)} `;
+      li.append(strong, document.createTextNode(t(item.value)));
       ul.append(li);
     }
     frag.append(ul);
 
     if (event.closingNote) {
       const closing = document.createElement('p');
-      closing.textContent = event.closingNote;
+      closing.textContent = t(event.closingNote);
       frag.append(closing);
     }
 
@@ -111,19 +112,19 @@ function renderEventDetail() {
   const metaCategory = document.getElementById('event-meta-category');
   const metaOrganizer = document.getElementById('event-meta-organizer');
   const metaLocation = document.getElementById('event-meta-location');
-  if (metaCategory) metaCategory.textContent = event.category;
-  if (metaOrganizer) metaOrganizer.textContent = event.organizer;
-  if (metaLocation) metaLocation.textContent = event.location;
+  if (metaCategory) metaCategory.textContent = t(event.category);
+  if (metaOrganizer) metaOrganizer.textContent = t(event.organizer);
+  if (metaLocation) metaLocation.textContent = t(event.location);
 
   // Venue & Google Maps Embed
   const venueEl = document.getElementById('event-venue');
   const gmapsLink = document.getElementById('event-gmaps-link');
   const mapIframe = document.getElementById('event-map-iframe');
-  if (venueEl) venueEl.textContent = event.venue;
+  if (venueEl) venueEl.textContent = t(event.venue);
   if (gmapsLink) gmapsLink.href = event.mapsUrl;
   if (mapIframe) {
     mapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(event.mapQuery)}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
-    mapIframe.title = `Map of ${event.location}`;
+    mapIframe.title = `Map of ${t(event.location)}`;
   }
 
   // Right Sticky Sidebar
@@ -133,13 +134,13 @@ function renderEventDetail() {
   const sidebarCityName = document.getElementById('sidebar-city-name');
   const sidebarCalendarLink = document.getElementById('sidebar-calendar-link');
 
-  if (sidebarDate) sidebarDate.textContent = event.dateRange;
-  if (sidebarParticipation) sidebarParticipation.textContent = event.participation;
+  if (sidebarDate) sidebarDate.textContent = t(event.dateRange);
+  if (sidebarParticipation) sidebarParticipation.textContent = t(event.participation);
   if (sidebarCityImg) {
     sidebarCityImg.src = event.image;
     sidebarCityImg.alt = event.alt;
   }
-  if (sidebarCityName) sidebarCityName.textContent = event.city;
+  if (sidebarCityName) sidebarCityName.textContent = t(event.city);
   if (sidebarCalendarLink) {
     sidebarCalendarLink.href = `./?date=${event.calendarIso}#event-calendar`;
   }
@@ -160,7 +161,7 @@ function renderEventDetail() {
 
       const ribbon = document.createElement('span');
       ribbon.className = `poster-ribbon ${rel.categorySlug === 'bursa-pariwisata' ? 'poster-ribbon--bursa' : 'poster-ribbon--sales'}`;
-      ribbon.textContent = rel.category;
+      ribbon.textContent = t(rel.category);
 
       const frame = document.createElement('div');
       frame.className = 'poster-card-frame';
@@ -183,7 +184,7 @@ function renderEventDetail() {
       const link = document.createElement('a');
       link.className = 'card-link';
       link.href = `event-detail?slug=${rel.slug}`;
-      link.textContent = rel.title;
+      link.textContent = t(rel.title);
       h3.append(link);
 
       const meta = document.createElement('ul');
@@ -191,12 +192,12 @@ function renderEventDetail() {
 
       const liDate = document.createElement('li');
       const dateSpan = document.createElement('span');
-      dateSpan.textContent = rel.shortDate;
+      dateSpan.textContent = t(rel.shortDate);
       liDate.append(createCalendarSvg(), dateSpan);
 
       const liLoc = document.createElement('li');
       const locSpan = document.createElement('span');
-      locSpan.textContent = rel.location;
+      locSpan.textContent = t(rel.location);
       liLoc.append(createPinSvg(), locSpan);
 
       meta.append(liDate, liLoc);
@@ -209,5 +210,7 @@ function renderEventDetail() {
     relatedGrid.replaceChildren(frag);
   }
 }
+
+window.addEventListener('wi:langchange', renderEventDetail);
 
 renderEventDetail();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Events — Wonderful Indonesia East Asia &amp; Oceania</title>
-  <meta name="description" content="Explore all upcoming Wonderful Indonesia Sales Mission and Bursa Pariwisata events across East Asia and Oceania in 2027.">
+  <meta name="description" content="Explore all upcoming Wonderful Indonesia Sales Mission and International Exhibition events across East Asia and Oceania in 2027.">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,9 +53,9 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="event" aria-current="page">Events</a></li>
-          <li><a href="./#explore-archipelago">Experience</a></li>
-          <li><a href="./#news-updates">News</a></li>
-          <li><a href="./#about-region">About</a></li>
+          <li><a href="experience">Experience</a></li>
+          <li><a href="news">News</a></li>
+          <li><a href="about">About</a></li>
         </ul>
       </nav>
 
@@ -96,8 +96,134 @@
   </header>
 
   <main id="main-content">
+    <!-- Top Market Flag Filter Banner -->
+    <section class="section region-section events-market-banner" aria-labelledby="events-heading">
+      <img
+        class="region-map-watermark"
+        src="assets/images/focus-region-map.svg"
+        alt=""
+        width="1024"
+        height="944"
+        aria-hidden="true"
+      >
+
+      <div class="container">
+        <header class="section-header section-header--center">
+          <p class="eyebrow eyebrow--centered">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>FEATURED EVENTS</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <h1 id="events-heading">Upcoming Activities</h1>
+          <p class="section-subtitle">Be part of our exciting Sales Mission and International Exhibition events across East Asia and Oceania. Select a market below to filter activities.</p>
+        </header>
+
+        <ul class="markets-grid" id="event-market-filters" aria-label="Filter events by target market">
+          <!-- China -->
+          <li>
+            <button class="market-card" type="button" data-market-filter="china" data-market-label="China" aria-pressed="false">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#de2910"/>
+                <polygon points="8.5,5 9.6,8.2 13,8.2 10.2,10.2 11.3,13.4 8.5,11.4 5.7,13.4 6.8,10.2 4,8.2 7.4,8.2" fill="#ffde00"/>
+                <circle cx="15.2" cy="4.5" r="1.1" fill="#ffde00"/>
+                <circle cx="17.4" cy="7.2" r="1.1" fill="#ffde00"/>
+                <circle cx="17.2" cy="10.6" r="1.1" fill="#ffde00"/>
+                <circle cx="15" cy="13.2" r="1.1" fill="#ffde00"/>
+              </svg>
+              <span class="market-name">China</span>
+            </button>
+          </li>
+
+          <!-- Japan -->
+          <li>
+            <button class="market-card" type="button" data-market-filter="japan" data-market-label="Japan" aria-pressed="false">
+              <svg class="flag-icon flag-icon--bordered" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="35" height="25" rx="4.5" fill="#ffffff" stroke="#e2e8f0"/>
+                <circle cx="18" cy="13" r="5.6" fill="#bc002d"/>
+              </svg>
+              <span class="market-name">Japan</span>
+            </button>
+          </li>
+
+          <!-- S. Korea -->
+          <li>
+            <button class="market-card" type="button" data-market-filter="korea" data-market-label="South Korea" aria-pressed="false">
+              <svg class="flag-icon flag-icon--bordered" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="35" height="25" rx="4.5" fill="#ffffff" stroke="#e2e8f0"/>
+                <path d="M13.2 13A4.8 4.8 0 0 1 22.8 13Z" fill="#cd2e3a"/>
+                <path d="M13.2 13A4.8 4.8 0 0 0 22.8 13Z" fill="#0047a0"/>
+                <circle cx="15.6" cy="13" r="2.4" fill="#cd2e3a"/>
+                <circle cx="20.4" cy="13" r="2.4" fill="#0047a0"/>
+                <g stroke="#111827" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M8.5 7.5L11 5M9.8 8.8L12.3 6.3"/>
+                  <path d="M25 5L27.5 7.5M23.7 6.3L26.2 8.8"/>
+                  <path d="M8.5 18.5L11 21M9.8 17.2L12.3 19.7"/>
+                  <path d="M25 21L27.5 18.5M23.7 19.7L26.2 17.2"/>
+                </g>
+              </svg>
+              <span class="market-name">S. Korea</span>
+            </button>
+          </li>
+
+          <!-- Australia -->
+          <li>
+            <button class="market-card" type="button" data-market-filter="australia" data-market-label="Australia" aria-pressed="false">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#012169"/>
+                <path d="M2 2L17 12M17 2L2 12" stroke="#ffffff" stroke-width="2.2"/>
+                <path d="M2 2L17 12M17 2L2 12" stroke="#c8102e" stroke-width="1.1"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#ffffff" stroke-width="3.2"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#c8102e" stroke-width="1.8"/>
+                <circle cx="9.5" cy="19.5" r="2.2" fill="#ffffff"/>
+                <circle cx="27" cy="6" r="1.2" fill="#ffffff"/>
+                <circle cx="23.5" cy="11" r="1.2" fill="#ffffff"/>
+                <circle cx="30.5" cy="10.5" r="1.2" fill="#ffffff"/>
+                <circle cx="27" cy="19.5" r="1.3" fill="#ffffff"/>
+                <circle cx="29" cy="14.5" r="0.8" fill="#ffffff"/>
+              </svg>
+              <span class="market-name">Australia</span>
+            </button>
+          </li>
+
+          <!-- Taiwan -->
+          <li>
+            <button class="market-card" type="button" data-market-filter="taiwan" data-market-label="Taiwan" aria-pressed="false">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#fe0000"/>
+                <path d="M5 0H18V13.5H0V5A5 5 0 0 1 5 0Z" fill="#000095"/>
+                <circle cx="9.2" cy="6.8" r="3.2" fill="#ffffff"/>
+                <circle cx="9.2" cy="6.8" r="2.1" fill="#000095"/>
+                <circle cx="9.2" cy="6.8" r="1.5" fill="#ffffff"/>
+              </svg>
+              <span class="market-name">Taiwan</span>
+            </button>
+          </li>
+
+          <!-- More (New Zealand & Oceania) -->
+          <li>
+            <button class="market-card" type="button" data-market-filter="more" data-market-label="New Zealand &amp; Oceania" aria-pressed="false">
+              <span class="more-grid-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  <rect x="3" y="3" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="9.75" y="3" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="16.5" y="3" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="3" y="9.75" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="3" y="16.5" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="market-name">More</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Featured Events Directory -->
-    <section class="section events-section events-section--page" id="featured-events" aria-labelledby="events-heading">
+    <section class="section events-section events-section--page" id="featured-events" aria-label="Upcoming activities directory">
       <!-- Subtle Floral Batik Ornament Top-Right -->
       <svg class="batik-ornament events-ornament" viewBox="0 0 280 280" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.3">
@@ -110,27 +236,21 @@
       </svg>
 
       <div class="container">
-        <header class="section-header section-header--center">
-          <p class="eyebrow eyebrow--centered">
-            <span class="eyebrow-line" aria-hidden="true"></span>
-            <span>FEATURED EVENTS</span>
-            <span class="eyebrow-line" aria-hidden="true"></span>
-          </p>
-          <h1 id="events-heading">Upcoming Activities</h1>
-          <p class="section-subtitle">Be part of our exciting Sales Mission and Bursa Pariwisata events across East Asia and Oceania.</p>
-        </header>
-
         <div class="events-filter-bar" role="group" aria-label="Filter events by category" id="event-filters">
           <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All Events (12)</button>
-          <button class="filter-pill" type="button" data-filter="sales-mission" aria-pressed="false">Sales Mission (Misi Penjualan)</button>
-          <button class="filter-pill" type="button" data-filter="bursa-pariwisata" aria-pressed="false">Bursa Pariwisata (Pameran Internasional)</button>
+          <button class="filter-pill" type="button" data-filter="sales-mission" aria-pressed="false">Sales Mission</button>
+          <button class="filter-pill" type="button" data-filter="bursa-pariwisata" aria-pressed="false">International Exhibition</button>
+          <button class="filter-pill filter-pill--market-clear" type="button" id="event-market-clear" hidden aria-label="Clear market filter">
+            <span id="event-market-clear-label">Market: All</span>
+            <span aria-hidden="true">&times;</span>
+          </button>
         </div>
 
         <p class="visually-hidden" id="event-filter-status" aria-live="polite">Showing 12 upcoming activities.</p>
 
         <div class="events-grid" id="events-grid">
           <!-- Sales Mission 1: Tokyo -->
-          <article class="event-card" data-category="sales-mission">
+          <article class="event-card" data-category="sales-mission" data-markets="japan">
             <div class="media event-media">
               <img
                 src="assets/images/event-tokyo.jpg"
@@ -140,7 +260,7 @@
                 fetchpriority="high"
               >
               <div class="date-badge">
-                <span class="date-days">Maret</span>
+                <span class="date-days">March</span>
                 <span class="date-month">2027</span>
               </div>
             </div>
@@ -148,12 +268,12 @@
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Tokyo, Jepang</span>
+              <span>Tokyo, Japan</span>
             </p>
             <h3>
-              <a class="card-link" href="event-detail?slug=sales-mission-pasar-jepang">Sales Mission Pasar Jepang</a>
+              <a class="card-link" href="event-detail?slug=sales-mission-pasar-jepang">Japan Market Sales Mission</a>
             </h3>
-            <p class="event-desc">Kegiatan networking, menjalin kerjasama dengan mitra-mitra potensial &amp; mempertemukan sellers &amp; buyers. Kota pelaksanaan program ini memiliki potensi besar sebagai originasi wisatawan mancanegara ke Indonesia.</p>
+            <p class="event-desc">B2B networking and business matching connecting Indonesian tourism sellers with potential trade buyers in a high-potential outbound source market for Indonesia.</p>
             <footer class="event-card-footer">
               <span class="tag-pill">Sales Mission</span>
               <span class="circle-arrow" aria-hidden="true">
@@ -165,7 +285,7 @@
           </article>
 
           <!-- Sales Mission 2: Seoul -->
-          <article class="event-card" data-category="sales-mission">
+          <article class="event-card" data-category="sales-mission" data-markets="korea">
             <div class="media event-media">
               <img
                 src="assets/images/event-seoul.jpg"
@@ -175,7 +295,7 @@
                 fetchpriority="high"
               >
               <div class="date-badge">
-                <span class="date-days">Maret</span>
+                <span class="date-days">March</span>
                 <span class="date-month">2027</span>
               </div>
             </div>
@@ -183,12 +303,12 @@
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Seoul, Republik Korea</span>
+              <span>Seoul, South Korea</span>
             </p>
             <h3>
-              <a class="card-link" href="event-detail?slug=sales-mission-pasar-korea">Sales Mission Pasar Korea</a>
+              <a class="card-link" href="event-detail?slug=sales-mission-pasar-korea">South Korea Market Sales Mission</a>
             </h3>
-            <p class="event-desc">Kegiatan networking, menjalin kerjasama dengan mitra-mitra potensial &amp; mempertemukan sellers &amp; buyers. Kota pelaksanaan program ini memiliki potensi besar sebagai originasi wisatawan mancanegara ke Indonesia.</p>
+            <p class="event-desc">B2B networking and business matching connecting Indonesian tourism sellers with potential trade buyers in a high-potential outbound source market for Indonesia.</p>
             <footer class="event-card-footer">
               <span class="tag-pill">Sales Mission</span>
               <span class="circle-arrow" aria-hidden="true">
@@ -200,7 +320,7 @@
           </article>
 
           <!-- Sales Mission 3: Auckland & Melbourne -->
-          <article class="event-card" data-category="sales-mission">
+          <article class="event-card" data-category="sales-mission" data-markets="australia,more">
             <div class="media event-media">
               <img
                 src="assets/images/event-melbourne.jpg"
@@ -218,12 +338,12 @@
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Auckland, Selandia Baru &amp; Melbourne, Australia</span>
+              <span>Auckland, New Zealand &amp; Melbourne, Australia</span>
             </p>
             <h3>
-              <a class="card-link" href="event-detail?slug=sales-mission-pasar-australia-selandia-baru">Sales Mission Pasar Australia &amp; Selandia Baru</a>
+              <a class="card-link" href="event-detail?slug=sales-mission-pasar-australia-selandia-baru">Australia &amp; New Zealand Sales Mission</a>
             </h3>
-            <p class="event-desc">Auckland: 1 Apr / 6 Apr 2027 · Melbourne: 8 Apr / 9 Apr 2027. Kegiatan networking, menjalin kerjasama dengan mitra-mitra potensial &amp; mempertemukan sellers &amp; buyers.</p>
+            <p class="event-desc">Auckland: 1 Apr / 6 Apr 2027 · Melbourne: 8 Apr / 9 Apr 2027. Dual-city B2B networking and business matching connecting Indonesian sellers with Oceania trade buyers.</p>
             <footer class="event-card-footer">
               <span class="tag-pill">Sales Mission</span>
               <span class="circle-arrow" aria-hidden="true">
@@ -234,8 +354,8 @@
             </footer>
           </article>
 
-          <!-- Bursa Pariwisata 1: Auckland Travel Show -->
-          <article class="event-card" data-category="bursa-pariwisata">
+          <!-- International Exhibition 1: Auckland Travel Show -->
+          <article class="event-card" data-category="bursa-pariwisata" data-markets="more">
             <div class="media event-media">
               <img
                 src="assets/images/event-auckland.jpg"
@@ -253,14 +373,14 @@
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Auckland, Selandia Baru</span>
+              <span>Auckland, New Zealand</span>
             </p>
             <h3>
               <a class="card-link" href="event-detail?slug=auckland-travel-show">Auckland Travel Show</a>
             </h3>
-            <p class="event-desc">Bursa Pariwisata premium di Selandia Baru, dengan kehadiran lebih dari 60 destinasi unggulan global, <em>cruise lines &amp; airlines</em>.</p>
+            <p class="event-desc">New Zealand's premier travel exhibition featuring more than 60 global destinations, <em>cruise lines &amp; airlines</em>.</p>
             <footer class="event-card-footer">
-              <span class="tag-pill tag-pill--bursa">Bursa Pariwisata</span>
+              <span class="tag-pill tag-pill--bursa">International Exhibition</span>
               <span class="circle-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="14" height="14">
                   <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -270,7 +390,7 @@
           </article>
 
           <!-- Sales Mission 4: Shanghai -->
-          <article class="event-card" data-category="sales-mission">
+          <article class="event-card" data-category="sales-mission" data-markets="china">
             <div class="media event-media">
               <img
                 src="assets/images/event-shanghai.jpg"
@@ -280,7 +400,7 @@
                 loading="lazy"
               >
               <div class="date-badge">
-                <span class="date-days">Mei</span>
+                <span class="date-days">May</span>
                 <span class="date-month">2027</span>
               </div>
             </div>
@@ -288,12 +408,12 @@
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Shanghai, RRT</span>
+              <span>Shanghai, China</span>
             </p>
             <h3>
-              <a class="card-link" href="event-detail?slug=sales-mission-pasar-tiongkok-1">Sales Mission Pasar Tiongkok 1</a>
+              <a class="card-link" href="event-detail?slug=sales-mission-pasar-tiongkok-1">China Market Sales Mission 1</a>
             </h3>
-            <p class="event-desc">Kegiatan networking, menjalin kerjasama dengan mitra-mitra potensial &amp; mempertemukan sellers &amp; buyers. Kota pelaksanaan program ini memiliki potensi besar sebagai originasi wisatawan mancanegara ke Indonesia.</p>
+            <p class="event-desc">B2B networking and business matching connecting Indonesian tourism sellers with potential trade buyers in a high-potential outbound source market for Indonesia.</p>
             <footer class="event-card-footer">
               <span class="tag-pill">Sales Mission</span>
               <span class="circle-arrow" aria-hidden="true">
@@ -304,8 +424,8 @@
             </footer>
           </article>
 
-          <!-- Bursa Pariwisata 2: Seoul International Travel Fair (SITF) -->
-          <article class="event-card" data-category="bursa-pariwisata">
+          <!-- International Exhibition 2: Seoul International Travel Fair (SITF) -->
+          <article class="event-card" data-category="bursa-pariwisata" data-markets="korea">
             <div class="media event-media">
               <img
                 src="assets/images/event-seoul-sitf.jpg"
@@ -316,21 +436,21 @@
               >
               <div class="date-badge">
                 <span class="date-days">13–16</span>
-                <span class="date-month">Mei 2027</span>
+                <span class="date-month">May 2027</span>
               </div>
             </div>
             <p class="event-location">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Seoul, Republik Korea</span>
+              <span>Seoul, South Korea</span>
             </p>
             <h3>
               <a class="card-link" href="event-detail?slug=seoul-international-travel-fair-sitf">Seoul International Travel Fair (SITF)</a>
             </h3>
-            <p class="event-desc">Pameran pariwisata tahunan terbesar di Republik Korea (Korea Selatan), yang telah berlangsung sejak tahun 1986. Dihadiri oleh 40 negara dan 423 <em>stakeholder</em> pariwisata global.</p>
+            <p class="event-desc">South Korea's largest annual international travel fair since 1986, welcoming 40 countries and 423 global tourism <em>stakeholders</em>.</p>
             <footer class="event-card-footer">
-              <span class="tag-pill tag-pill--bursa">Bursa Pariwisata</span>
+              <span class="tag-pill tag-pill--bursa">International Exhibition</span>
               <span class="circle-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="14" height="14">
                   <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -339,8 +459,8 @@
             </footer>
           </article>
 
-          <!-- Bursa Pariwisata 3: DRT Show Shanghai -->
-          <article class="event-card" data-category="bursa-pariwisata">
+          <!-- International Exhibition 3: DRT Show Shanghai -->
+          <article class="event-card" data-category="bursa-pariwisata" data-markets="china">
             <div class="media event-media">
               <img
                 src="assets/images/event-shanghai-drt.jpg"
@@ -351,21 +471,21 @@
               >
               <div class="date-badge">
                 <span class="date-days">14–16</span>
-                <span class="date-month">Mei 2027</span>
+                <span class="date-month">May 2027</span>
               </div>
             </div>
             <p class="event-location">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Shanghai, RRT</span>
+              <span>Shanghai, China</span>
             </p>
             <h3>
               <a class="card-link" href="event-detail?slug=drt-show-shanghai">DRT Show Shanghai</a>
             </h3>
-            <p class="event-desc">Salah satu Bursa Pariwisata minat khusus segmen bahari (<em>Marine</em>) terbesar di Asia, yang juga diselenggarakan di beberapa negara lain seperti Malaysia, Indonesia, Hong Kong dan Filipina.</p>
+            <p class="event-desc">One of Asia's largest specialized <em>marine</em> and diving tourism exhibitions, held across major regional hubs including Malaysia, Indonesia, Hong Kong, and the Philippines.</p>
             <footer class="event-card-footer">
-              <span class="tag-pill tag-pill--bursa">Bursa Pariwisata</span>
+              <span class="tag-pill tag-pill--bursa">International Exhibition</span>
               <span class="circle-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="14" height="14">
                   <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -375,7 +495,7 @@
           </article>
 
           <!-- Sales Mission 5: Shenzhen & Chengdu -->
-          <article class="event-card" data-category="sales-mission">
+          <article class="event-card" data-category="sales-mission" data-markets="china">
             <div class="media event-media">
               <img
                 src="assets/images/event-shenzhen-chengdu.jpg"
@@ -385,7 +505,7 @@
                 loading="lazy"
               >
               <div class="date-badge">
-                <span class="date-days">Agu–Sep</span>
+                <span class="date-days">Aug–Sep</span>
                 <span class="date-month">2027</span>
               </div>
             </div>
@@ -393,12 +513,12 @@
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Shenzhen &amp; Chengdu, RRT</span>
+              <span>Shenzhen &amp; Chengdu, China</span>
             </p>
             <h3>
-              <a class="card-link" href="event-detail?slug=sales-mission-pasar-tiongkok-2">Sales Mission Pasar Tiongkok 2</a>
+              <a class="card-link" href="event-detail?slug=sales-mission-pasar-tiongkok-2">China Market Sales Mission 2</a>
             </h3>
-            <p class="event-desc">Kegiatan networking, menjalin kerjasama dengan mitra-mitra potensial &amp; mempertemukan sellers &amp; buyers. Kota-kota pelaksanaan program ini memiliki potensi besar sebagai originasi wisatawan mancanegara ke Indonesia.</p>
+            <p class="event-desc">Multi-city B2B networking and business matching connecting Indonesian tourism sellers with leading outbound buyers across high-potential source cities.</p>
             <footer class="event-card-footer">
               <span class="tag-pill">Sales Mission</span>
               <span class="circle-arrow" aria-hidden="true">
@@ -410,7 +530,7 @@
           </article>
 
           <!-- Sales Mission 6: Taipei -->
-          <article class="event-card" data-category="sales-mission">
+          <article class="event-card" data-category="sales-mission" data-markets="taiwan">
             <div class="media event-media">
               <img
                 src="assets/images/event-taipei.jpg"
@@ -431,9 +551,9 @@
               <span>Taipei, Taiwan</span>
             </p>
             <h3>
-              <a class="card-link" href="event-detail?slug=sales-mission-pasar-taiwan">Sales Mission Pasar Taiwan</a>
+              <a class="card-link" href="event-detail?slug=sales-mission-pasar-taiwan">Taiwan Market Sales Mission</a>
             </h3>
-            <p class="event-desc">Kegiatan networking, menjalin kerjasama dengan mitra-mitra potensial &amp; mempertemukan sellers &amp; buyers. Kota pelaksanaan program ini memiliki potensi besar sebagai originasi wisatawan mancanegara ke Indonesia.</p>
+            <p class="event-desc">B2B networking and business matching connecting Indonesian tourism sellers with potential trade buyers in a high-potential outbound source market for Indonesia.</p>
             <footer class="event-card-footer">
               <span class="tag-pill">Sales Mission</span>
               <span class="circle-arrow" aria-hidden="true">
@@ -445,7 +565,7 @@
           </article>
 
           <!-- Sales Mission 7: Sydney -->
-          <article class="event-card" data-category="sales-mission">
+          <article class="event-card" data-category="sales-mission" data-markets="australia">
             <div class="media event-media">
               <img
                 src="assets/images/event-sydney.jpg"
@@ -466,9 +586,9 @@
               <span>Sydney, Australia</span>
             </p>
             <h3>
-              <a class="card-link" href="event-detail?slug=sales-mission-pasar-australia-2">Sales Mission Pasar Australia 2</a>
+              <a class="card-link" href="event-detail?slug=sales-mission-pasar-australia-2">Australia Market Sales Mission 2</a>
             </h3>
-            <p class="event-desc">Kegiatan networking, menjalin kerjasama dengan mitra-mitra potensial &amp; mempertemukan sellers &amp; buyers. Kota pelaksanaan program ini memiliki potensi besar sebagai originasi wisatawan mancanegara ke Indonesia.</p>
+            <p class="event-desc">B2B networking and business matching connecting Indonesian tourism sellers with potential trade buyers in a high-potential outbound source market for Indonesia.</p>
             <footer class="event-card-footer">
               <span class="tag-pill">Sales Mission</span>
               <span class="circle-arrow" aria-hidden="true">
@@ -479,8 +599,8 @@
             </footer>
           </article>
 
-          <!-- Bursa Pariwisata 4: Tourism Expo Japan (TEJ) -->
-          <article class="event-card" data-category="bursa-pariwisata">
+          <!-- International Exhibition 4: Tourism Expo Japan (TEJ) -->
+          <article class="event-card" data-category="bursa-pariwisata" data-markets="japan">
             <div class="media event-media">
               <img
                 src="assets/images/event-tokyo-tej.jpg"
@@ -498,14 +618,14 @@
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
               </svg>
-              <span>Tokyo, Jepang</span>
+              <span>Tokyo, Japan</span>
             </p>
             <h3>
               <a class="card-link" href="event-detail?slug=tourism-expo-japan-tej">Tourism Expo Japan (TEJ)</a>
             </h3>
-            <p class="event-desc">Salah satu Pameran Pariwisata Internasional tahunan terbesar di Asia. Berlangsung sejak 2014, dan dihadiri oleh sekitar 74 negara dan 1.420 <em>stakeholder</em> pariwisata global.</p>
+            <p class="event-desc">One of Asia's largest annual international tourism exhibitions since 2014, uniting approximately 74 countries and 1,420 global tourism <em>stakeholders</em>.</p>
             <footer class="event-card-footer">
-              <span class="tag-pill tag-pill--bursa">Bursa Pariwisata</span>
+              <span class="tag-pill tag-pill--bursa">International Exhibition</span>
               <span class="circle-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="14" height="14">
                   <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -514,8 +634,8 @@
             </footer>
           </article>
 
-          <!-- Bursa Pariwisata 5: Luxperience -->
-          <article class="event-card" data-category="bursa-pariwisata">
+          <!-- International Exhibition 5: Luxperience -->
+          <article class="event-card" data-category="bursa-pariwisata" data-markets="australia">
             <div class="media event-media">
               <img
                 src="assets/images/event-sydney-luxperience.jpg"
@@ -526,7 +646,7 @@
               >
               <div class="date-badge">
                 <span class="date-days">12–14</span>
-                <span class="date-month">Okt 2027</span>
+                <span class="date-month">Oct 2027</span>
               </div>
             </div>
             <p class="event-location">
@@ -538,9 +658,9 @@
             <h3>
               <a class="card-link" href="event-detail?slug=luxperience">Luxperience</a>
             </h3>
-            <p class="event-desc">Bursa Pariwisata Premium tahunan yang berfokus pada wisata <em>luxury</em>.</p>
+            <p class="event-desc">An annual premier B2B international exhibition exclusively dedicated to bespoke <em>luxury</em> travel.</p>
             <footer class="event-card-footer">
-              <span class="tag-pill tag-pill--bursa">Bursa Pariwisata</span>
+              <span class="tag-pill tag-pill--bursa">International Exhibition</span>
               <span class="circle-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="14" height="14">
                   <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -548,6 +668,12 @@
               </span>
             </footer>
           </article>
+        </div>
+
+        <div class="events-empty-state" id="event-empty-state" hidden>
+          <p class="events-empty-title" id="event-empty-title">No activities match the selected filters.</p>
+          <p class="events-empty-desc">Try switching the category or clearing the selected market filter to explore all upcoming events.</p>
+          <button class="filter-pill is-active" type="button" id="event-reset-filters">Show All Events</button>
         </div>
       </div>
     </section>
@@ -581,9 +707,9 @@
           <h3>Quick Links</h3>
           <ul>
             <li><a href="event" aria-current="page">Events</a></li>
-            <li><a href="./#explore-archipelago">Experience</a></li>
-            <li><a href="./#news-updates">News</a></li>
-            <li><a href="./#about-region">About</a></li>
+            <li><a href="experience">Experience</a></li>
+            <li><a href="news">News</a></li>
+            <li><a href="about">About</a></li>
           </ul>
         </nav>
 
@@ -592,7 +718,7 @@
           <h3>Follow Us</h3>
           <ul class="social-list">
             <li>
-              <a href="https://www.instagram.com" aria-label="Follow Wonderful Indonesia on Instagram" rel="noopener noreferrer" target="_blank">
+              <a href="https://www.instagram.com/wonderfulindonesia/" aria-label="Follow Wonderful Indonesia on Instagram" rel="noopener noreferrer" target="_blank">
                 <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
                   <rect x="2.5" y="2.5" width="15" height="15" rx="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
                   <circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -601,7 +727,7 @@
               </a>
             </li>
             <li>
-              <a href="https://www.youtube.com" aria-label="Follow Wonderful Indonesia on YouTube" rel="noopener noreferrer" target="_blank">
+              <a href="https://www.youtube.com/@WonderfulIndonesiaOfficial" aria-label="Follow Wonderful Indonesia on YouTube" rel="noopener noreferrer" target="_blank">
                 <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
                   <rect x="2" y="4.5" width="16" height="11" rx="3" fill="currentColor"/>
                   <polygon points="8.4,7.4 13.2,10 8.4,12.6" fill="#0d1e3a"/>
@@ -609,16 +735,23 @@
               </a>
             </li>
             <li>
-              <a href="https://www.facebook.com" aria-label="Follow Wonderful Indonesia on Facebook" rel="noopener noreferrer" target="_blank">
+              <a href="https://www.facebook.com/pesona.indonesia" aria-label="Follow Wonderful Indonesia on Facebook" rel="noopener noreferrer" target="_blank">
                 <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
                   <path d="M11.4 17V10.7H13.6L13.95 8.2H11.4V6.6C11.4 5.88 11.62 5.4 12.66 5.4H14V3.15C13.34 3.07 12.68 3.03 12.02 3.04C10.06 3.04 8.72 4.24 8.72 6.43V8.2H6.5V10.7H8.72V17Z" fill="currentColor"/>
                 </svg>
               </a>
             </li>
             <li>
-              <a href="https://www.tiktok.com" aria-label="Follow Wonderful Indonesia on TikTok" rel="noopener noreferrer" target="_blank">
+              <a href="https://www.tiktok.com/@wonderfulid" aria-label="Follow Wonderful Indonesia on TikTok" rel="noopener noreferrer" target="_blank">
                 <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
                   <path d="M12.4 3V12.2C12.4 13.58 11.28 14.7 9.9 14.7C8.52 14.7 7.4 13.58 7.4 12.2C7.4 10.82 8.52 9.7 9.9 9.7C10.16 9.7 10.42 9.74 10.65 9.82V7.46C10.4 7.42 10.15 7.4 9.9 7.4C7.25 7.4 5.1 9.55 5.1 12.2C5.1 14.85 7.25 17 9.9 17C12.55 17 14.7 14.85 14.7 12.2V7.66C15.65 8.34 16.82 8.74 18.08 8.75V6.45C16.25 6.38 14.8 4.9 14.7 3Z" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/wonderfulid" aria-label="Follow Wonderful Indonesia on X" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                  <path d="M15.2 2.5H17.8L12.1 9.0L18.8 17.5H13.5L9.4 12.1L4.7 17.5H2.1L8.2 10.5L1.8 2.5H7.2L10.9 7.4L15.2 2.5ZM14.3 15.9H15.7L6.4 3.9H4.9L14.3 15.9Z" fill="currentColor"/>
                 </svg>
               </a>
             </li>
@@ -658,10 +791,10 @@
         </form>
       </search>
       <ul class="search-results" id="search-results" aria-live="polite">
-        <li><a href="event">Sales Mission Pasar Jepang — Tokyo, Jepang (Maret 2027)</a></li>
-        <li><a href="event">Auckland Travel Show — Auckland, Selandia Baru (3–4 April 2027)</a></li>
-        <li><a href="event">Seoul International Travel Fair (SITF) — Seoul, Republik Korea (13–16 Mei 2027)</a></li>
-        <li><a href="event">Tourism Expo Japan (TEJ) — Tokyo, Jepang (23–26 September 2027)</a></li>
+        <li><a href="event">Japan Market Sales Mission — Tokyo, Japan (March 2027)</a></li>
+        <li><a href="event">Auckland Travel Show — Auckland, New Zealand (3–4 April 2027)</a></li>
+        <li><a href="event">Seoul International Travel Fair (SITF) — Seoul, South Korea (13–16 May 2027)</a></li>
+        <li><a href="event">Tourism Expo Japan (TEJ) — Tokyo, Japan (23–26 September 2027)</a></li>
       </ul>
     </div>
   </dialog>

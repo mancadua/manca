@@ -1,4 +1,5 @@
 import { INDONESIA_MAP } from './map-data.js';
+import { initI18n, setLang, t, formatMonthYear, formatHumanDate as formatLocalizedDate } from './i18n.js';
 
 // Conditional Popover API polyfill per Modern Web Guidance
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
@@ -154,19 +155,15 @@ if (langOptions && currentLangCode && langTrigger) {
     const btn = event.target.closest('button[data-lang]');
     if (!btn) return;
     const code = btn.dataset.lang;
-    currentLangCode.textContent = code;
-    langTrigger.setAttribute('aria-label', `Language: ${btn.textContent.trim()}`);
-    for (const item of langOptions.querySelectorAll('button[data-lang]')) {
-      item.setAttribute('aria-pressed', String(item === btn));
-    }
+    setLang(code);
     langPopover?.hidePopover?.();
   });
 }
 
 /* ==========================================================================
-   3. Focus Region Market Cards Interactive Insight Bar
+   3. Focus Region Market Cards Interactive Insight Bar (Home)
    ========================================================================== */
-const marketCards = document.querySelectorAll('.market-card');
+const marketCards = document.querySelectorAll('#focus-region .market-card');
 const marketBar = document.getElementById('market-detail-bar');
 const marketTitle = document.getElementById('market-detail-title');
 const marketDesc = document.getElementById('market-detail-desc');
@@ -201,14 +198,23 @@ marketClose?.addEventListener('click', () => {
   }
 });
 
+window.addEventListener('wi:langchange', () => {
+  if (!marketBar || marketBar.hidden) return;
+  const activeCard = document.querySelector('#focus-region .market-card.is-active');
+  if (activeCard && marketTitle && marketDesc) {
+    marketTitle.textContent = activeCard.dataset.market || '';
+    marketDesc.textContent = activeCard.dataset.highlight || '';
+  }
+});
+
 /* ==========================================================================
    4. Interactive Event Calendar (Defaults to April 2027)
    ========================================================================== */
 const EVENTS_CATALOG = {
   'sm-japan': {
     type: 'sales-mission',
-    date: 'Maret 2027',
-    title: 'Sales Mission Pasar Jepang',
+    date: 'March 2027',
+    title: 'Japan Market Sales Mission',
     description: 'Business matching and networking with Japanese travel partners in Tokyo.',
     image: 'assets/images/event-tokyo.jpg',
     alt: 'Tokyo skyline with Tokyo Tower and cherry blossoms',
@@ -216,8 +222,8 @@ const EVENTS_CATALOG = {
   },
   'sm-korea': {
     type: 'sales-mission',
-    date: 'Maret 2027',
-    title: 'Sales Mission Pasar Korea',
+    date: 'March 2027',
+    title: 'South Korea Market Sales Mission',
     description: 'Connecting Indonesian tourism sellers with South Korean buyers in Seoul.',
     image: 'assets/images/event-seoul.jpg',
     alt: 'Namsan Seoul Tower overlooking Seoul',
@@ -226,7 +232,7 @@ const EVENTS_CATALOG = {
   'sm-aus-nz': {
     type: 'sales-mission',
     date: '1–9 Apr 2027',
-    title: 'Sales Mission Pasar Australia & Selandia Baru',
+    title: 'Australia & New Zealand Sales Mission',
     description: 'Business matching and networking across Auckland & Melbourne.',
     image: 'assets/images/event-melbourne.jpg',
     alt: 'Melbourne skyline and Yarra River waterfront at golden hour',
@@ -243,8 +249,8 @@ const EVENTS_CATALOG = {
   },
   'sm-china-1': {
     type: 'sales-mission',
-    date: 'Mei 2027',
-    title: 'Sales Mission Pasar Tiongkok 1',
+    date: 'May 2027',
+    title: 'China Market Sales Mission 1',
     description: 'Strategic sellers & buyers networking session for the Shanghai market.',
     image: 'assets/images/event-shanghai.jpg',
     alt: 'Shanghai skyline viewed from The Bund',
@@ -252,7 +258,7 @@ const EVENTS_CATALOG = {
   },
   'seoul-sitf': {
     type: 'bursa-pariwisata',
-    date: '13–16 Mei 2027',
+    date: '13–16 May 2027',
     title: 'Seoul International Travel Fair (SITF)',
     description: 'South Korea’s largest annual travel fair featuring 40 countries and 423 global stakeholders.',
     image: 'assets/images/event-seoul-sitf.jpg',
@@ -261,7 +267,7 @@ const EVENTS_CATALOG = {
   },
   'drt-shanghai': {
     type: 'bursa-pariwisata',
-    date: '14–16 Mei 2027',
+    date: '14–16 May 2027',
     title: 'DRT Show Shanghai',
     description: 'Asia’s premier specialized marine and diving tourism expo in Shanghai.',
     image: 'assets/images/event-shanghai-drt.jpg',
@@ -270,8 +276,8 @@ const EVENTS_CATALOG = {
   },
   'sm-china-2': {
     type: 'sales-mission',
-    date: 'Agustus / September 2027',
-    title: 'Sales Mission Pasar Tiongkok 2',
+    date: 'August / September 2027',
+    title: 'China Market Sales Mission 2',
     description: 'B2B networking and trade partnerships across Shenzhen & Chengdu.',
     image: 'assets/images/event-shenzhen-chengdu.jpg',
     alt: 'Modern Shenzhen Bay waterfront skyline',
@@ -280,7 +286,7 @@ const EVENTS_CATALOG = {
   'sm-taiwan': {
     type: 'sales-mission',
     date: 'September 2027',
-    title: 'Sales Mission Pasar Taiwan',
+    title: 'Taiwan Market Sales Mission',
     description: 'Connecting Indonesian tourism sellers with potential trade partners in Taipei.',
     image: 'assets/images/event-taipei.jpg',
     alt: 'Taipei 101 skyscraper and city skyline at sunset',
@@ -289,7 +295,7 @@ const EVENTS_CATALOG = {
   'sm-australia-2': {
     type: 'sales-mission',
     date: 'September 2027',
-    title: 'Sales Mission Pasar Australia 2',
+    title: 'Australia Market Sales Mission 2',
     description: 'Expanding bilateral travel partnerships and buyer networks in Sydney.',
     image: 'assets/images/event-sydney.jpg',
     alt: 'Sydney Opera House and Harbour Bridge at sunset',
@@ -306,7 +312,7 @@ const EVENTS_CATALOG = {
   },
   'luxperience-sydney': {
     type: 'bursa-pariwisata',
-    date: '12–14 Okt 2027',
+    date: '12–14 Oct 2027',
     title: 'Luxperience',
     description: 'Annual premium luxury travel exhibition connecting bespoke buyers in Sydney.',
     image: 'assets/images/event-sydney-luxperience.jpg',
@@ -318,84 +324,84 @@ const EVENTS_CATALOG = {
 const CALENDAR_EVENTS = {
   '2027-03-01': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Jepang (Tokyo) & Sales Mission Pasar Korea (Seoul)',
+    title: 'Japan Market Sales Mission (Tokyo) & South Korea Market Sales Mission (Seoul)',
     items: [
-      { id: 'sm-japan', date: '1 Mar 2027 · Tokyo, Jepang' },
-      { id: 'sm-korea', date: '1 Mar 2027 · Seoul, Republik Korea' }
+      { id: 'sm-japan', date: '1 Mar 2027 · Tokyo, Japan' },
+      { id: 'sm-korea', date: '1 Mar 2027 · Seoul, South Korea' }
     ]
   },
   '2027-04-01': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Australia & Selandia Baru — Auckland (Opsi 1)',
-    items: [{ id: 'sm-aus-nz', date: '1 Apr 2027 · Auckland (Opsi 1)' }]
+    title: 'Australia & New Zealand Sales Mission — Auckland (Option 1)',
+    items: [{ id: 'sm-aus-nz', date: '1 Apr 2027 · Auckland (Option 1)' }]
   },
   '2027-04-03': {
     type: 'bursa-pariwisata',
-    title: 'Auckland Travel Show — Auckland, Selandia Baru (Day 1)',
+    title: 'Auckland Travel Show — Auckland, New Zealand (Day 1)',
     items: [{ id: 'auckland-travel-show', date: '3 Apr 2027 · Day 1 — Auckland' }]
   },
   '2027-04-04': {
     type: 'bursa-pariwisata',
-    title: 'Auckland Travel Show — Auckland, Selandia Baru (Day 2)',
+    title: 'Auckland Travel Show — Auckland, New Zealand (Day 2)',
     items: [{ id: 'auckland-travel-show', date: '4 Apr 2027 · Day 2 — Auckland' }]
   },
   '2027-04-06': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Australia & Selandia Baru — Auckland (Opsi 2)',
-    items: [{ id: 'sm-aus-nz', date: '6 Apr 2027 · Auckland (Opsi 2)' }]
+    title: 'Australia & New Zealand Sales Mission — Auckland (Option 2)',
+    items: [{ id: 'sm-aus-nz', date: '6 Apr 2027 · Auckland (Option 2)' }]
   },
   '2027-04-08': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Australia & Selandia Baru — Melbourne (Opsi 1)',
-    items: [{ id: 'sm-aus-nz', date: '8 Apr 2027 · Melbourne (Opsi 1)' }]
+    title: 'Australia & New Zealand Sales Mission — Melbourne (Option 1)',
+    items: [{ id: 'sm-aus-nz', date: '8 Apr 2027 · Melbourne (Option 1)' }]
   },
   '2027-04-09': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Australia & Selandia Baru — Melbourne (Opsi 2)',
-    items: [{ id: 'sm-aus-nz', date: '9 Apr 2027 · Melbourne (Opsi 2)' }]
+    title: 'Australia & New Zealand Sales Mission — Melbourne (Option 2)',
+    items: [{ id: 'sm-aus-nz', date: '9 Apr 2027 · Melbourne (Option 2)' }]
   },
   '2027-05-01': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Tiongkok 1 — Shanghai, RRT',
-    items: [{ id: 'sm-china-1', date: '1 Mei 2027 · Shanghai, RRT' }]
+    title: 'China Market Sales Mission 1 — Shanghai, China',
+    items: [{ id: 'sm-china-1', date: '1 May 2027 · Shanghai, China' }]
   },
   '2027-05-13': {
     type: 'bursa-pariwisata',
     title: 'Seoul International Travel Fair (SITF) — Day 1',
-    items: [{ id: 'seoul-sitf', date: '13 Mei 2027 · Day 1 — Seoul' }]
+    items: [{ id: 'seoul-sitf', date: '13 May 2027 · Day 1 — Seoul' }]
   },
   '2027-05-14': {
     type: 'bursa-pariwisata',
     title: 'Seoul International Travel Fair (SITF) & DRT Show Shanghai',
     items: [
-      { id: 'seoul-sitf', date: '14 Mei 2027 · Day 2 — Seoul' },
-      { id: 'drt-shanghai', date: '14 Mei 2027 · Day 1 — Shanghai' }
+      { id: 'seoul-sitf', date: '14 May 2027 · Day 2 — Seoul' },
+      { id: 'drt-shanghai', date: '14 May 2027 · Day 1 — Shanghai' }
     ]
   },
   '2027-05-15': {
     type: 'bursa-pariwisata',
     title: 'Seoul International Travel Fair (SITF) & DRT Show Shanghai',
     items: [
-      { id: 'seoul-sitf', date: '15 Mei 2027 · Day 3 — Seoul' },
-      { id: 'drt-shanghai', date: '15 Mei 2027 · Day 2 — Shanghai' }
+      { id: 'seoul-sitf', date: '15 May 2027 · Day 3 — Seoul' },
+      { id: 'drt-shanghai', date: '15 May 2027 · Day 2 — Shanghai' }
     ]
   },
   '2027-05-16': {
     type: 'bursa-pariwisata',
     title: 'Seoul International Travel Fair (SITF) & DRT Show Shanghai',
     items: [
-      { id: 'seoul-sitf', date: '16 Mei 2027 · Day 4 — Seoul' },
-      { id: 'drt-shanghai', date: '16 Mei 2027 · Day 3 — Shanghai' }
+      { id: 'seoul-sitf', date: '16 May 2027 · Day 4 — Seoul' },
+      { id: 'drt-shanghai', date: '16 May 2027 · Day 3 — Shanghai' }
     ]
   },
   '2027-08-01': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Tiongkok 2 — Shenzhen & Chengdu, RRT',
-    items: [{ id: 'sm-china-2', date: '1 Agu 2027 · Shenzhen & Chengdu' }]
+    title: 'China Market Sales Mission 2 — Shenzhen & Chengdu, China',
+    items: [{ id: 'sm-china-2', date: '1 Aug 2027 · Shenzhen & Chengdu' }]
   },
   '2027-09-01': {
     type: 'sales-mission',
-    title: 'Sales Mission Pasar Taiwan (Taipei) & Sales Mission Pasar Australia 2 (Sydney)',
+    title: 'Taiwan Market Sales Mission (Taipei) & Australia Market Sales Mission 2 (Sydney)',
     items: [
       { id: 'sm-taiwan', date: '1 Sep 2027 · Taipei, Taiwan' },
       { id: 'sm-australia-2', date: '1 Sep 2027 · Sydney, Australia' }
@@ -403,38 +409,38 @@ const CALENDAR_EVENTS = {
   },
   '2027-09-23': {
     type: 'bursa-pariwisata',
-    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 1)',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Japan (Day 1)',
     items: [{ id: 'tej-tokyo', date: '23 Sep 2027 · Day 1 — Tokyo' }]
   },
   '2027-09-24': {
     type: 'bursa-pariwisata',
-    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 2)',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Japan (Day 2)',
     items: [{ id: 'tej-tokyo', date: '24 Sep 2027 · Day 2 — Tokyo' }]
   },
   '2027-09-25': {
     type: 'bursa-pariwisata',
-    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 3)',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Japan (Day 3)',
     items: [{ id: 'tej-tokyo', date: '25 Sep 2027 · Day 3 — Tokyo' }]
   },
   '2027-09-26': {
     type: 'bursa-pariwisata',
-    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 4)',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Japan (Day 4)',
     items: [{ id: 'tej-tokyo', date: '26 Sep 2027 · Day 4 — Tokyo' }]
   },
   '2027-10-12': {
     type: 'bursa-pariwisata',
     title: 'Luxperience — Sydney, Australia (Day 1)',
-    items: [{ id: 'luxperience-sydney', date: '12 Okt 2027 · Day 1 — Sydney' }]
+    items: [{ id: 'luxperience-sydney', date: '12 Oct 2027 · Day 1 — Sydney' }]
   },
   '2027-10-13': {
     type: 'bursa-pariwisata',
     title: 'Luxperience — Sydney, Australia (Day 2)',
-    items: [{ id: 'luxperience-sydney', date: '13 Okt 2027 · Day 2 — Sydney' }]
+    items: [{ id: 'luxperience-sydney', date: '13 Oct 2027 · Day 2 — Sydney' }]
   },
   '2027-10-14': {
     type: 'bursa-pariwisata',
     title: 'Luxperience — Sydney, Australia (Day 3)',
-    items: [{ id: 'luxperience-sydney', date: '14 Okt 2027 · Day 3 — Sydney' }]
+    items: [{ id: 'luxperience-sydney', date: '14 Oct 2027 · Day 3 — Sydney' }]
   }
 };
 
@@ -481,15 +487,13 @@ function formatIso(year, monthIndex, day) {
   return `${year}-${mm}-${dd}`;
 }
 
-function formatHumanDate(iso, shortMonth = false) {
-  const [y, m, d] = iso.split('-').map(Number);
-  const monthLabel = shortMonth ? SHORT_MONTHS[m - 1] : MONTH_NAMES[m - 1];
-  return `${d} ${monthLabel} ${y}`;
+function formatHumanDate(iso) {
+  return formatLocalizedDate(iso);
 }
 
 function renderCalendar() {
   if (!calDaysGrid || !calMonthLabel) return;
-  calMonthLabel.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+  calMonthLabel.textContent = formatMonthYear(viewYear, viewMonth);
 
   const firstWeekday = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -539,9 +543,9 @@ function renderCalendar() {
     fragment.append(btn);
   }
 
-  // Trailing days from next month to complete the final week row
+  // Always render 6 full week rows (42 cells) so card height stays identical across every month
   const totalCells = firstWeekday + daysInMonth;
-  const trailingCount = (7 - (totalCells % 7)) % 7;
+  const trailingCount = 42 - totalCells;
   for (let nextDay = 1; nextDay <= trailingCount; nextDay++) {
     const cell = document.createElement('span');
     cell.className = 'cal-day cal-day--outside';
@@ -656,16 +660,19 @@ function renderHighlights() {
     const actions = document.createElement('div');
     actions.className = 'highlights-empty-actions';
 
-    const monthYearLabel = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+    const monthYearLabel = formatMonthYear(viewYear, viewMonth);
 
     if (mode === 'date' && selectedIso) {
-      heading.textContent = `No Events on ${formatHumanDate(selectedIso)}`;
+      heading.textContent = t('No Events on {date}', { date: formatHumanDate(selectedIso) });
       if (monthHasEvents) {
-        msg.textContent = `There are no scheduled exhibitions or sales missions on this date. Switch back to explore all Wonderful Indonesia activities in ${monthYearLabel}.`;
+        msg.textContent = t(
+          'There are no scheduled exhibitions or sales missions on this date. Switch back to explore all Wonderful Indonesia activities in {monthYear}.',
+          { monthYear: monthYearLabel }
+        );
         const resetBtn = document.createElement('button');
         resetBtn.type = 'button';
         resetBtn.className = 'highlights-reset-btn';
-        resetBtn.textContent = `View All ${monthYearLabel} Events`;
+        resetBtn.textContent = t('View All {monthYear} Events', { monthYear: monthYearLabel });
         resetBtn.addEventListener('click', () => {
           selectedIso = null;
           renderCalendar();
@@ -673,18 +680,23 @@ function renderHighlights() {
         });
         actions.append(resetBtn);
       } else {
-        msg.textContent = `There are no scheduled exhibitions or sales missions on this date. Browse another month or explore our full 2027 calendar across East Asia & Oceania.`;
+        msg.textContent = t(
+          'There are no scheduled exhibitions or sales missions on this date. Browse another month or explore our full 2027 calendar across East Asia & Oceania.'
+        );
       }
     } else {
-      heading.textContent = `No Events in ${monthYearLabel}`;
-      msg.textContent = `Our promotional calendar is currently quiet in ${monthYearLabel}. Discover upcoming sales missions and international travel fairs across East Asia & Oceania.`;
+      heading.textContent = t('No Events in {monthYear}', { monthYear: monthYearLabel });
+      msg.textContent = t(
+        'Our promotional calendar is currently quiet in {monthYear}. Discover upcoming sales missions and international travel fairs across East Asia & Oceania.',
+        { monthYear: monthYearLabel }
+      );
     }
 
     if (mode === 'month' || !monthHasEvents) {
       const link = document.createElement('a');
       link.className = 'highlight-event-link';
       link.href = 'event';
-      link.textContent = 'Explore All 2027 Events →';
+      link.textContent = t('Explore All 2027 Events →');
       actions.append(link);
     }
 
@@ -732,22 +744,22 @@ function renderHighlights() {
         dateP.append(dot);
       }
       const dateText = document.createElement('span');
-      dateText.textContent = ev.date;
+      dateText.textContent = t(ev.date);
       dateP.append(dateText);
 
       const titleEl = document.createElement('h4');
       titleEl.className = 'highlight-event-title';
-      titleEl.textContent = ev.title;
+      titleEl.textContent = t(ev.title);
 
       const descP = document.createElement('p');
       descP.className = 'highlight-event-desc';
-      descP.textContent = ev.description;
+      descP.textContent = t(ev.description);
 
       const link = document.createElement('a');
       link.className = 'highlight-event-link';
       link.href = ev.href;
       const span = document.createElement('span');
-      span.textContent = 'Learn More';
+      span.textContent = t('Learn More');
       const arrowSvg = document.createElementNS(SVG_NS, 'svg');
       arrowSvg.setAttribute('viewBox', '0 0 18 18');
       arrowSvg.setAttribute('width', '14');
@@ -861,17 +873,17 @@ const searchForm = document.getElementById('search-form');
 const searchResults = document.getElementById('search-results');
 
 const SEARCH_INDEX = [
-  { title: 'Sales Mission Pasar Jepang — Tokyo, Jepang (Maret 2027)', href: 'event' },
-  { title: 'Sales Mission Pasar Korea — Seoul, Republik Korea (Maret 2027)', href: 'event' },
-  { title: 'Sales Mission Pasar Australia & Selandia Baru — Auckland & Melbourne (1–9 April 2027)', href: 'event' },
-  { title: 'Auckland Travel Show — Auckland, Selandia Baru (3–4 April 2027)', href: 'event' },
-  { title: 'Sales Mission Pasar Tiongkok 1 — Shanghai, RRT (Mei 2027)', href: 'event' },
-  { title: 'Seoul International Travel Fair (SITF) — Seoul, Republik Korea (13–16 Mei 2027)', href: 'event' },
-  { title: 'DRT Show Shanghai — Shanghai, RRT (14–16 Mei 2027)', href: 'event' },
-  { title: 'Sales Mission Pasar Tiongkok 2 — Shenzhen & Chengdu, RRT (Agustus/September 2027)', href: 'event' },
-  { title: 'Sales Mission Pasar Taiwan — Taipei, Taiwan (September 2027)', href: 'event' },
-  { title: 'Sales Mission Pasar Australia 2 — Sydney, Australia (September 2027)', href: 'event' },
-  { title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (23–26 September 2027)', href: 'event' },
+  { title: 'Japan Market Sales Mission — Tokyo, Japan (March 2027)', href: 'event' },
+  { title: 'South Korea Market Sales Mission — Seoul, South Korea (March 2027)', href: 'event' },
+  { title: 'Australia & New Zealand Sales Mission — Auckland & Melbourne (1–9 April 2027)', href: 'event' },
+  { title: 'Auckland Travel Show — Auckland, New Zealand (3–4 April 2027)', href: 'event' },
+  { title: 'China Market Sales Mission 1 — Shanghai, China (May 2027)', href: 'event' },
+  { title: 'Seoul International Travel Fair (SITF) — Seoul, South Korea (13–16 May 2027)', href: 'event' },
+  { title: 'DRT Show Shanghai — Shanghai, China (14–16 May 2027)', href: 'event' },
+  { title: 'China Market Sales Mission 2 — Shenzhen & Chengdu, China (August / September 2027)', href: 'event' },
+  { title: 'Taiwan Market Sales Mission — Taipei, Taiwan (September 2027)', href: 'event' },
+  { title: 'Australia Market Sales Mission 2 — Sydney, Australia (September 2027)', href: 'event' },
+  { title: 'Tourism Expo Japan (TEJ) — Tokyo, Japan (23–26 September 2027)', href: 'event' },
   { title: 'Luxperience — Sydney, Australia (12–14 Oktober 2027)', href: 'event' },
   { title: 'Focus Region: China, Japan, S. Korea, Australia, Taiwan', href: '#focus-region' },
   { title: 'Interactive Event Calendar — Plan Your Participation', href: '#event-calendar' },
@@ -946,38 +958,136 @@ searchForm?.addEventListener('submit', (event) => {
 });
 
 /* ==========================================================================
-   6. Events Directory Category Filter (/event)
+   6. Events Directory Category & Market Flag Filter (/event)
    ========================================================================== */
 const eventFilters = document.getElementById('event-filters');
+const eventMarketFilters = document.getElementById('event-market-filters');
+const eventMarketClear = document.getElementById('event-market-clear');
+const eventMarketClearLabel = document.getElementById('event-market-clear-label');
+const eventEmptyState = document.getElementById('event-empty-state');
+const eventEmptyTitle = document.getElementById('event-empty-title');
+const eventResetFilters = document.getElementById('event-reset-filters');
 const eventsGrid = document.getElementById('events-grid');
 const eventFilterStatus = document.getElementById('event-filter-status');
 
 if (eventFilters && eventsGrid) {
   const filterButtons = eventFilters.querySelectorAll('button[data-filter]');
+  const marketButtons = eventMarketFilters
+    ? eventMarketFilters.querySelectorAll('button[data-market-filter]')
+    : [];
   const eventCards = eventsGrid.querySelectorAll('.event-card[data-category]');
 
-  eventFilters.addEventListener('click', (event) => {
-    const btn = event.target.closest('button[data-filter]');
-    if (!btn) return;
-    const category = btn.dataset.filter;
+  let activeCategory = 'all';
+  let activeMarket = 'all';
+  let activeMarketLabel = '';
 
+  const cardMatchesMarket = (card, market) => {
+    if (market === 'all') return true;
+    const markets = (card.dataset.markets || '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+    return markets.includes(market);
+  };
+
+  const applyEventFilters = () => {
     for (const item of filterButtons) {
-      const active = item === btn;
+      const active = item.dataset.filter === activeCategory;
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     }
 
+    for (const item of marketButtons) {
+      const active = item.dataset.marketFilter === activeMarket;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', String(active));
+    }
+
+    let marketTotal = 0;
     let visibleCount = 0;
+
     for (const card of eventCards) {
-      const show = category === 'all' || card.dataset.category === category;
+      const matchesMarket = cardMatchesMarket(card, activeMarket);
+      if (matchesMarket) marketTotal += 1;
+      const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const show = matchesMarket && matchesCategory;
       card.hidden = !show;
       if (show) visibleCount += 1;
     }
 
-    if (eventFilterStatus) {
-      eventFilterStatus.textContent = `Showing ${visibleCount} upcoming ${visibleCount === 1 ? 'activity' : 'activities'}.`;
+    const allBtn = eventFilters.querySelector('button[data-filter="all"]');
+    if (allBtn) {
+      allBtn.textContent = `${t('All Events')} (${marketTotal})`;
     }
+
+    if (eventMarketClear && eventMarketClearLabel) {
+      const hasMarket = activeMarket !== 'all';
+      eventMarketClear.hidden = !hasMarket;
+      if (hasMarket) {
+        eventMarketClearLabel.textContent = `${t('Market:')} ${t(activeMarketLabel)}`;
+      }
+    }
+
+    if (eventEmptyState) {
+      eventEmptyState.hidden = visibleCount > 0;
+      if (visibleCount === 0 && eventEmptyTitle) {
+        eventEmptyTitle.textContent = activeMarketLabel
+          ? t('No activities found for {market} in this category.', { market: t(activeMarketLabel) })
+          : t('No activities match the selected filters.');
+      }
+    }
+
+    if (eventFilterStatus) {
+      eventFilterStatus.textContent = t('Showing {count} upcoming activities.', { count: visibleCount });
+    }
+  };
+
+  window.addEventListener('wi:langchange', applyEventFilters);
+
+  eventFilters.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[data-filter]');
+    if (!btn) return;
+    activeCategory = btn.dataset.filter || 'all';
+    applyEventFilters();
   });
+
+  eventMarketFilters?.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[data-market-filter]');
+    if (!btn) return;
+    const market = btn.dataset.marketFilter || 'all';
+    if (activeMarket === market) {
+      activeMarket = 'all';
+      activeMarketLabel = '';
+    } else {
+      activeMarket = market;
+      activeMarketLabel = btn.dataset.marketLabel || btn.textContent.trim();
+    }
+    applyEventFilters();
+  });
+
+  eventMarketClear?.addEventListener('click', () => {
+    activeMarket = 'all';
+    activeMarketLabel = '';
+    applyEventFilters();
+  });
+
+  eventResetFilters?.addEventListener('click', () => {
+    activeCategory = 'all';
+    activeMarket = 'all';
+    activeMarketLabel = '';
+    applyEventFilters();
+  });
+
+  // Optional ?market=<slug> deep link support
+  const initialMarket = new URLSearchParams(window.location.search).get('market')?.toLowerCase();
+  if (initialMarket && eventMarketFilters) {
+    const matchedBtn = eventMarketFilters.querySelector(`button[data-market-filter="${CSS.escape(initialMarket)}"]`);
+    if (matchedBtn) {
+      activeMarket = matchedBtn.dataset.marketFilter || 'all';
+      activeMarketLabel = matchedBtn.dataset.marketLabel || matchedBtn.textContent.trim();
+      applyEventFilters();
+    }
+  }
 }
 
 /* ==========================================================================
@@ -1332,8 +1442,8 @@ if (mapStage && mapResults && mapDestGrid) {
   let activeRegionId = null;
 
   function renderDestinations(region) {
-    if (mapRegionTitle) mapRegionTitle.textContent = region.name;
-    if (mapRegionSubtitle) mapRegionSubtitle.textContent = region.subtitle;
+    if (mapRegionTitle) mapRegionTitle.textContent = t(region.name);
+    if (mapRegionSubtitle) mapRegionSubtitle.textContent = t(region.subtitle);
 
     const fragment = document.createDocumentFragment();
     for (const dest of region.destinations) {
@@ -1361,10 +1471,10 @@ if (mapStage && mapResults && mapDestGrid) {
 
       const meta = document.createElement('p');
       meta.className = 'archipelago-dest-meta';
-      meta.textContent = dest.meta;
+      meta.textContent = t(dest.meta);
 
       const heading = document.createElement('h4');
-      heading.textContent = dest.title;
+      heading.textContent = t(dest.title);
 
       body.append(meta, heading);
       card.append(img, scrim, pin, body);
@@ -1375,6 +1485,18 @@ if (mapStage && mapResults && mapDestGrid) {
     mapResults.hidden = false;
     if (mapHint) mapHint.hidden = true;
   }
+
+  window.addEventListener('wi:langchange', () => {
+    for (const region of INDONESIA_MAP.regions) {
+      const pinBtn = regionPins.get(region.id);
+      const label = pinBtn?.querySelector('.archipelago-pin-label');
+      if (label) label.textContent = t(region.name);
+    }
+    if (activeRegionId) {
+      const activeRegion = INDONESIA_MAP.regions.find((r) => r.id === activeRegionId);
+      if (activeRegion) renderDestinations(activeRegion);
+    }
+  });
 
   function clearRegionSelection() {
     activeRegionId = null;
@@ -1496,6 +1618,19 @@ newsletterForm?.addEventListener('submit', (event) => {
   }
 
   newsletterStatus.classList.remove('is-error');
-  newsletterStatus.textContent = `Thank you! ${value} is now subscribed to Wonderful Indonesia East Asia & Oceania updates.`;
+  newsletterStatus.textContent = t(
+    'Thank you! {email} is now subscribed to Wonderful Indonesia East Asia & Oceania updates.',
+    { email: value }
+  );
   newsletterForm.reset();
 });
+
+// Re-render dynamic calendar & highlights when language switches
+window.addEventListener('wi:langchange', () => {
+  renderCalendar();
+  renderHighlights();
+  syncNavbarLayout(true);
+});
+
+// Initialize saved language (defaults to English 'EN')
+initI18n();

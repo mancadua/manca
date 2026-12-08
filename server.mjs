@@ -89,7 +89,8 @@ const server = http.createServer((req, res) => {
     }
   }
 
-  const safeRel = path.normalize(urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, ''));
+  const normalizedPath = urlPath === '/events' || urlPath === '/events/' ? '/event' : urlPath;
+  const safeRel = path.normalize(normalizedPath === '/' ? 'index.html' : normalizedPath.replace(/^\/+/, ''));
   const filePath = path.resolve(__dirname, safeRel);
 
   if (!isInsideRoot(filePath)) {
