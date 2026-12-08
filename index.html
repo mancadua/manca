@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wonderful Indonesia — East Asia &amp; Oceania</title>
+  <meta name="description" content="Discover Indonesia's vibrant culture, breathtaking nature, and upcoming tourism events, promotions, and partnerships across East Asia and Oceania.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Site Header overlaid on Hero -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <div class="brand-cluster">
+        <a class="site-logo" href="#top">
+          <img
+            class="site-logo-img"
+            src="assets/images/logo-wonderful-indonesia.webp"
+            alt="Wonderful Indonesia"
+            width="480"
+            height="192"
+          >
+        </a>
+
+        <span class="brand-divider" aria-hidden="true"></span>
+
+        <div class="region-picker">
+          <button
+            class="region-trigger"
+            id="region-trigger"
+            type="button"
+            popovertarget="region-popover"
+            aria-controls="region-popover"
+            aria-expanded="false"
+          >
+            <span class="region-trigger-text">East Asia &amp;<br>Oceania</span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <path d="M4 6.25L8 10.25L12 6.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="region-popover" class="floating-popover region-popover" popover="auto">
+            <p class="popover-heading">Select Region</p>
+            <ul class="popover-list">
+              <li><a href="#focus-region" aria-current="true">East Asia &amp; Oceania</a></li>
+              <li><a href="#focus-region">Southeast Asia (ASEAN)</a></li>
+              <li><a href="#focus-region">South &amp; Central Asia</a></li>
+              <li><a href="#focus-region">Europe &amp; Americas</a></li>
+              <li><a href="#focus-region">Middle East &amp; Africa</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Navigation (Single Semantic Tree for Narrow Popover & Wide Inline) -->
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#featured-events" aria-current="page">Events</a></li>
+          <li><a href="#about-region">About</a></li>
+          <li><a href="#event-calendar">Promotion</a></li>
+          <li><a href="#focus-region">Partnership</a></li>
+          <li><a href="#news-updates">News</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Utility Actions -->
+      <div class="header-actions">
+        <button class="icon-button search-trigger" id="search-open-btn" type="button" aria-label="Search activities and news">
+          <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+            <circle cx="8.75" cy="8.75" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M13 13L16.8 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="lang-picker">
+          <button
+            class="lang-pill"
+            id="lang-trigger"
+            type="button"
+            popovertarget="lang-popover"
+            aria-controls="lang-popover"
+            aria-expanded="false"
+            aria-label="Language: English"
+          >
+            <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <ellipse cx="9" cy="9" rx="3.2" ry="7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M2.3 9H15.7M3.5 5.4H14.5M3.5 12.6H14.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <span id="current-lang-code">EN</span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path d="M4.5 6.5L8 10L11.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="lang-popover" class="floating-popover lang-popover" popover="auto">
+            <ul class="popover-list" id="lang-options">
+              <li><button type="button" data-lang="EN" aria-pressed="true">English (EN)</button></li>
+              <li><button type="button" data-lang="ID" aria-pressed="false">Bahasa Indonesia (ID)</button></li>
+              <li><button type="button" data-lang="JA" aria-pressed="false">日本語 (JA)</button></li>
+              <li><button type="button" data-lang="KO" aria-pressed="false">한국어 (KO)</button></li>
+              <li><button type="button" data-lang="ZH" aria-pressed="false">中文 (ZH)</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <img
+        class="hero-bg"
+        src="assets/images/hero-bali.jpg"
+        alt="Pura Ulun Danu Bratan temple on calm Lake Bratan surrounded by misty mountains at sunrise in Bali, Indonesia"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <!-- Subtle Batik Watermark Top-Right -->
+      <svg class="batik-ornament hero-ornament" viewBox="0 0 320 320" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M280 20C215 20 175 68 188 126C198 168 242 184 274 156C296 136 292 98 264 88C236 78 214 104 224 130"/>
+          <path d="M310 65C240 42 152 78 142 154C132 222 188 278 256 268"/>
+          <path d="M220 12C170 42 142 96 150 156C116 144 86 164 82 198C78 232 108 260 142 254C168 248 184 222 176 196"/>
+          <circle cx="248" cy="118" r="14"/>
+          <circle cx="130" cy="206" r="12"/>
+        </g>
+      </svg>
+
+      <div class="hero-content container">
+        <div class="hero-text-box">
+          <p class="eyebrow eyebrow--light">
+            <span>WONDERFUL INDONESIA</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <h1 id="hero-heading">East Asia &amp;<br>Oceania</h1>
+          <p class="hero-lead">
+            Discover Indonesia's vibrant culture, breathtaking nature, and endless possibilities across East Asia and Oceania.
+          </p>
+          <a class="btn btn--white" href="#featured-events">
+            <span>Explore Our Events</span>
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
+              <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <a class="scroll-cue" href="#featured-events">
+          <span class="mouse-icon" aria-hidden="true">
+            <span class="mouse-wheel"></span>
+          </span>
+          <span>Scroll Down</span>
+        </a>
+      </div>
+
+      <!-- Gentle Curved Wave Divider at Hero Bottom -->
+      <svg class="hero-curve" viewBox="0 0 1440 74" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 Q720,76 1440,0 L1440,74 L0,74 Z" fill="#ffffff"/>
+      </svg>
+    </section>
+
+    <!-- Section 1: Featured Events -->
+    <section class="section events-section" id="featured-events" aria-labelledby="events-heading">
+      <!-- Subtle Floral Batik Ornament Top-Right -->
+      <svg class="batik-ornament events-ornament" viewBox="0 0 280 280" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M250 16C192 22 154 70 166 126C176 170 220 190 254 164"/>
+          <path d="M268 78C208 58 136 92 128 158C120 218 172 264 234 256"/>
+          <path d="M164 134C132 126 102 146 98 178C94 210 122 236 154 230"/>
+          <circle cx="218" cy="116" r="14"/>
+          <circle cx="140" cy="186" r="10"/>
+        </g>
+      </svg>
+
+      <div class="container">
+        <header class="section-header section-header--center">
+          <p class="eyebrow eyebrow--centered">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>FEATURED EVENTS</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <h2 id="events-heading">Upcoming Activities</h2>
+          <p class="section-subtitle">Be part of our exciting events across East Asia and Oceania.</p>
+        </header>
+
+        <div class="events-grid">
+          <!-- Event Card 1 -->
+          <article class="event-card">
+            <div class="media event-media">
+              <img
+                src="assets/images/event-tokyo.jpg"
+                alt="Tokyo skyline featuring Tokyo Tower and blooming pink cherry blossoms"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="date-badge">
+                <span class="date-days">12–14</span>
+                <span class="date-month">Dec 2026</span>
+              </div>
+            </div>
+            <p class="event-location">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+              </svg>
+              <span>Tokyo, Japan</span>
+            </p>
+            <h3>
+              <a class="card-link" href="#event-calendar" data-calendar-jump="2026-12-12">Indonesia Travel Fair 2026 in Tokyo</a>
+            </h3>
+            <footer class="event-card-footer">
+              <span class="tag-pill">Travel Fair</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14">
+                  <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </footer>
+          </article>
+
+          <!-- Event Card 2 -->
+          <article class="event-card">
+            <div class="media event-media">
+              <img
+                src="assets/images/event-sydney.jpg"
+                alt="Sydney Opera House illuminated in golden sunset light along Sydney Harbour"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="date-badge">
+                <span class="date-days">20–22</span>
+                <span class="date-month">Jan 2027</span>
+              </div>
+            </div>
+            <p class="event-location">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+              </svg>
+              <span>Sydney, Australia</span>
+            </p>
+            <h3>
+              <a class="card-link" href="#event-calendar" data-calendar-jump="2027-01-20">Wonderful Indonesia Travel Expo 2027</a>
+            </h3>
+            <footer class="event-card-footer">
+              <span class="tag-pill">Promotion</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14">
+                  <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </footer>
+          </article>
+
+          <!-- Event Card 3 -->
+          <article class="event-card">
+            <div class="media event-media">
+              <img
+                src="assets/images/event-seoul.jpg"
+                alt="Namsan Seoul Tower rising atop Namsan mountain ridge over Seoul"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="date-badge">
+                <span class="date-days">15–17</span>
+                <span class="date-month">Feb 2027</span>
+              </div>
+            </div>
+            <p class="event-location">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+              </svg>
+              <span>Seoul, South Korea</span>
+            </p>
+            <h3>
+              <a class="card-link" href="#event-calendar" data-calendar-jump="2027-02-15">Indonesia Tourism Roadshow 2027</a>
+            </h3>
+            <footer class="event-card-footer">
+              <span class="tag-pill">Roadshow</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14">
+                  <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Our Focus Region -->
+    <section class="section region-section" id="focus-region" aria-labelledby="region-heading">
+      <!-- Subtle East Asia & Oceania Map Watermark -->
+      <svg class="region-map-watermark" viewBox="0 0 420 260" aria-hidden="true">
+        <g fill="currentColor">
+          <!-- Stylized East Asia landmass -->
+          <path d="M90 18L168 12L232 28L264 56L242 84L216 108L182 118L152 104L126 88L98 62Z"/>
+          <!-- Japan archipelago -->
+          <path d="M276 58L288 70L280 92L266 96L270 74Z"/>
+          <!-- Taiwan & Philippines -->
+          <circle cx="238" cy="122" r="6"/>
+          <path d="M236 138L246 146L242 162L232 156Z"/>
+          <!-- Indonesian Archipelago -->
+          <path d="M164 166L190 178L184 186L158 174Z"/>
+          <path d="M196 164L214 162L212 176L196 176Z"/>
+          <path d="M192 188L222 190L220 196L190 194Z"/>
+          <path d="M244 176L274 182L270 194L242 188Z"/>
+          <!-- Australia & New Zealand -->
+          <path d="M232 212L284 204L316 222L312 250L264 256L228 238Z"/>
+          <path d="M342 238L356 226L362 234L348 250Z"/>
+        </g>
+      </svg>
+
+      <div class="container">
+        <header class="section-header section-header--center">
+          <p class="eyebrow eyebrow--centered">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>OUR FOCUS REGION</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <h2 id="region-heading">East Asia &amp; Oceania</h2>
+          <p class="section-subtitle">Strengthening connections across key markets in the region.</p>
+        </header>
+
+        <ul class="markets-grid" aria-label="Key markets in East Asia and Oceania">
+          <!-- China -->
+          <li>
+            <button class="market-card" type="button" data-market="China" data-highlight="Major direct air connectivity &amp; cultural heritage showcases across Beijing, Shanghai, and Guangzhou.">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#de2910"/>
+                <polygon points="8.5,5 9.6,8.2 13,8.2 10.2,10.2 11.3,13.4 8.5,11.4 5.7,13.4 6.8,10.2 4,8.2 7.4,8.2" fill="#ffde00"/>
+                <circle cx="15.2" cy="4.5" r="1.1" fill="#ffde00"/>
+                <circle cx="17.4" cy="7.2" r="1.1" fill="#ffde00"/>
+                <circle cx="17.2" cy="10.6" r="1.1" fill="#ffde00"/>
+                <circle cx="15" cy="13.2" r="1.1" fill="#ffde00"/>
+              </svg>
+              <span class="market-name">China</span>
+            </button>
+          </li>
+
+          <!-- Japan -->
+          <li>
+            <button class="market-card" type="button" data-market="Japan" data-highlight="Flagship Indonesia Travel Fair 2026 in Tokyo (12–14 Dec 2026) and island leisure partnerships.">
+              <svg class="flag-icon flag-icon--bordered" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="35" height="25" rx="4.5" fill="#ffffff" stroke="#e2e8f0"/>
+                <circle cx="18" cy="13" r="5.6" fill="#bc002d"/>
+              </svg>
+              <span class="market-name">Japan</span>
+            </button>
+          </li>
+
+          <!-- S. Korea -->
+          <li>
+            <button class="market-card" type="button" data-market="South Korea" data-highlight="Indonesia Tourism Roadshow 2027 in Seoul (15–17 Feb 2027) and cultural performance exchanges.">
+              <svg class="flag-icon flag-icon--bordered" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="35" height="25" rx="4.5" fill="#ffffff" stroke="#e2e8f0"/>
+                <path d="M13.2 13A4.8 4.8 0 0 1 22.8 13Z" fill="#cd2e3a"/>
+                <path d="M13.2 13A4.8 4.8 0 0 0 22.8 13Z" fill="#0047a0"/>
+                <circle cx="15.6" cy="13" r="2.4" fill="#cd2e3a"/>
+                <circle cx="20.4" cy="13" r="2.4" fill="#0047a0"/>
+                <g stroke="#111827" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M8.5 7.5L11 5M9.8 8.8L12.3 6.3"/>
+                  <path d="M25 5L27.5 7.5M23.7 6.3L26.2 8.8"/>
+                  <path d="M8.5 18.5L11 21M9.8 17.2L12.3 19.7"/>
+                  <path d="M25 21L27.5 18.5M23.7 19.7L26.2 17.2"/>
+                </g>
+              </svg>
+              <span class="market-name">S. Korea</span>
+            </button>
+          </li>
+
+          <!-- Australia -->
+          <li>
+            <button class="market-card" type="button" data-market="Australia" data-highlight="Wonderful Indonesia Travel Expo 2027 in Sydney (20–22 Jan 2027) and nationwide trade roadshows.">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#012169"/>
+                <!-- Union Jack canton -->
+                <path d="M2 2L17 12M17 2L2 12" stroke="#ffffff" stroke-width="2.2"/>
+                <path d="M2 2L17 12M17 2L2 12" stroke="#c8102e" stroke-width="1.1"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#ffffff" stroke-width="3.2"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#c8102e" stroke-width="1.8"/>
+                <!-- Commonwealth & Southern Cross stars -->
+                <circle cx="9.5" cy="19.5" r="2.2" fill="#ffffff"/>
+                <circle cx="27" cy="6" r="1.2" fill="#ffffff"/>
+                <circle cx="23.5" cy="11" r="1.2" fill="#ffffff"/>
+                <circle cx="30.5" cy="10.5" r="1.2" fill="#ffffff"/>
+                <circle cx="27" cy="19.5" r="1.3" fill="#ffffff"/>
+                <circle cx="29" cy="14.5" r="0.8" fill="#ffffff"/>
+              </svg>
+              <span class="market-name">Australia</span>
+            </button>
+          </li>
+
+          <!-- New Zealand -->
+          <li>
+            <button class="market-card" type="button" data-market="New Zealand" data-highlight="Eco-adventure, marine diving, and sustainable island tourism collaborations across Auckland &amp; Wellington.">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#00247d"/>
+                <path d="M2 2L17 12M17 2L2 12" stroke="#ffffff" stroke-width="2.2"/>
+                <path d="M2 2L17 12M17 2L2 12" stroke="#cc142b" stroke-width="1.1"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#ffffff" stroke-width="3.2"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#cc142b" stroke-width="1.8"/>
+                <circle cx="27" cy="6.5" r="1.4" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
+                <circle cx="23.8" cy="11.5" r="1.4" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
+                <circle cx="30.2" cy="11.5" r="1.4" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
+                <circle cx="27" cy="19" r="1.5" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
+              </svg>
+              <span class="market-name">New Zealand</span>
+            </button>
+          </li>
+
+          <!-- Taiwan -->
+          <li>
+            <button class="market-card" type="button" data-market="Taiwan" data-highlight="Culinary, wellness, and island getaway promotions connecting Taipei and Kaohsiung with Bali &amp; Jakarta.">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#fe0000"/>
+                <path d="M5 0H18V13.5H0V5A5 5 0 0 1 5 0Z" fill="#000095"/>
+                <circle cx="9.2" cy="6.8" r="3.2" fill="#ffffff"/>
+                <circle cx="9.2" cy="6.8" r="2.1" fill="#000095"/>
+                <circle cx="9.2" cy="6.8" r="1.5" fill="#ffffff"/>
+              </svg>
+              <span class="market-name">Taiwan</span>
+            </button>
+          </li>
+
+          <!-- Hong Kong -->
+          <li>
+            <button class="market-card" type="button" data-market="Hong Kong" data-highlight="Luxury resort, gastronomy, and weekend short-haul escapes for Hong Kong travelers and trade partners.">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#de2910"/>
+                <!-- Stylized 5-petal white Bauhinia flower -->
+                <g fill="#ffffff" transform="translate(18,13)">
+                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(10)"/>
+                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(82)"/>
+                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(154)"/>
+                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(226)"/>
+                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(298)"/>
+                </g>
+              </svg>
+              <span class="market-name">Hong Kong</span>
+            </button>
+          </li>
+
+          <!-- More -->
+          <li>
+            <button class="market-card" type="button" data-market="Pacific Islands &amp; Regional Partners" data-highlight="Expanding tourism dialogues with Macau, Mongolia, Fiji, Papua New Guinea, and Pacific Island partners.">
+              <span class="more-grid-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  <rect x="3" y="3" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="9.75" y="3" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="16.5" y="3" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="3" y="9.75" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="3" y="16.5" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                  <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="market-name">More</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Interactive Market Insight Banner (updates when a user clicks a market card) -->
+        <div class="market-detail-bar" id="market-detail-bar" hidden aria-live="polite">
+          <div class="market-detail-text">
+            <strong id="market-detail-title">Japan</strong>
+            <span id="market-detail-desc">Flagship Indonesia Travel Fair 2026 in Tokyo (12–14 Dec 2026) and island leisure partnerships.</span>
+          </div>
+          <button class="market-detail-close" id="market-detail-close" type="button" aria-label="Dismiss market highlight">&times;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Event Calendar Banner -->
+    <section class="section calendar-section" id="event-calendar" aria-labelledby="calendar-heading">
+      <div class="container">
+        <div class="calendar-banner">
+          <img
+            class="calendar-banner-bg"
+            src="assets/images/calendar-borobudur.jpg"
+            alt=""
+            width="1400"
+            height="720"
+            loading="lazy"
+          >
+          <div class="calendar-banner-overlay" aria-hidden="true"></div>
+
+          <div class="calendar-copy">
+            <p class="eyebrow eyebrow--light-subtle">
+              <span>EVENT CALENDAR</span>
+              <span class="eyebrow-line" aria-hidden="true"></span>
+            </p>
+            <h2 id="calendar-heading">Plan Your<br>Participation</h2>
+            <p class="calendar-description">
+              Check the complete schedule of Wonderful Indonesia's activities in East Asia and Oceania.
+            </p>
+            <a class="btn btn--navy" href="#featured-events">
+              <span>View Full Schedule</span>
+              <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+                <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Interactive Calendar Widget -->
+          <div class="calendar-card" role="region" aria-label="Interactive activity calendar">
+            <div class="calendar-toolbar">
+              <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="Previous month">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <path d="M10 3.5L5.5 8L10 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <h3 class="cal-month-label" id="cal-month-label" aria-live="polite">December 2026</h3>
+              <button class="cal-nav-btn" id="cal-next" type="button" aria-label="Next month">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+
+            <div class="cal-days" id="cal-days" role="grid" aria-label="Calendar dates">
+              <!-- Populated dynamically with progressive enhancement default for Dec 2026 -->
+            </div>
+
+            <div class="cal-selected-info" id="cal-selected-info" aria-live="polite">
+              <span class="cal-dot cal-dot--event" aria-hidden="true"></span>
+              <span><strong>12 Dec 2026:</strong> Indonesia Travel Fair 2026 in Tokyo</span>
+            </div>
+
+            <ul class="cal-legend" aria-label="Activity categories">
+              <li><span class="cal-dot cal-dot--event" aria-hidden="true"></span>Event</li>
+              <li><span class="cal-dot cal-dot--promotion" aria-hidden="true"></span>Promotion</li>
+              <li><span class="cal-dot cal-dot--other" aria-hidden="true"></span>Other Activities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: About Our Region -->
+    <section class="section about-section" id="about-region" aria-labelledby="about-heading">
+      <!-- Subtle Floral Batik Ornament Bottom-Right -->
+      <svg class="batik-ornament about-ornament" viewBox="0 0 320 260" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M295 30C230 34 184 88 198 152C208 198 258 218 294 186"/>
+          <path d="M312 92C242 74 164 112 154 186C148 228 176 254 214 258"/>
+          <path d="M192 154C154 142 118 168 112 206C108 232 124 252 148 258"/>
+          <path d="M112 216C84 210 58 228 52 256"/>
+          <circle cx="252" cy="138" r="16"/>
+          <circle cx="162" cy="212" r="12"/>
+        </g>
+      </svg>
+
+      <div class="container about-grid">
+        <!-- Staggered 3-Panel Slanted Collage -->
+        <div class="about-collage" aria-label="Highlights connecting Indonesian heritage, islands, and Asia-Pacific cities">
+          <div class="collage-panel collage-panel--left">
+            <img
+              src="assets/images/about-prambanan.jpg"
+              alt="Ancient stone spire of Prambanan Temple against a clear blue sky"
+              width="420"
+              height="580"
+              loading="lazy"
+            >
+          </div>
+          <div class="collage-panel collage-panel--center">
+            <img
+              src="assets/images/about-islands.jpg"
+              alt="Aerial view of emerald islands and turquoise coral reefs in Raja Ampat"
+              width="420"
+              height="580"
+              loading="lazy"
+            >
+          </div>
+          <div class="collage-panel collage-panel--right">
+            <img
+              src="assets/images/about-harbor.jpg"
+              alt="Modern Asia-Pacific harbor skyline and waterfront architecture"
+              width="420"
+              height="580"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow">
+            <span>ABOUT OUR REGION</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <h2 id="about-heading">Bridging Indonesia<br>with East Asia &amp; Oceania</h2>
+          <p class="about-description">
+            From bustling cities to pristine islands, Indonesia offers unforgettable experiences for friends and partners across the region.
+          </p>
+          <a class="btn btn--navy" href="#focus-region">
+            <span>Learn More</span>
+            <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+              <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: News & Updates -->
+    <section class="section news-section" id="news-updates" aria-labelledby="news-heading">
+      <div class="container">
+        <div class="news-header-row">
+          <header class="section-header">
+            <p class="eyebrow">
+              <span>NEWS &amp; UPDATES</span>
+              <span class="eyebrow-line" aria-hidden="true"></span>
+            </p>
+            <h2 id="news-heading">Stay Updated</h2>
+            <p class="section-subtitle">
+              Get the latest news on our activities, partnerships, and tourism developments.
+            </p>
+          </header>
+
+          <a class="view-all-link" href="#news-updates">
+            <span>View All News</span>
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
+              <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="news-grid">
+          <!-- News Card 1 -->
+          <article class="news-card">
+            <img
+              src="assets/images/news-booth.jpg"
+              alt="Wonderful Indonesia pavilion stage and exhibition screen at an Asian travel expo"
+              width="640"
+              height="380"
+              loading="lazy"
+            >
+            <p class="news-date">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <time datetime="2026-11-28">28 Nov 2026</time>
+            </p>
+            <h3>
+              <a class="card-link" href="#news-updates">Wonderful Indonesia Strengthens Promotion in Asia</a>
+            </h3>
+          </article>
+
+          <!-- News Card 2 -->
+          <article class="news-card">
+            <img
+              src="assets/images/news-roadshow.jpg"
+              alt="Tourism delegates and officials standing together on stage at the Indonesia Tourism Roadshow in Australia"
+              width="640"
+              height="380"
+              loading="lazy"
+            >
+            <p class="news-date">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <time datetime="2026-11-25">25 Nov 2026</time>
+            </p>
+            <h3>
+              <a class="card-link" href="#news-updates">Indonesia Tourism Roadshow Concludes in Australia</a>
+            </h3>
+          </article>
+
+          <!-- News Card 3 -->
+          <article class="news-card">
+            <img
+              src="assets/images/news-culture.jpg"
+              alt="Traditional Indonesian dancers in golden crowns and red-gold costumes performing in South Korea"
+              width="640"
+              height="380"
+              loading="lazy"
+            >
+            <p class="news-date">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <time datetime="2026-11-20">20 Nov 2026</time>
+            </p>
+            <h3>
+              <a class="card-link" href="#news-updates">Showcasing Indonesia's Culture in South Korea</a>
+            </h3>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <!-- Decorative Wave Motif Bottom-Right -->
+    <svg class="footer-wave-ornament" viewBox="0 0 440 130" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M18 118C78 86 154 78 214 102C250 116 284 96 270 74C258 56 226 66 236 86"/>
+        <path d="M84 122C146 94 218 94 282 114C334 128 386 92 432 62"/>
+        <path d="M254 96C296 62 356 46 428 42"/>
+        <path d="M312 118C354 98 394 82 434 80"/>
+      </g>
+    </svg>
+
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a class="site-logo site-logo--footer" href="#top">
+            <img
+              class="site-logo-img site-logo-img--footer"
+              src="assets/images/logo-wonderful-indonesia.webp"
+              alt="Wonderful Indonesia"
+              width="480"
+              height="192"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+        <!-- Quick Links Column -->
+        <nav class="footer-links" aria-label="Quick Links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#featured-events">Events</a></li>
+            <li><a href="#about-region">About</a></li>
+            <li><a href="#event-calendar">Promotion</a></li>
+            <li><a href="#focus-region">Partnership</a></li>
+            <li><a href="#news-updates">News</a></li>
+          </ul>
+        </nav>
+
+        <!-- Follow Us Column -->
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <ul class="social-list">
+            <li>
+              <a href="https://www.instagram.com" aria-label="Follow Wonderful Indonesia on Instagram" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="15" height="15" rx="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="14.3" cy="5.7" r="0.9" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com" aria-label="Follow Wonderful Indonesia on YouTube" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <rect x="2" y="4.5" width="16" height="11" rx="3" fill="currentColor"/>
+                  <polygon points="8.4,7.4 13.2,10 8.4,12.6" fill="#0d1e3a"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com" aria-label="Follow Wonderful Indonesia on Facebook" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M11.4 17V10.7H13.6L13.95 8.2H11.4V6.6C11.4 5.88 11.62 5.4 12.66 5.4H14V3.15C13.34 3.07 12.68 3.03 12.02 3.04C10.06 3.04 8.72 4.24 8.72 6.43V8.2H6.5V10.7H8.72V17Z" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com" aria-label="Follow Wonderful Indonesia on TikTok" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M12.4 3V12.2C12.4 13.58 11.28 14.7 9.9 14.7C8.52 14.7 7.4 13.58 7.4 12.2C7.4 10.82 8.52 9.7 9.9 9.7C10.16 9.7 10.42 9.74 10.65 9.82V7.46C10.4 7.42 10.15 7.4 9.9 7.4C7.25 7.4 5.1 9.55 5.1 12.2C5.1 14.85 7.25 17 9.9 17C12.55 17 14.7 14.85 14.7 12.2V7.66C15.65 8.34 16.82 8.74 18.08 8.75V6.45C16.25 6.38 14.8 4.9 14.7 3Z" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com" aria-label="Follow Wonderful Indonesia on X" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+                  <path d="M3.5 3.5L8.78 10.46L3.4 16.5H5.05L9.54 11.46L13.2 16.5H16.6L11.02 9.15L16 3.5H14.35L10.26 8.15L6.95 3.5ZM5.75 4.7H6.62L14.35 15.3H13.48Z" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tagline Quote Column -->
+        <p class="footer-tagline">
+          More Events, More Experiences,<br>
+          A More Wonderful Indonesia.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Wonderful Indonesia. All rights reserved.</p>
+        <ul class="legal-links">
+          <li><a href="#top">Privacy Policy</a></li>
+          <li><a href="#top">Terms of Use</a></li>
+          <li><a href="#top">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Search Dialog -->
+  <dialog class="search-dialog" id="search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="search-dialog-inner">
+      <div class="search-dialog-header">
+        <h2 id="search-dialog-title">Search East Asia &amp; Oceania</h2>
+        <button class="icon-button" id="search-close-btn" type="button" aria-label="Close search dialog">&times;</button>
+      </div>
+      <search>
+        <form class="search-form" id="search-form">
+          <label class="visually-hidden" for="site-search-input">Search events, markets, or news</label>
+          <input
+            type="search"
+            id="site-search-input"
+            name="q"
+            placeholder="Search Tokyo Travel Fair, Sydney Expo, Seoul Roadshow..."
+            autocomplete="off"
+          >
+          <button class="btn btn--navy" type="submit">Search</button>
+        </form>
+      </search>
+      <ul class="search-results" id="search-results" aria-live="polite">
+        <li><a href="#featured-events">Indonesia Travel Fair 2026 in Tokyo — 12–14 Dec 2026</a></li>
+        <li><a href="#featured-events">Wonderful Indonesia Travel Expo 2027 in Sydney — 20–22 Jan 2027</a></li>
+        <li><a href="#featured-events">Indonesia Tourism Roadshow 2027 in Seoul — 15–17 Feb 2027</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
