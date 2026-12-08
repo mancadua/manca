@@ -1606,13 +1606,44 @@ button.cal-day:hover:not(.is-selected) {
 
 @media (min-width: 62rem) {
   .footer-top {
-    grid-template-columns: 1.3fr 0.85fr 1fr 1.35fr;
+    grid-template-columns: 1.75fr 0.75fr 0.95fr 1.15fr;
     align-items: start;
   }
 }
 
+.footer-brand {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
 .site-logo--footer {
   color: #ffffff;
+}
+
+.footer-address {
+  margin: 0;
+  max-inline-size: 36ch;
+  display: grid;
+  gap: 0.35rem;
+  font-style: normal;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.footer-address p {
+  margin: 0;
+}
+
+.footer-address-unit {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.footer-address-street {
+  margin-block-start: 0.2rem;
+  color: #94a3b8;
 }
 
 .footer-links h3,
