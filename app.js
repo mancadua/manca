@@ -1,3 +1,5 @@
+import { INDONESIA_MAP } from './map-data.js';
+
 // Conditional Popover API polyfill per Modern Web Guidance
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
@@ -69,9 +71,11 @@ if (siteHeader && headerInner && siteMenu) {
   }
 
   siteMenu.addEventListener('toggle', (event) => {
+    const isOpen = event.newState === 'open';
     if (menuButton) {
-      menuButton.setAttribute('aria-expanded', String(event.newState === 'open'));
+      menuButton.setAttribute('aria-expanded', String(isOpen));
     }
+    syncHeaderPopoverState();
   });
 
   // Close mobile popover menu when selecting an anchor link inside it
@@ -81,6 +85,29 @@ if (siteHeader && headerInner && siteMenu) {
       siteMenu.hidePopover?.();
     }
   });
+}
+
+function syncHeaderScrollState() {
+  if (!siteHeader) return;
+  siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+}
+
+function syncHeaderPopoverState() {
+  if (!siteHeader) return;
+  const openPopovers = siteHeader.querySelectorAll('[popover]');
+  let anyOpen = false;
+  for (const el of openPopovers) {
+    if (el.matches(':popover-open') || el.classList.contains(':popover-open')) {
+      anyOpen = true;
+      break;
+    }
+  }
+  siteHeader.classList.toggle('has-open-popover', anyOpen);
+}
+
+if (siteHeader) {
+  syncHeaderScrollState();
+  window.addEventListener('scroll', syncHeaderScrollState, { passive: true });
 }
 
 /* ==========================================================================
@@ -94,6 +121,7 @@ function wireFloatingPopover(triggerId, popoverId) {
   popover.addEventListener('toggle', (event) => {
     const isOpen = event.newState === 'open';
     trigger.setAttribute('aria-expanded', String(isOpen));
+    syncHeaderPopoverState();
 
     // JS coordinate fallback when CSS Anchor Positioning `position-area` is unsupported
     if (isOpen && !CSS.supports('position-area', 'block-end')) {
@@ -174,29 +202,249 @@ marketClose?.addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   4. Interactive Event Calendar (Defaults to December 2026)
+   4. Interactive Event Calendar (Defaults to April 2027)
    ========================================================================== */
+const EVENTS_CATALOG = {
+  'sm-japan': {
+    type: 'sales-mission',
+    date: 'Maret 2027',
+    title: 'Sales Mission Pasar Jepang',
+    description: 'Business matching and networking with Japanese travel partners in Tokyo.',
+    image: 'assets/images/event-tokyo.jpg',
+    alt: 'Tokyo skyline with Tokyo Tower and cherry blossoms',
+    href: 'event-detail?slug=sales-mission-pasar-jepang'
+  },
+  'sm-korea': {
+    type: 'sales-mission',
+    date: 'Maret 2027',
+    title: 'Sales Mission Pasar Korea',
+    description: 'Connecting Indonesian tourism sellers with South Korean buyers in Seoul.',
+    image: 'assets/images/event-seoul.jpg',
+    alt: 'Namsan Seoul Tower overlooking Seoul',
+    href: 'event-detail?slug=sales-mission-pasar-korea'
+  },
+  'sm-aus-nz': {
+    type: 'sales-mission',
+    date: '1–9 Apr 2027',
+    title: 'Sales Mission Pasar Australia & Selandia Baru',
+    description: 'Business matching and networking across Auckland & Melbourne.',
+    image: 'assets/images/event-melbourne.jpg',
+    alt: 'Melbourne skyline and Yarra River waterfront at golden hour',
+    href: 'event-detail?slug=sales-mission-pasar-australia-selandia-baru'
+  },
+  'auckland-travel-show': {
+    type: 'bursa-pariwisata',
+    date: '3–4 Apr 2027',
+    title: 'Auckland Travel Show',
+    description: 'Showcasing Indonesia’s best destinations alongside 60+ global exhibitors.',
+    image: 'assets/images/event-auckland.jpg',
+    alt: 'Auckland city skyline and Sky Tower along Waitemata Harbour',
+    href: 'event-detail?slug=auckland-travel-show'
+  },
+  'sm-china-1': {
+    type: 'sales-mission',
+    date: 'Mei 2027',
+    title: 'Sales Mission Pasar Tiongkok 1',
+    description: 'Strategic sellers & buyers networking session for the Shanghai market.',
+    image: 'assets/images/event-shanghai.jpg',
+    alt: 'Shanghai skyline viewed from The Bund',
+    href: 'event-detail?slug=sales-mission-pasar-tiongkok-1'
+  },
+  'seoul-sitf': {
+    type: 'bursa-pariwisata',
+    date: '13–16 Mei 2027',
+    title: 'Seoul International Travel Fair (SITF)',
+    description: 'South Korea’s largest annual travel fair featuring 40 countries and 423 global stakeholders.',
+    image: 'assets/images/event-seoul-sitf.jpg',
+    alt: 'Seoul modern Gangnam and Jamsil skyline along the Han River',
+    href: 'event-detail?slug=seoul-international-travel-fair-sitf'
+  },
+  'drt-shanghai': {
+    type: 'bursa-pariwisata',
+    date: '14–16 Mei 2027',
+    title: 'DRT Show Shanghai',
+    description: 'Asia’s premier specialized marine and diving tourism expo in Shanghai.',
+    image: 'assets/images/event-shanghai-drt.jpg',
+    alt: 'Shanghai Pudong waterfront illuminated along the Huangpu River',
+    href: 'event-detail?slug=drt-show-shanghai'
+  },
+  'sm-china-2': {
+    type: 'sales-mission',
+    date: 'Agustus / September 2027',
+    title: 'Sales Mission Pasar Tiongkok 2',
+    description: 'B2B networking and trade partnerships across Shenzhen & Chengdu.',
+    image: 'assets/images/event-shenzhen-chengdu.jpg',
+    alt: 'Modern Shenzhen Bay waterfront skyline',
+    href: 'event-detail?slug=sales-mission-pasar-tiongkok-2'
+  },
+  'sm-taiwan': {
+    type: 'sales-mission',
+    date: 'September 2027',
+    title: 'Sales Mission Pasar Taiwan',
+    description: 'Connecting Indonesian tourism sellers with potential trade partners in Taipei.',
+    image: 'assets/images/event-taipei.jpg',
+    alt: 'Taipei 101 skyscraper and city skyline at sunset',
+    href: 'event-detail?slug=sales-mission-pasar-taiwan'
+  },
+  'sm-australia-2': {
+    type: 'sales-mission',
+    date: 'September 2027',
+    title: 'Sales Mission Pasar Australia 2',
+    description: 'Expanding bilateral travel partnerships and buyer networks in Sydney.',
+    image: 'assets/images/event-sydney.jpg',
+    alt: 'Sydney Opera House and Harbour Bridge at sunset',
+    href: 'event-detail?slug=sales-mission-pasar-australia-2'
+  },
+  'tej-tokyo': {
+    type: 'bursa-pariwisata',
+    date: '23–26 Sep 2027',
+    title: 'Tourism Expo Japan (TEJ)',
+    description: 'Asia’s flagship international tourism exhibition uniting 74 countries in Tokyo.',
+    image: 'assets/images/event-tokyo-tej.jpg',
+    alt: 'Tokyo Bay and Rainbow Bridge waterfront skyline',
+    href: 'event-detail?slug=tourism-expo-japan-tej'
+  },
+  'luxperience-sydney': {
+    type: 'bursa-pariwisata',
+    date: '12–14 Okt 2027',
+    title: 'Luxperience',
+    description: 'Annual premium luxury travel exhibition connecting bespoke buyers in Sydney.',
+    image: 'assets/images/event-sydney-luxperience.jpg',
+    alt: 'Sydney Harbour Bridge and skyline at twilight',
+    href: 'event-detail?slug=luxperience'
+  }
+};
+
 const CALENDAR_EVENTS = {
-  '2026-11-20': { type: 'other', title: "Showcasing Indonesia's Culture in South Korea" },
-  '2026-11-25': { type: 'promotion', title: 'Indonesia Tourism Roadshow Concludes in Australia' },
-  '2026-11-28': { type: 'event', title: 'Wonderful Indonesia Strengthens Promotion in Asia' },
-  '2026-12-02': { type: 'other', title: 'East Asia Trade Partner Briefing Webinar' },
-  '2026-12-06': { type: 'other', title: 'Cultural Heritage Media Familiarization Trip' },
-  '2026-12-08': { type: 'promotion', title: 'Winter Island Escapes Campaign Launch' },
-  '2026-12-10': { type: 'event', title: 'Tokyo Pre-Fair B2B Tabletop Networking' },
-  '2026-12-12': { type: 'event', title: 'Indonesia Travel Fair 2026 in Tokyo (Day 1)' },
-  '2026-12-13': { type: 'event', title: 'Indonesia Travel Fair 2026 in Tokyo (Day 2)' },
-  '2026-12-14': { type: 'event', title: 'Indonesia Travel Fair 2026 in Tokyo (Day 3)' },
-  '2026-12-18': { type: 'promotion', title: 'Oceania Airlines Co-Op Holiday Showcase' },
-  '2026-12-23': { type: 'other', title: 'Year-End Regional Tourism Partner Appreciation' },
-  '2027-01-14': { type: 'other', title: 'Australia Travel Agents Destination Workshop' },
-  '2027-01-20': { type: 'promotion', title: 'Wonderful Indonesia Travel Expo 2027 — Sydney (Day 1)' },
-  '2027-01-21': { type: 'promotion', title: 'Wonderful Indonesia Travel Expo 2027 — Sydney (Day 2)' },
-  '2027-01-22': { type: 'promotion', title: 'Wonderful Indonesia Travel Expo 2027 — Sydney (Day 3)' },
-  '2027-02-10': { type: 'other', title: 'Korea Media & K-Creator Bali Preview' },
-  '2027-02-15': { type: 'event', title: 'Indonesia Tourism Roadshow 2027 — Seoul (Day 1)' },
-  '2027-02-16': { type: 'event', title: 'Indonesia Tourism Roadshow 2027 — Seoul (Day 2)' },
-  '2027-02-17': { type: 'event', title: 'Indonesia Tourism Roadshow 2027 — Seoul (Day 3)' }
+  '2027-03-01': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Jepang (Tokyo) & Sales Mission Pasar Korea (Seoul)',
+    items: [
+      { id: 'sm-japan', date: '1 Mar 2027 · Tokyo, Jepang' },
+      { id: 'sm-korea', date: '1 Mar 2027 · Seoul, Republik Korea' }
+    ]
+  },
+  '2027-04-01': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Australia & Selandia Baru — Auckland (Opsi 1)',
+    items: [{ id: 'sm-aus-nz', date: '1 Apr 2027 · Auckland (Opsi 1)' }]
+  },
+  '2027-04-03': {
+    type: 'bursa-pariwisata',
+    title: 'Auckland Travel Show — Auckland, Selandia Baru (Day 1)',
+    items: [{ id: 'auckland-travel-show', date: '3 Apr 2027 · Day 1 — Auckland' }]
+  },
+  '2027-04-04': {
+    type: 'bursa-pariwisata',
+    title: 'Auckland Travel Show — Auckland, Selandia Baru (Day 2)',
+    items: [{ id: 'auckland-travel-show', date: '4 Apr 2027 · Day 2 — Auckland' }]
+  },
+  '2027-04-06': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Australia & Selandia Baru — Auckland (Opsi 2)',
+    items: [{ id: 'sm-aus-nz', date: '6 Apr 2027 · Auckland (Opsi 2)' }]
+  },
+  '2027-04-08': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Australia & Selandia Baru — Melbourne (Opsi 1)',
+    items: [{ id: 'sm-aus-nz', date: '8 Apr 2027 · Melbourne (Opsi 1)' }]
+  },
+  '2027-04-09': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Australia & Selandia Baru — Melbourne (Opsi 2)',
+    items: [{ id: 'sm-aus-nz', date: '9 Apr 2027 · Melbourne (Opsi 2)' }]
+  },
+  '2027-05-01': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Tiongkok 1 — Shanghai, RRT',
+    items: [{ id: 'sm-china-1', date: '1 Mei 2027 · Shanghai, RRT' }]
+  },
+  '2027-05-13': {
+    type: 'bursa-pariwisata',
+    title: 'Seoul International Travel Fair (SITF) — Day 1',
+    items: [{ id: 'seoul-sitf', date: '13 Mei 2027 · Day 1 — Seoul' }]
+  },
+  '2027-05-14': {
+    type: 'bursa-pariwisata',
+    title: 'Seoul International Travel Fair (SITF) & DRT Show Shanghai',
+    items: [
+      { id: 'seoul-sitf', date: '14 Mei 2027 · Day 2 — Seoul' },
+      { id: 'drt-shanghai', date: '14 Mei 2027 · Day 1 — Shanghai' }
+    ]
+  },
+  '2027-05-15': {
+    type: 'bursa-pariwisata',
+    title: 'Seoul International Travel Fair (SITF) & DRT Show Shanghai',
+    items: [
+      { id: 'seoul-sitf', date: '15 Mei 2027 · Day 3 — Seoul' },
+      { id: 'drt-shanghai', date: '15 Mei 2027 · Day 2 — Shanghai' }
+    ]
+  },
+  '2027-05-16': {
+    type: 'bursa-pariwisata',
+    title: 'Seoul International Travel Fair (SITF) & DRT Show Shanghai',
+    items: [
+      { id: 'seoul-sitf', date: '16 Mei 2027 · Day 4 — Seoul' },
+      { id: 'drt-shanghai', date: '16 Mei 2027 · Day 3 — Shanghai' }
+    ]
+  },
+  '2027-08-01': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Tiongkok 2 — Shenzhen & Chengdu, RRT',
+    items: [{ id: 'sm-china-2', date: '1 Agu 2027 · Shenzhen & Chengdu' }]
+  },
+  '2027-09-01': {
+    type: 'sales-mission',
+    title: 'Sales Mission Pasar Taiwan (Taipei) & Sales Mission Pasar Australia 2 (Sydney)',
+    items: [
+      { id: 'sm-taiwan', date: '1 Sep 2027 · Taipei, Taiwan' },
+      { id: 'sm-australia-2', date: '1 Sep 2027 · Sydney, Australia' }
+    ]
+  },
+  '2027-09-23': {
+    type: 'bursa-pariwisata',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 1)',
+    items: [{ id: 'tej-tokyo', date: '23 Sep 2027 · Day 1 — Tokyo' }]
+  },
+  '2027-09-24': {
+    type: 'bursa-pariwisata',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 2)',
+    items: [{ id: 'tej-tokyo', date: '24 Sep 2027 · Day 2 — Tokyo' }]
+  },
+  '2027-09-25': {
+    type: 'bursa-pariwisata',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 3)',
+    items: [{ id: 'tej-tokyo', date: '25 Sep 2027 · Day 3 — Tokyo' }]
+  },
+  '2027-09-26': {
+    type: 'bursa-pariwisata',
+    title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (Day 4)',
+    items: [{ id: 'tej-tokyo', date: '26 Sep 2027 · Day 4 — Tokyo' }]
+  },
+  '2027-10-12': {
+    type: 'bursa-pariwisata',
+    title: 'Luxperience — Sydney, Australia (Day 1)',
+    items: [{ id: 'luxperience-sydney', date: '12 Okt 2027 · Day 1 — Sydney' }]
+  },
+  '2027-10-13': {
+    type: 'bursa-pariwisata',
+    title: 'Luxperience — Sydney, Australia (Day 2)',
+    items: [{ id: 'luxperience-sydney', date: '13 Okt 2027 · Day 2 — Sydney' }]
+  },
+  '2027-10-14': {
+    type: 'bursa-pariwisata',
+    title: 'Luxperience — Sydney, Australia (Day 3)',
+    items: [{ id: 'luxperience-sydney', date: '14 Okt 2027 · Day 3 — Sydney' }]
+  }
+};
+
+const MONTHLY_HIGHLIGHTS = {
+  '2027-03': ['sm-japan', 'sm-korea'],
+  '2027-04': ['sm-aus-nz', 'auckland-travel-show'],
+  '2027-05': ['sm-china-1', 'seoul-sitf', 'drt-shanghai'],
+  '2027-08': ['sm-china-2'],
+  '2027-09': ['sm-china-2', 'sm-taiwan', 'sm-australia-2', 'tej-tokyo'],
+  '2027-10': ['luxperience-sydney']
 };
 
 const MONTH_NAMES = [
@@ -208,15 +456,24 @@ const SHORT_MONTHS = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
 ];
 
-let viewYear = 2026;
-let viewMonth = 11; // 0-indexed: 11 = December 2026
-let selectedIso = '2026-12-12';
+let viewYear = 2027;
+let viewMonth = 3; // 0-indexed: 3 = April 2027
+let selectedIso = null;
+
+const initialDateParam = new URLSearchParams(window.location.search).get('date');
+if (initialDateParam && /^\d{4}-\d{2}-\d{2}$/.test(initialDateParam)) {
+  const [y, m] = initialDateParam.split('-').map(Number);
+  if (m >= 1 && m <= 12) {
+    viewYear = y;
+    viewMonth = m - 1;
+    selectedIso = initialDateParam;
+  }
+}
 
 const calMonthLabel = document.getElementById('cal-month-label');
 const calDaysGrid = document.getElementById('cal-days');
 const calPrevBtn = document.getElementById('cal-prev');
 const calNextBtn = document.getElementById('cal-next');
-const calSelectedInfo = document.getElementById('cal-selected-info');
 
 function formatIso(year, monthIndex, day) {
   const mm = String(monthIndex + 1).padStart(2, '0');
@@ -224,29 +481,10 @@ function formatIso(year, monthIndex, day) {
   return `${year}-${mm}-${dd}`;
 }
 
-function updateSelectedCaption(iso) {
-  if (!calSelectedInfo) return;
+function formatHumanDate(iso, shortMonth = false) {
   const [y, m, d] = iso.split('-').map(Number);
-  const humanDate = `${d} ${SHORT_MONTHS[m - 1]} ${y}`;
-  const entry = CALENDAR_EVENTS[iso];
-
-  calSelectedInfo.replaceChildren();
-
-  const dot = document.createElement('span');
-  dot.className = `cal-dot cal-dot--${entry ? entry.type : 'event'}`;
-  dot.setAttribute('aria-hidden', 'true');
-
-  const text = document.createElement('span');
-  const strong = document.createElement('strong');
-  strong.textContent = `${humanDate}: `;
-  text.append(strong);
-  text.append(
-    document.createTextNode(
-      entry ? entry.title : 'No scheduled public exhibition — open for partner inquiries.'
-    )
-  );
-
-  calSelectedInfo.append(dot, text);
+  const monthLabel = shortMonth ? SHORT_MONTHS[m - 1] : MONTH_NAMES[m - 1];
+  return `${d} ${monthLabel} ${y}`;
 }
 
 function renderCalendar() {
@@ -315,13 +553,263 @@ function renderCalendar() {
   calDaysGrid.replaceChildren(fragment);
 }
 
+const highlightsTrack = document.getElementById('highlights-track');
+const highlightsControls = document.getElementById('highlights-controls');
+const highlightsPrev = document.getElementById('highlights-prev');
+const highlightsNext = document.getElementById('highlights-next');
+const highlightsIndicator = document.getElementById('highlights-page-indicator');
+const highlightsDatePill = document.getElementById('highlights-date-pill');
+const highlightsDatePillLabel = document.getElementById('highlights-date-pill-label');
+
+let currentHighlightSlides = 1;
+let currentHighlightPage = 0;
+
+function syncHighlightsNav() {
+  if (!highlightsTrack || !highlightsControls || !highlightsPrev || !highlightsNext || !highlightsIndicator) return;
+  const width = highlightsTrack.clientWidth || 1;
+  const page = Math.min(
+    currentHighlightSlides - 1,
+    Math.max(0, Math.round(highlightsTrack.scrollLeft / width))
+  );
+  currentHighlightPage = page;
+  highlightsPrev.disabled = page <= 0;
+  highlightsNext.disabled = page >= currentHighlightSlides - 1;
+  highlightsIndicator.textContent = `${page + 1} / ${currentHighlightSlides}`;
+}
+
+function getHighlightsForCurrentSelection() {
+  const monthKey = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+  const monthIds = MONTHLY_HIGHLIGHTS[monthKey] || [];
+
+  if (selectedIso) {
+    const dayEntry = CALENDAR_EVENTS[selectedIso];
+    const items = dayEntry
+      ? dayEntry.items
+          .map((ref) => {
+            const base = EVENTS_CATALOG[ref.id];
+            return base ? { ...base, date: ref.date || base.date } : null;
+          })
+          .filter(Boolean)
+      : [];
+    return { mode: 'date', items, monthHasEvents: monthIds.length > 0 };
+  }
+
+  const items = monthIds.map((id) => EVENTS_CATALOG[id]).filter(Boolean);
+  return { mode: 'month', items, monthHasEvents: items.length > 0 };
+}
+
+function renderHighlights() {
+  if (!highlightsTrack) return;
+
+  const { mode, items, monthHasEvents } = getHighlightsForCurrentSelection();
+  highlightsTrack.replaceChildren();
+  highlightsTrack.scrollLeft = 0;
+  currentHighlightPage = 0;
+
+  if (highlightsDatePill && highlightsDatePillLabel) {
+    if (selectedIso) {
+      const shortDate = formatHumanDate(selectedIso, true);
+      highlightsDatePillLabel.textContent = shortDate;
+      highlightsDatePill.setAttribute(
+        'aria-label',
+        `Clear filter for ${formatHumanDate(selectedIso)} and show all ${MONTH_NAMES[viewMonth]} ${viewYear} events`
+      );
+      highlightsDatePill.hidden = false;
+    } else {
+      highlightsDatePill.hidden = true;
+    }
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  if (!items.length) {
+    currentHighlightSlides = 1;
+    if (highlightsControls) highlightsControls.hidden = true;
+
+    const empty = document.createElement('div');
+    empty.className = 'highlights-empty';
+
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'highlights-empty-icon';
+    iconWrap.setAttribute('aria-hidden', 'true');
+    const calSvg = document.createElementNS(SVG_NS, 'svg');
+    calSvg.setAttribute('viewBox', '0 0 24 24');
+    calSvg.setAttribute('width', '20');
+    calSvg.setAttribute('height', '20');
+    const calPath = document.createElementNS(SVG_NS, 'path');
+    calPath.setAttribute(
+      'd',
+      'M8 2v3M16 2v3M3.5 9.5h17M5 5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 21H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 5Z'
+    );
+    calPath.setAttribute('fill', 'none');
+    calPath.setAttribute('stroke', 'currentColor');
+    calPath.setAttribute('stroke-width', '1.7');
+    calPath.setAttribute('stroke-linecap', 'round');
+    calPath.setAttribute('stroke-linejoin', 'round');
+    calSvg.append(calPath);
+    iconWrap.append(calSvg);
+
+    const heading = document.createElement('h4');
+    heading.className = 'highlights-empty-title';
+
+    const msg = document.createElement('p');
+    const actions = document.createElement('div');
+    actions.className = 'highlights-empty-actions';
+
+    const monthYearLabel = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+
+    if (mode === 'date' && selectedIso) {
+      heading.textContent = `No Events on ${formatHumanDate(selectedIso)}`;
+      if (monthHasEvents) {
+        msg.textContent = `There are no scheduled exhibitions or sales missions on this date. Switch back to explore all Wonderful Indonesia activities in ${monthYearLabel}.`;
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'highlights-reset-btn';
+        resetBtn.textContent = `View All ${monthYearLabel} Events`;
+        resetBtn.addEventListener('click', () => {
+          selectedIso = null;
+          renderCalendar();
+          renderHighlights();
+        });
+        actions.append(resetBtn);
+      } else {
+        msg.textContent = `There are no scheduled exhibitions or sales missions on this date. Browse another month or explore our full 2027 calendar across East Asia & Oceania.`;
+      }
+    } else {
+      heading.textContent = `No Events in ${monthYearLabel}`;
+      msg.textContent = `Our promotional calendar is currently quiet in ${monthYearLabel}. Discover upcoming sales missions and international travel fairs across East Asia & Oceania.`;
+    }
+
+    if (mode === 'month' || !monthHasEvents) {
+      const link = document.createElement('a');
+      link.className = 'highlight-event-link';
+      link.href = 'event';
+      link.textContent = 'Explore All 2027 Events →';
+      actions.append(link);
+    }
+
+    empty.append(iconWrap, heading, msg, actions);
+    highlightsTrack.append(empty);
+    return;
+  }
+
+  // Group into slides of 2 items so > 2 events can be slid horizontally
+  const slides = [];
+  for (let i = 0; i < items.length; i += 2) {
+    slides.push(items.slice(i, i + 2));
+  }
+  currentHighlightSlides = slides.length;
+
+  const fragment = document.createDocumentFragment();
+
+  for (const group of slides) {
+    const slide = document.createElement('div');
+    slide.className = 'highlights-slide';
+
+    for (const ev of group) {
+      const article = document.createElement('article');
+      article.className = 'highlight-event-item';
+
+      const thumb = document.createElement('div');
+      thumb.className = 'highlight-event-thumb';
+      const img = document.createElement('img');
+      img.src = ev.image;
+      img.alt = ev.alt;
+      img.width = 320;
+      img.height = 240;
+      img.loading = 'lazy';
+      thumb.append(img);
+
+      const copy = document.createElement('div');
+      copy.className = 'highlight-event-copy';
+
+      const dateP = document.createElement('p');
+      dateP.className = 'highlight-event-date';
+      if (ev.type) {
+        const dot = document.createElement('span');
+        dot.className = `cal-dot cal-dot--${ev.type}`;
+        dot.setAttribute('aria-hidden', 'true');
+        dateP.append(dot);
+      }
+      const dateText = document.createElement('span');
+      dateText.textContent = ev.date;
+      dateP.append(dateText);
+
+      const titleEl = document.createElement('h4');
+      titleEl.className = 'highlight-event-title';
+      titleEl.textContent = ev.title;
+
+      const descP = document.createElement('p');
+      descP.className = 'highlight-event-desc';
+      descP.textContent = ev.description;
+
+      const link = document.createElement('a');
+      link.className = 'highlight-event-link';
+      link.href = ev.href;
+      const span = document.createElement('span');
+      span.textContent = 'Learn More';
+      const arrowSvg = document.createElementNS(SVG_NS, 'svg');
+      arrowSvg.setAttribute('viewBox', '0 0 18 18');
+      arrowSvg.setAttribute('width', '14');
+      arrowSvg.setAttribute('height', '14');
+      arrowSvg.setAttribute('aria-hidden', 'true');
+      const arrowPath = document.createElementNS(SVG_NS, 'path');
+      arrowPath.setAttribute('d', 'M3.75 9H14.25M10 4.75L14.25 9L10 13.25');
+      arrowPath.setAttribute('fill', 'none');
+      arrowPath.setAttribute('stroke', 'currentColor');
+      arrowPath.setAttribute('stroke-width', '1.7');
+      arrowPath.setAttribute('stroke-linecap', 'round');
+      arrowPath.setAttribute('stroke-linejoin', 'round');
+      arrowSvg.append(arrowPath);
+      link.append(span, arrowSvg);
+
+      copy.append(dateP, titleEl, descP, link);
+      article.append(thumb, copy);
+      slide.append(article);
+    }
+
+    fragment.append(slide);
+  }
+
+  highlightsTrack.append(fragment);
+
+  if (highlightsControls) {
+    highlightsControls.hidden = slides.length <= 1;
+  }
+  syncHighlightsNav();
+}
+
+function slideHighlights(direction) {
+  if (!highlightsTrack || currentHighlightSlides <= 1) return;
+  const targetPage = Math.min(currentHighlightSlides - 1, Math.max(0, currentHighlightPage + direction));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const style = getComputedStyle(highlightsTrack);
+  const gap = parseFloat(style.columnGap || style.gap) || 16;
+  const step = highlightsTrack.clientWidth + gap;
+  highlightsTrack.scrollTo({
+    left: targetPage * step,
+    behavior: reduced ? 'auto' : 'smooth'
+  });
+}
+
 calDaysGrid?.addEventListener('click', (event) => {
   const btn = event.target.closest('button.cal-day[data-iso]');
   if (!btn) return;
-  selectedIso = btn.dataset.iso;
+  const clickedIso = btn.dataset.iso;
+  selectedIso = selectedIso === clickedIso ? null : clickedIso;
   renderCalendar();
-  updateSelectedCaption(selectedIso);
+  renderHighlights();
 });
+
+highlightsDatePill?.addEventListener('click', () => {
+  selectedIso = null;
+  renderCalendar();
+  renderHighlights();
+});
+
+highlightsPrev?.addEventListener('click', () => slideHighlights(-1));
+highlightsNext?.addEventListener('click', () => slideHighlights(1));
+highlightsTrack?.addEventListener('scroll', syncHighlightsNav, { passive: true });
 
 calPrevBtn?.addEventListener('click', () => {
   viewMonth -= 1;
@@ -329,7 +817,9 @@ calPrevBtn?.addEventListener('click', () => {
     viewMonth = 11;
     viewYear -= 1;
   }
+  selectedIso = null;
   renderCalendar();
+  renderHighlights();
 });
 
 calNextBtn?.addEventListener('click', () => {
@@ -338,7 +828,9 @@ calNextBtn?.addEventListener('click', () => {
     viewMonth = 0;
     viewYear += 1;
   }
+  selectedIso = null;
   renderCalendar();
+  renderHighlights();
 });
 
 // Clicking an event card jumps to its month & date in the calendar
@@ -351,12 +843,12 @@ for (const jumpLink of document.querySelectorAll('[data-calendar-jump]')) {
     viewMonth = m - 1;
     selectedIso = iso;
     renderCalendar();
-    updateSelectedCaption(selectedIso);
+    renderHighlights();
   });
 }
 
 renderCalendar();
-updateSelectedCaption(selectedIso);
+renderHighlights();
 
 /* ==========================================================================
    5. Native Modal Search Dialog
@@ -369,15 +861,31 @@ const searchForm = document.getElementById('search-form');
 const searchResults = document.getElementById('search-results');
 
 const SEARCH_INDEX = [
-  { title: 'Indonesia Travel Fair 2026 in Tokyo — 12–14 Dec 2026', href: '#featured-events' },
-  { title: 'Wonderful Indonesia Travel Expo 2027 in Sydney — 20–22 Jan 2027', href: '#featured-events' },
-  { title: 'Indonesia Tourism Roadshow 2027 in Seoul — 15–17 Feb 2027', href: '#featured-events' },
-  { title: 'Focus Region: China, Japan, S. Korea, Australia, New Zealand, Taiwan, Hong Kong', href: '#focus-region' },
+  { title: 'Sales Mission Pasar Jepang — Tokyo, Jepang (Maret 2027)', href: 'event' },
+  { title: 'Sales Mission Pasar Korea — Seoul, Republik Korea (Maret 2027)', href: 'event' },
+  { title: 'Sales Mission Pasar Australia & Selandia Baru — Auckland & Melbourne (1–9 April 2027)', href: 'event' },
+  { title: 'Auckland Travel Show — Auckland, Selandia Baru (3–4 April 2027)', href: 'event' },
+  { title: 'Sales Mission Pasar Tiongkok 1 — Shanghai, RRT (Mei 2027)', href: 'event' },
+  { title: 'Seoul International Travel Fair (SITF) — Seoul, Republik Korea (13–16 Mei 2027)', href: 'event' },
+  { title: 'DRT Show Shanghai — Shanghai, RRT (14–16 Mei 2027)', href: 'event' },
+  { title: 'Sales Mission Pasar Tiongkok 2 — Shenzhen & Chengdu, RRT (Agustus/September 2027)', href: 'event' },
+  { title: 'Sales Mission Pasar Taiwan — Taipei, Taiwan (September 2027)', href: 'event' },
+  { title: 'Sales Mission Pasar Australia 2 — Sydney, Australia (September 2027)', href: 'event' },
+  { title: 'Tourism Expo Japan (TEJ) — Tokyo, Jepang (23–26 September 2027)', href: 'event' },
+  { title: 'Luxperience — Sydney, Australia (12–14 Oktober 2027)', href: 'event' },
+  { title: 'Focus Region: China, Japan, S. Korea, Australia, Taiwan', href: '#focus-region' },
   { title: 'Interactive Event Calendar — Plan Your Participation', href: '#event-calendar' },
   { title: 'Wonderful Indonesia Strengthens Promotion in Asia (28 Nov 2026)', href: '#news-updates' },
   { title: 'Indonesia Tourism Roadshow Concludes in Australia (25 Nov 2026)', href: '#news-updates' },
   { title: "Showcasing Indonesia's Culture in South Korea (20 Nov 2026)", href: '#news-updates' }
 ];
+
+function resolveSearchHref(href) {
+  if (href.startsWith('#') && !document.querySelector(href)) {
+    return `./${href}`;
+  }
+  return href;
+}
 
 function renderSearchItems(query = '') {
   if (!searchResults) return;
@@ -391,7 +899,7 @@ function renderSearchItems(query = '') {
   if (!matches.length) {
     const empty = document.createElement('li');
     empty.className = 'search-empty';
-    empty.textContent = `No activities matching "${query}". Try "Tokyo", "Sydney", "Seoul", or "Roadshow".`;
+    empty.textContent = `No activities matching "${query}". Try "Sales Mission", "Auckland", "SITF", "DRT", "TEJ", or "Luxperience".`;
     searchResults.append(empty);
     return;
   }
@@ -399,7 +907,7 @@ function renderSearchItems(query = '') {
   for (const item of matches) {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = item.href;
+    a.href = resolveSearchHref(item.href);
     a.textContent = item.title;
     a.addEventListener('click', () => searchDialog?.close());
     li.append(a);
@@ -428,7 +936,566 @@ searchForm?.addEventListener('submit', (event) => {
   const firstLink = searchResults?.querySelector('a');
   if (firstLink) {
     searchDialog?.close();
-    const target = document.querySelector(firstLink.getAttribute('href'));
-    target?.scrollIntoView({ behavior: 'smooth' });
+    const href = firstLink.getAttribute('href');
+    if (href?.startsWith('#')) {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    } else if (href) {
+      window.location.href = href;
+    }
   }
+});
+
+/* ==========================================================================
+   6. Events Directory Category Filter (/event)
+   ========================================================================== */
+const eventFilters = document.getElementById('event-filters');
+const eventsGrid = document.getElementById('events-grid');
+const eventFilterStatus = document.getElementById('event-filter-status');
+
+if (eventFilters && eventsGrid) {
+  const filterButtons = eventFilters.querySelectorAll('button[data-filter]');
+  const eventCards = eventsGrid.querySelectorAll('.event-card[data-category]');
+
+  eventFilters.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[data-filter]');
+    if (!btn) return;
+    const category = btn.dataset.filter;
+
+    for (const item of filterButtons) {
+      const active = item === btn;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', String(active));
+    }
+
+    let visibleCount = 0;
+    for (const card of eventCards) {
+      const show = category === 'all' || card.dataset.category === category;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    }
+
+    if (eventFilterStatus) {
+      eventFilterStatus.textContent = `Showing ${visibleCount} upcoming ${visibleCount === 1 ? 'activity' : 'activities'}.`;
+    }
+  });
+}
+
+/* ==========================================================================
+   7. Home Featured Events Poster Carousel Controls
+   ========================================================================== */
+const carouselTrack = document.getElementById('events-carousel-track');
+const carouselPrev = document.getElementById('events-carousel-prev');
+const carouselNext = document.getElementById('events-carousel-next');
+
+if (carouselTrack && carouselPrev && carouselNext) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function syncCarouselButtons() {
+    const maxScroll = Math.max(0, carouselTrack.scrollWidth - carouselTrack.clientWidth);
+    carouselPrev.disabled = carouselTrack.scrollLeft <= 4;
+    carouselNext.disabled = carouselTrack.scrollLeft >= maxScroll - 4;
+  }
+
+  function scrollCarousel(direction) {
+    const firstCard = carouselTrack.querySelector('.poster-event-card');
+    const style = getComputedStyle(carouselTrack);
+    const gap = parseFloat(style.columnGap || style.gap) || 20;
+    const step = firstCard ? firstCard.getBoundingClientRect().width + gap : carouselTrack.clientWidth * 0.8;
+    carouselTrack.scrollBy({
+      left: direction * step,
+      behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+    });
+  }
+
+  carouselPrev.addEventListener('click', () => scrollCarousel(-1));
+  carouselNext.addEventListener('click', () => scrollCarousel(1));
+  carouselTrack.addEventListener('scroll', syncCarouselButtons, { passive: true });
+  new ResizeObserver(syncCarouselButtons).observe(carouselTrack);
+  syncCarouselButtons();
+}
+
+/* ==========================================================================
+   8. Hero Video Floating Destination Hotspots (Synced to Video Timestamps)
+   ========================================================================== */
+const heroVideo = document.getElementById('hero-video');
+const heroHotspotsLayer = document.getElementById('hero-hotspots');
+
+const HERO_HOTSPOTS = [
+  {
+    start: 0,
+    end: 7,
+    x: '68%',
+    y: '38%',
+    title: 'Padar Island, Labuan Bajo',
+    region: 'East Nusa Tenggara',
+    description: 'Iconic tri-colored bays and sweeping volcanic ridges rising over Komodo National Park.'
+  },
+  {
+    start: 7,
+    end: 14,
+    x: '71%',
+    y: '43%',
+    title: 'Pink Beach & Komodo Island',
+    region: 'East Nusa Tenggara',
+    description: 'Rare blush-pink coral sands and crystal-clear waters home to the legendary Komodo dragons.'
+  },
+  {
+    start: 14,
+    end: 28,
+    x: '69%',
+    y: '38%',
+    title: 'Borobudur Temple',
+    region: 'Central Java',
+    description: 'The world’s largest Buddhist monument, crowned with ancient stone stupas overlooking the misty Kedu Plain.'
+  },
+  {
+    start: 28,
+    end: 42,
+    x: '70%',
+    y: '41%',
+    title: 'Likupang',
+    region: 'North Sulawesi',
+    description: 'Pristine white-sand coastline, rolling green hills, and vibrant coral reefs at the northern tip of Sulawesi.'
+  },
+  {
+    start: 42,
+    end: 49,
+    x: '68%',
+    y: '40%',
+    title: 'Samosir Island, Lake Toba',
+    region: 'North Sumatra',
+    description: 'A lush volcanic island cradled inside Southeast Asia’s largest crater lake, rich in Batak cultural heritage.'
+  },
+  {
+    start: 49,
+    end: 56,
+    x: '71%',
+    y: '37%',
+    title: 'Sipiso-piso Waterfall',
+    region: 'North Sumatra',
+    description: 'A dramatic 120-meter plunge waterfall framing panoramic views of the northern Lake Toba highlands.'
+  },
+  {
+    start: 56,
+    end: 70,
+    x: '69%',
+    y: '42%',
+    title: 'Mandalika',
+    region: 'Lombok, West Nusa Tenggara',
+    description: 'Turquoise surf bays, sculpted coastal headlands, and world-class sport tourism along Lombok’s southern shore.'
+  },
+  {
+    start: 70,
+    end: 78,
+    x: '70%',
+    y: '43%',
+    title: 'Tanjung Kelayang',
+    region: 'Belitung',
+    description: 'Sculptural giant granite boulders resting along calm emerald waters and powdery white-sand beaches.'
+  },
+  {
+    start: 78,
+    end: 86,
+    x: '68%',
+    y: '37%',
+    title: 'Mount Bromo',
+    region: 'East Java',
+    description: 'Otherworldly volcanic caldera and vast sea of sand glowing beneath golden highland sunrises.'
+  },
+  {
+    start: 86,
+    end: 94,
+    x: '70%',
+    y: '42%',
+    title: 'Morotai Island',
+    region: 'North Maluku',
+    description: 'Untouched Pacific-edge atolls, historic heritage dive sites, and luminous turquoise lagoons.'
+  },
+  {
+    start: 94,
+    end: 102,
+    x: '69%',
+    y: '41%',
+    title: 'Wakatobi',
+    region: 'Southeast Sulawesi',
+    description: 'A UNESCO biosphere reserve at the heart of the Coral Triangle, celebrated for unmatched marine biodiversity.'
+  },
+  {
+    start: 102,
+    end: 110,
+    x: '68%',
+    y: '39%',
+    title: 'Raja Ampat',
+    region: 'Southwest Papua',
+    description: 'Emerald limestone karst islands scattered across crystal lagoons — the crown jewel of Indonesia’s marine paradise.'
+  },
+  {
+    start: 110,
+    end: 118,
+    x: '70%',
+    y: '38%',
+    title: 'Jakarta',
+    region: 'Special Capital Region',
+    description: 'A vibrant cosmopolitan capital blending modern skylines, rich culinary heritage, and cultural landmarks.'
+  },
+  {
+    start: 118,
+    end: 126,
+    x: '69%',
+    y: '41%',
+    title: 'Bali, Island of the Gods',
+    region: 'Bali',
+    description: 'Timeless temple rituals, terraced emerald rice fields, and world-renowned coastal hospitality.'
+  },
+  {
+    start: 126,
+    end: 999,
+    x: '69%',
+    y: '42%',
+    title: 'Riau Islands',
+    region: 'Riau Islands',
+    description: 'Sun-drenched tropical archipelagos offering luxury coastal resorts, sailing, and serene island escapes.'
+  }
+];
+
+if (heroVideo && heroHotspotsLayer) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hotspotNodes = [];
+  let activeIndex = -1;
+  let hoveredIndex = -1;
+
+  for (let i = 0; i < HERO_HOTSPOTS.length; i++) {
+    const item = HERO_HOTSPOTS[i];
+    const wrapper = document.createElement('div');
+    wrapper.className = 'hero-hotspot';
+    wrapper.style.setProperty('--hotspot-x', item.x);
+    wrapper.style.setProperty('--hotspot-y', item.y);
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'hero-hotspot-card';
+    card.setAttribute('aria-expanded', 'false');
+
+    const header = document.createElement('span');
+    header.className = 'hero-hotspot-header';
+
+    const dot = document.createElement('span');
+    dot.className = 'hero-hotspot-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    const title = document.createElement('span');
+    title.className = 'hero-hotspot-title';
+    title.textContent = item.title;
+
+    header.append(dot, title);
+
+    const panel = document.createElement('span');
+    panel.className = 'hero-hotspot-panel';
+
+    const panelInner = document.createElement('span');
+    panelInner.className = 'hero-hotspot-panel-inner';
+
+    const region = document.createElement('span');
+    region.className = 'hero-hotspot-region';
+    region.textContent = item.region;
+
+    const desc = document.createElement('p');
+    desc.className = 'hero-hotspot-desc';
+    desc.textContent = item.description;
+
+    panelInner.append(region, desc);
+    panel.append(panelInner);
+    card.append(header, panel);
+    wrapper.append(card);
+    heroHotspotsLayer.append(wrapper);
+    hotspotNodes.push(wrapper);
+
+    wrapper.addEventListener('mouseenter', () => {
+      hoveredIndex = i;
+      card.setAttribute('aria-expanded', 'true');
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+      if (hoveredIndex === i) hoveredIndex = -1;
+      if (!wrapper.classList.contains('is-expanded')) {
+        card.setAttribute('aria-expanded', 'false');
+      }
+      syncActiveHotspot();
+    });
+
+    card.addEventListener('click', () => {
+      const nextState = !wrapper.classList.contains('is-expanded');
+      for (const node of hotspotNodes) {
+        node.classList.remove('is-expanded');
+        node.querySelector('.hero-hotspot-card')?.setAttribute('aria-expanded', 'false');
+      }
+      if (nextState) {
+        wrapper.classList.add('is-expanded');
+        card.setAttribute('aria-expanded', 'true');
+        hoveredIndex = i;
+      } else {
+        hoveredIndex = -1;
+        syncActiveHotspot();
+      }
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.hero-hotspot')) {
+      let hadExpanded = false;
+      for (const node of hotspotNodes) {
+        if (node.classList.contains('is-expanded')) {
+          node.classList.remove('is-expanded');
+          node.querySelector('.hero-hotspot-card')?.setAttribute('aria-expanded', 'false');
+          hadExpanded = true;
+        }
+      }
+      if (hadExpanded) {
+        hoveredIndex = -1;
+        syncActiveHotspot();
+      }
+    }
+  });
+
+  function setActiveHotspot(index) {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    for (let i = 0; i < hotspotNodes.length; i++) {
+      const isCurrent = i === index;
+      hotspotNodes[i].classList.toggle('is-active', isCurrent);
+      if (!isCurrent) {
+        hotspotNodes[i].classList.remove('is-expanded');
+        hotspotNodes[i].querySelector('.hero-hotspot-card')?.setAttribute('aria-expanded', 'false');
+      }
+    }
+  }
+
+  function syncActiveHotspot() {
+    if (hoveredIndex !== -1) return;
+    const t = heroVideo.currentTime || 0;
+    const idx = HERO_HOTSPOTS.findIndex((item) => t >= item.start && t < item.end);
+    setActiveHotspot(idx === -1 ? 0 : idx);
+  }
+
+  if (prefersReducedMotion.matches) {
+    heroVideo.pause();
+    const rajaAmpatIdx = HERO_HOTSPOTS.findIndex((item) => item.title === 'Raja Ampat');
+    setActiveHotspot(rajaAmpatIdx !== -1 ? rajaAmpatIdx : 0);
+  } else {
+    heroVideo.addEventListener('timeupdate', syncActiveHotspot);
+    heroVideo.addEventListener('loadedmetadata', syncActiveHotspot);
+    syncActiveHotspot();
+    heroVideo.play().catch(() => {});
+  }
+}
+
+/* ==========================================================================
+   9. Interactive Indonesia Archipelago Map (6 Clickable Regions -> 4 Cards)
+   ========================================================================== */
+const mapStage = document.getElementById('archipelago-map-stage');
+const mapHint = document.getElementById('archipelago-hint');
+const mapResults = document.getElementById('archipelago-results');
+const mapRegionTitle = document.getElementById('archipelago-region-title');
+const mapRegionSubtitle = document.getElementById('archipelago-region-subtitle');
+const mapDestGrid = document.getElementById('archipelago-dest-grid');
+const mapResetBtn = document.getElementById('archipelago-reset-btn');
+
+if (mapStage && mapResults && mapDestGrid) {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const PIN_PATH =
+    'M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z';
+
+  function createPinSvg(size = 13) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', PIN_PATH);
+    path.setAttribute('fill', 'currentColor');
+    svg.append(path);
+    return svg;
+  }
+
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'archipelago-svg');
+  svg.setAttribute('viewBox', `0 0 ${INDONESIA_MAP.width} ${INDONESIA_MAP.height}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Interactive regional map of Indonesia');
+
+  const pinsLayer = document.createElement('div');
+  pinsLayer.className = 'archipelago-pins';
+
+  const regionPaths = new Map();
+  const regionPins = new Map();
+  let activeRegionId = null;
+
+  function renderDestinations(region) {
+    if (mapRegionTitle) mapRegionTitle.textContent = region.name;
+    if (mapRegionSubtitle) mapRegionSubtitle.textContent = region.subtitle;
+
+    const fragment = document.createDocumentFragment();
+    for (const dest of region.destinations) {
+      const card = document.createElement('article');
+      card.className = 'archipelago-dest-card';
+
+      const img = document.createElement('img');
+      img.src = dest.image;
+      img.alt = dest.alt;
+      img.width = 720;
+      img.height = 540;
+      img.loading = 'lazy';
+
+      const scrim = document.createElement('div');
+      scrim.className = 'archipelago-dest-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+
+      const pin = document.createElement('span');
+      pin.className = 'archipelago-dest-pin';
+      pin.setAttribute('aria-hidden', 'true');
+      pin.append(createPinSvg(15));
+
+      const body = document.createElement('div');
+      body.className = 'archipelago-dest-body';
+
+      const meta = document.createElement('p');
+      meta.className = 'archipelago-dest-meta';
+      meta.textContent = dest.meta;
+
+      const heading = document.createElement('h4');
+      heading.textContent = dest.title;
+
+      body.append(meta, heading);
+      card.append(img, scrim, pin, body);
+      fragment.append(card);
+    }
+
+    mapDestGrid.replaceChildren(fragment);
+    mapResults.hidden = false;
+    if (mapHint) mapHint.hidden = true;
+  }
+
+  function clearRegionSelection() {
+    activeRegionId = null;
+    for (const path of regionPaths.values()) {
+      path.classList.remove('is-active');
+      path.setAttribute('aria-pressed', 'false');
+    }
+    for (const pin of regionPins.values()) {
+      pin.classList.remove('is-active');
+      pin.setAttribute('aria-pressed', 'false');
+    }
+    mapResults.hidden = true;
+    mapDestGrid.replaceChildren();
+    if (mapHint) mapHint.hidden = false;
+  }
+
+  function selectRegion(regionId) {
+    const region = INDONESIA_MAP.regions.find((r) => r.id === regionId);
+    if (!region) return;
+
+    activeRegionId = regionId;
+    for (const [id, path] of regionPaths.entries()) {
+      const isSelected = id === regionId;
+      path.classList.toggle('is-active', isSelected);
+      path.setAttribute('aria-pressed', String(isSelected));
+    }
+    for (const [id, pin] of regionPins.entries()) {
+      const isSelected = id === regionId;
+      pin.classList.toggle('is-active', isSelected);
+      pin.setAttribute('aria-pressed', String(isSelected));
+    }
+
+    renderDestinations(region);
+
+    // Gently frame map + 4 destination cards together in one viewport when needed
+    const mapWrap = mapStage.closest('.archipelago-map-wrap');
+    if (mapWrap) {
+      const resultsRect = mapResults.getBoundingClientRect();
+      const mapRect = mapWrap.getBoundingClientRect();
+      if (resultsRect.bottom > window.innerHeight - 12 || mapRect.top < 76) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        mapWrap.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  for (const region of INDONESIA_MAP.regions) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('class', 'archipelago-region-path');
+    path.setAttribute('d', region.path);
+    path.setAttribute('fill-rule', 'evenodd');
+    path.setAttribute('tabindex', '0');
+    path.setAttribute('role', 'button');
+    path.setAttribute('aria-label', `Explore ${region.name}`);
+    path.setAttribute('aria-pressed', 'false');
+    path.dataset.region = region.id;
+
+    path.addEventListener('click', () => selectRegion(region.id));
+    path.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectRegion(region.id);
+      }
+    });
+
+    svg.append(path);
+    regionPaths.set(region.id, path);
+
+    const pinBtn = document.createElement('button');
+    pinBtn.type = 'button';
+    pinBtn.className = 'archipelago-pin';
+    pinBtn.style.setProperty('--pin-x', `${((region.pinX / INDONESIA_MAP.width) * 100).toFixed(2)}%`);
+    pinBtn.style.setProperty('--pin-y', `${((region.pinY / INDONESIA_MAP.height) * 100).toFixed(2)}%`);
+    pinBtn.setAttribute('aria-label', `Explore ${region.name}`);
+    pinBtn.setAttribute('aria-pressed', 'false');
+
+    const pinIcon = document.createElement('span');
+    pinIcon.className = 'archipelago-pin-icon';
+    pinIcon.setAttribute('aria-hidden', 'true');
+    pinIcon.append(createPinSvg(12));
+
+    const pinLabel = document.createElement('span');
+    pinLabel.className = 'archipelago-pin-label';
+    pinLabel.textContent = region.name;
+
+    pinBtn.append(pinIcon, pinLabel);
+    pinBtn.addEventListener('click', () => selectRegion(region.id));
+    pinBtn.addEventListener('mouseenter', () => path.classList.add('is-hovered'));
+    pinBtn.addEventListener('mouseleave', () => path.classList.remove('is-hovered'));
+
+    pinsLayer.append(pinBtn);
+    regionPins.set(region.id, pinBtn);
+  }
+
+  mapStage.replaceChildren(svg, pinsLayer);
+  mapResetBtn?.addEventListener('click', clearRegionSelection);
+}
+
+/* ==========================================================================
+   8. Newsletter Subscription Form
+   ========================================================================== */
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterEmail = document.getElementById('newsletter-email');
+const newsletterStatus = document.getElementById('newsletter-status');
+
+newsletterForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!newsletterEmail || !newsletterStatus) return;
+
+  const value = newsletterEmail.value.trim();
+  const isValid = value.length > 0 && newsletterEmail.checkValidity();
+
+  newsletterStatus.hidden = false;
+  if (!isValid) {
+    newsletterStatus.classList.add('is-error');
+    newsletterStatus.textContent = 'Please enter a valid email address to subscribe.';
+    newsletterEmail.focus();
+    return;
+  }
+
+  newsletterStatus.classList.remove('is-error');
+  newsletterStatus.textContent = `Thank you! ${value} is now subscribed to Wonderful Indonesia East Asia & Oceania updates.`;
+  newsletterForm.reset();
 });

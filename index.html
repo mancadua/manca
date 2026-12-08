@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wonderful Indonesia — East Asia &amp; Oceania</title>
   <meta name="description" content="Discover Indonesia's vibrant culture, breathtaking nature, and upcoming tourism events, promotions, and partnerships across East Asia and Oceania.">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Site Header overlaid on Hero -->
@@ -50,23 +52,15 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#featured-events">Events</a></li>
-          <li><a href="#about-region">About</a></li>
-          <li><a href="#event-calendar">Promotion</a></li>
-          <li><a href="#focus-region">Partnership</a></li>
+          <li><a href="event">Events</a></li>
+          <li><a href="#explore-archipelago">Experience</a></li>
           <li><a href="#news-updates">News</a></li>
+          <li><a href="#about-region">About</a></li>
         </ul>
       </nav>
 
       <!-- Header Utility Actions -->
       <div class="header-actions">
-        <button class="icon-button search-trigger" id="search-open-btn" type="button" aria-label="Search activities and news">
-          <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
-            <circle cx="8.75" cy="8.75" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-            <path d="M13 13L16.8 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-        </button>
-
         <div class="lang-picker">
           <button
             class="lang-pill"
@@ -104,26 +98,36 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <img
-        class="hero-bg"
-        src="assets/images/hero-bali.jpg"
-        alt="Pura Ulun Danu Bratan temple on calm Lake Bratan surrounded by misty mountains at sunrise in Bali, Indonesia"
-        width="1600"
-        height="900"
-        fetchpriority="high"
+      <video
+        class="hero-bg hero-video"
+        id="hero-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        poster="assets/images/hero-raja-ampat.jpg"
+        aria-label="Wonderful Indonesia destination montage across the Indonesian archipelago"
       >
+        <source src="assets/videos/hero.mp4" type="video/mp4">
+      </video>
       <div class="hero-scrim" aria-hidden="true"></div>
 
-      <!-- Subtle Batik Watermark Top-Right -->
-      <svg class="batik-ornament hero-ornament" viewBox="0 0 320 320" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="1.4">
-          <path d="M280 20C215 20 175 68 188 126C198 168 242 184 274 156C296 136 292 98 264 88C236 78 214 104 224 130"/>
-          <path d="M310 65C240 42 152 78 142 154C132 222 188 278 256 268"/>
-          <path d="M220 12C170 42 142 96 150 156C116 144 86 164 82 198C78 232 108 260 142 254C168 248 184 222 176 196"/>
-          <circle cx="248" cy="118" r="14"/>
-          <circle cx="130" cy="206" r="12"/>
-        </g>
+      <!-- Subtle Luminous Silk Ribbon Top-Right -->
+      <svg class="hero-light-ribbon" viewBox="0 0 540 280" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroRibbonStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="52%" stop-color="#ffffff" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.08"/>
+          </linearGradient>
+        </defs>
+        <path d="M40 16C180 42 290 156 540 94" fill="none" stroke="url(#heroRibbonStroke)" stroke-width="2"/>
+        <path d="M90 0C220 56 320 184 540 128" fill="none" stroke="url(#heroRibbonStroke)" stroke-width="1.25"/>
       </svg>
+
+      <!-- Floating Destination Hotspots Synced to Hero Video -->
+      <div class="hero-hotspots" id="hero-hotspots" aria-label="Featured Indonesian destinations in video"></div>
 
       <div class="hero-content container">
         <div class="hero-text-box">
@@ -133,198 +137,163 @@
           </p>
           <h1 id="hero-heading">East Asia &amp;<br>Oceania</h1>
           <p class="hero-lead">
-            Discover Indonesia's vibrant culture, breathtaking nature, and endless possibilities across East Asia and Oceania.
+            Discover the beauty, build stronger connections, and create unforgettable experiences across East Asia and Oceania.
           </p>
-          <a class="btn btn--white" href="#featured-events">
-            <span>Explore Our Events</span>
-            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
-              <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+          <div class="hero-cta-group">
+            <a class="btn btn--white btn--hero" href="#featured-events">
+              <span>Explore Activities</span>
+              <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
+                <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
         </div>
-
-        <a class="scroll-cue" href="#featured-events">
-          <span class="mouse-icon" aria-hidden="true">
-            <span class="mouse-wheel"></span>
-          </span>
-          <span>Scroll Down</span>
-        </a>
       </div>
 
-      <!-- Gentle Curved Wave Divider at Hero Bottom -->
-      <svg class="hero-curve" viewBox="0 0 1440 74" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 Q720,76 1440,0 L1440,74 L0,74 Z" fill="#ffffff"/>
+      <!-- Crossing Layered Translucent Silk-Wave Transition -->
+      <svg class="hero-wave" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveSmokeBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c6daf8" stop-opacity="0.38"/>
+            <stop offset="46%" stop-color="#9cbbe9" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.32"/>
+          </linearGradient>
+          <linearGradient id="waveRimLight" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+            <stop offset="28%" stop-color="#ffffff" stop-opacity="0.68"/>
+            <stop offset="68%" stop-color="#dbeafe" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.5"/>
+          </linearGradient>
+          <linearGradient id="waveMistVeil" x1="0%" y1="0%" x2="100%" y2="20%">
+            <stop offset="0%" stop-color="#c8daf6" stop-opacity="0.66"/>
+            <stop offset="32%" stop-color="#dde9fd" stop-opacity="0.46"/>
+            <stop offset="70%" stop-color="#c3d7f6" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#d5e3fa" stop-opacity="0.56"/>
+          </linearGradient>
+          <linearGradient id="waveSurfaceGrad" x1="0%" y1="0%" x2="100%" y2="18%">
+            <stop offset="0%" stop-color="#f7faff"/>
+            <stop offset="30%" stop-color="#ffffff"/>
+            <stop offset="66%" stop-color="#e9f1fd"/>
+            <stop offset="100%" stop-color="#d2e1fa"/>
+          </linearGradient>
+          <linearGradient id="waveBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="52%" stop-color="#ffffff" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+          </linearGradient>
+          <clipPath id="waveSurfaceClip">
+            <path d="M0,108 C195,60 420,82 660,154 C900,224 1180,204 1440,114 L1440,240 L0,240 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- Layer 1: Back frosted glass wave rising into a crest on left-center -->
+        <path
+          d="M0,124 C190,46 420,40 660,126 C895,210 1160,192 1440,110 L1440,240 L0,240 Z"
+          fill="url(#waveSmokeBlue)"
+        />
+        <path
+          d="M0,124 C190,46 420,40 660,126 C895,210 1160,192 1440,110"
+          fill="none"
+          stroke="url(#waveRimLight)"
+          stroke-width="2"
+        />
+
+        <!-- Layer 2: Upper-left diagonal mist veil crossing Layer 1 -->
+        <path
+          d="M0,18 C175,92 390,126 640,170 C895,214 1175,196 1440,102 L1440,240 L0,240 Z"
+          fill="url(#waveMistVeil)"
+        />
+
+        <!-- Layer 3: Main foreground asymmetric wave (white dome left, airy sky glow right) -->
+        <path
+          d="M0,108 C195,60 420,82 660,154 C900,224 1180,204 1440,114 L1440,240 L0,240 Z"
+          fill="url(#waveSurfaceGrad)"
+        />
+
+        <!-- Layer 4: Clipped fade into pure white page canvas along the bottom edge -->
+        <rect x="0" y="168" width="1440" height="72" fill="url(#waveBottomFade)" clip-path="url(#waveSurfaceClip)"/>
       </svg>
     </section>
 
-    <!-- Section 1: Featured Events -->
-    <section class="section events-section" id="featured-events" aria-labelledby="events-heading">
-      <!-- Subtle Floral Batik Ornament Top-Right -->
-      <svg class="batik-ornament events-ornament" viewBox="0 0 280 280" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="1.3">
-          <path d="M250 16C192 22 154 70 166 126C176 170 220 190 254 164"/>
-          <path d="M268 78C208 58 136 92 128 158C120 218 172 264 234 256"/>
-          <path d="M164 134C132 126 102 146 98 178C94 210 122 236 154 230"/>
-          <circle cx="218" cy="116" r="14"/>
-          <circle cx="140" cy="186" r="10"/>
-        </g>
-      </svg>
-
+    <!-- Section 1: Interactive Archipelago Map -->
+    <section class="section archipelago-section" id="explore-archipelago" aria-labelledby="archipelago-heading">
       <div class="container">
-        <header class="section-header section-header--center">
+        <header class="section-header section-header--center archipelago-header">
           <p class="eyebrow eyebrow--centered">
             <span class="eyebrow-line" aria-hidden="true"></span>
-            <span>FEATURED EVENTS</span>
+            <span>EXPLORE THE ARCHIPELAGO</span>
             <span class="eyebrow-line" aria-hidden="true"></span>
           </p>
-          <h2 id="events-heading">Upcoming Activities</h2>
-          <p class="section-subtitle">Be part of our exciting events across East Asia and Oceania.</p>
+          <h2 id="archipelago-heading">Adventure Across<br>17,000 Islands</h2>
+          <p class="section-subtitle archipelago-subtitle">
+            From emerald rainforests and volcanic highlands to untouched coral lagoons, explore Indonesia region by region. Click any island group on the map to uncover four curated favorite destinations.
+          </p>
         </header>
 
-        <div class="events-grid">
-          <!-- Event Card 1 -->
-          <article class="event-card">
-            <div class="media event-media">
-              <img
-                src="assets/images/event-tokyo.jpg"
-                alt="Tokyo skyline featuring Tokyo Tower and blooming pink cherry blossoms"
-                width="640"
-                height="400"
-                loading="lazy"
-              >
-              <div class="date-badge">
-                <span class="date-days">12–14</span>
-                <span class="date-month">Dec 2026</span>
-              </div>
-            </div>
-            <p class="event-location">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
-              </svg>
-              <span>Tokyo, Japan</span>
-            </p>
-            <h3>
-              <a class="card-link" href="#event-calendar" data-calendar-jump="2026-12-12">Indonesia Travel Fair 2026 in Tokyo</a>
-            </h3>
-            <footer class="event-card-footer">
-              <span class="tag-pill">Travel Fair</span>
-              <span class="circle-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14">
-                  <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </footer>
-          </article>
+        <div class="archipelago-map-wrap">
+          <div class="archipelago-map-stage" id="archipelago-map-stage" aria-label="Interactive regional map of Indonesia">
+            <!-- Inline SVG map & clickable regional pin controls populated from map-data.js -->
+          </div>
+          <p class="archipelago-hint" id="archipelago-hint">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+            </svg>
+            <span>Select a region on the map to reveal 4 favorite destinations</span>
+          </p>
+        </div>
 
-          <!-- Event Card 2 -->
-          <article class="event-card">
-            <div class="media event-media">
-              <img
-                src="assets/images/event-sydney.jpg"
-                alt="Sydney Opera House illuminated in golden sunset light along Sydney Harbour"
-                width="640"
-                height="400"
-                loading="lazy"
-              >
-              <div class="date-badge">
-                <span class="date-days">20–22</span>
-                <span class="date-month">Jan 2027</span>
-              </div>
+        <!-- Favorite Destinations Shelf (hidden until a region on the map is clicked) -->
+        <div class="archipelago-results" id="archipelago-results" hidden aria-live="polite">
+          <div class="archipelago-results-header">
+            <div class="archipelago-results-heading">
+              <p class="archipelago-results-kicker">Favorite Destinations</p>
+              <span class="archipelago-results-sep" aria-hidden="true"></span>
+              <h3 class="archipelago-results-title" id="archipelago-region-title"></h3>
             </div>
-            <p class="event-location">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
-              </svg>
-              <span>Sydney, Australia</span>
-            </p>
-            <h3>
-              <a class="card-link" href="#event-calendar" data-calendar-jump="2027-01-20">Wonderful Indonesia Travel Expo 2027</a>
-            </h3>
-            <footer class="event-card-footer">
-              <span class="tag-pill">Promotion</span>
-              <span class="circle-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14">
-                  <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </footer>
-          </article>
+            <button
+              class="archipelago-reset-btn"
+              id="archipelago-reset-btn"
+              type="button"
+              aria-label="Hide destination list"
+            >
+              <span>Reset Map</span>
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
 
-          <!-- Event Card 3 -->
-          <article class="event-card">
-            <div class="media event-media">
-              <img
-                src="assets/images/event-seoul.jpg"
-                alt="Namsan Seoul Tower rising atop Namsan mountain ridge over Seoul"
-                width="640"
-                height="400"
-                loading="lazy"
-              >
-              <div class="date-badge">
-                <span class="date-days">15–17</span>
-                <span class="date-month">Feb 2027</span>
-              </div>
-            </div>
-            <p class="event-location">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
-              </svg>
-              <span>Seoul, South Korea</span>
-            </p>
-            <h3>
-              <a class="card-link" href="#event-calendar" data-calendar-jump="2027-02-15">Indonesia Tourism Roadshow 2027</a>
-            </h3>
-            <footer class="event-card-footer">
-              <span class="tag-pill">Roadshow</span>
-              <span class="circle-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14">
-                  <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </footer>
-          </article>
+          <div class="archipelago-dest-grid" id="archipelago-dest-grid"></div>
         </div>
       </div>
     </section>
 
     <!-- Section 2: Our Focus Region -->
     <section class="section region-section" id="focus-region" aria-labelledby="region-heading">
-      <!-- Subtle East Asia & Oceania Map Watermark -->
-      <svg class="region-map-watermark" viewBox="0 0 420 260" aria-hidden="true">
-        <g fill="currentColor">
-          <!-- Stylized East Asia landmass -->
-          <path d="M90 18L168 12L232 28L264 56L242 84L216 108L182 118L152 104L126 88L98 62Z"/>
-          <!-- Japan archipelago -->
-          <path d="M276 58L288 70L280 92L266 96L270 74Z"/>
-          <!-- Taiwan & Philippines -->
-          <circle cx="238" cy="122" r="6"/>
-          <path d="M236 138L246 146L242 162L232 156Z"/>
-          <!-- Indonesian Archipelago -->
-          <path d="M164 166L190 178L184 186L158 174Z"/>
-          <path d="M196 164L214 162L212 176L196 176Z"/>
-          <path d="M192 188L222 190L220 196L190 194Z"/>
-          <path d="M244 176L274 182L270 194L242 188Z"/>
-          <!-- Australia & New Zealand -->
-          <path d="M232 212L284 204L316 222L312 250L264 256L228 238Z"/>
-          <path d="M342 238L356 226L362 234L348 250Z"/>
-        </g>
-      </svg>
+      <!-- Ultra-HD Vector Dot-Matrix Silhouette of Asia-Pacific & Oceania -->
+      <img
+        class="region-map-watermark"
+        src="assets/images/focus-region-map.svg"
+        alt=""
+        width="1024"
+        height="944"
+        loading="lazy"
+        aria-hidden="true"
+      >
 
       <div class="container">
         <header class="section-header section-header--center">
           <p class="eyebrow eyebrow--centered">
             <span class="eyebrow-line" aria-hidden="true"></span>
-            <span>OUR FOCUS REGION</span>
+            <span>OUR REGIONAL PRESENCE</span>
             <span class="eyebrow-line" aria-hidden="true"></span>
           </p>
-          <h2 id="region-heading">East Asia &amp; Oceania</h2>
+          <h2 id="region-heading">Bringing Indonesia Closer to the World</h2>
           <p class="section-subtitle">Strengthening connections across key markets in the region.</p>
         </header>
 
         <ul class="markets-grid" aria-label="Key markets in East Asia and Oceania">
           <!-- China -->
           <li>
-            <button class="market-card" type="button" data-market="China" data-highlight="Major direct air connectivity &amp; cultural heritage showcases across Beijing, Shanghai, and Guangzhou.">
+            <button class="market-card" type="button" data-market="China" data-highlight="Sales Mission Pasar Tiongkok 1 (Shanghai, Mei 2027), DRT Show Shanghai (14–16 Mei 2027), dan Sales Mission Pasar Tiongkok 2 (Shenzhen &amp; Chengdu, Agu/Sep 2027).">
               <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
                 <rect width="36" height="26" rx="5" fill="#de2910"/>
                 <polygon points="8.5,5 9.6,8.2 13,8.2 10.2,10.2 11.3,13.4 8.5,11.4 5.7,13.4 6.8,10.2 4,8.2 7.4,8.2" fill="#ffde00"/>
@@ -339,7 +308,7 @@
 
           <!-- Japan -->
           <li>
-            <button class="market-card" type="button" data-market="Japan" data-highlight="Flagship Indonesia Travel Fair 2026 in Tokyo (12–14 Dec 2026) and island leisure partnerships.">
+            <button class="market-card" type="button" data-market="Japan" data-highlight="Sales Mission Pasar Jepang di Tokyo (Maret 2027) dan Tourism Expo Japan (TEJ) di Tokyo (23–26 September 2027).">
               <svg class="flag-icon flag-icon--bordered" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
                 <rect x="0.5" y="0.5" width="35" height="25" rx="4.5" fill="#ffffff" stroke="#e2e8f0"/>
                 <circle cx="18" cy="13" r="5.6" fill="#bc002d"/>
@@ -350,7 +319,7 @@
 
           <!-- S. Korea -->
           <li>
-            <button class="market-card" type="button" data-market="South Korea" data-highlight="Indonesia Tourism Roadshow 2027 in Seoul (15–17 Feb 2027) and cultural performance exchanges.">
+            <button class="market-card" type="button" data-market="South Korea" data-highlight="Sales Mission Pasar Korea di Seoul (Maret 2027) dan Seoul International Travel Fair (SITF) di Seoul (13–16 Mei 2027).">
               <svg class="flag-icon flag-icon--bordered" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
                 <rect x="0.5" y="0.5" width="35" height="25" rx="4.5" fill="#ffffff" stroke="#e2e8f0"/>
                 <path d="M13.2 13A4.8 4.8 0 0 1 22.8 13Z" fill="#cd2e3a"/>
@@ -370,7 +339,7 @@
 
           <!-- Australia -->
           <li>
-            <button class="market-card" type="button" data-market="Australia" data-highlight="Wonderful Indonesia Travel Expo 2027 in Sydney (20–22 Jan 2027) and nationwide trade roadshows.">
+            <button class="market-card" type="button" data-market="Australia" data-highlight="Sales Mission Pasar Australia &amp; Selandia Baru (Melbourne, 8–9 Apr 2027), Sales Mission Pasar Australia 2 (Sydney, Sep 2027), dan Luxperience (Sydney, 12–14 Okt 2027).">
               <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
                 <rect width="36" height="26" rx="5" fill="#012169"/>
                 <!-- Union Jack canton -->
@@ -390,27 +359,9 @@
             </button>
           </li>
 
-          <!-- New Zealand -->
-          <li>
-            <button class="market-card" type="button" data-market="New Zealand" data-highlight="Eco-adventure, marine diving, and sustainable island tourism collaborations across Auckland &amp; Wellington.">
-              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
-                <rect width="36" height="26" rx="5" fill="#00247d"/>
-                <path d="M2 2L17 12M17 2L2 12" stroke="#ffffff" stroke-width="2.2"/>
-                <path d="M2 2L17 12M17 2L2 12" stroke="#cc142b" stroke-width="1.1"/>
-                <path d="M9.5 1V13M1 7H18" stroke="#ffffff" stroke-width="3.2"/>
-                <path d="M9.5 1V13M1 7H18" stroke="#cc142b" stroke-width="1.8"/>
-                <circle cx="27" cy="6.5" r="1.4" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
-                <circle cx="23.8" cy="11.5" r="1.4" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
-                <circle cx="30.2" cy="11.5" r="1.4" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
-                <circle cx="27" cy="19" r="1.5" fill="#cc142b" stroke="#ffffff" stroke-width="0.6"/>
-              </svg>
-              <span class="market-name">New Zealand</span>
-            </button>
-          </li>
-
           <!-- Taiwan -->
           <li>
-            <button class="market-card" type="button" data-market="Taiwan" data-highlight="Culinary, wellness, and island getaway promotions connecting Taipei and Kaohsiung with Bali &amp; Jakarta.">
+            <button class="market-card" type="button" data-market="Taiwan" data-highlight="Sales Mission Pasar Taiwan di Taipei (September 2027) yang mempertemukan sellers &amp; buyers serta mitra potensial.">
               <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
                 <rect width="36" height="26" rx="5" fill="#fe0000"/>
                 <path d="M5 0H18V13.5H0V5A5 5 0 0 1 5 0Z" fill="#000095"/>
@@ -419,24 +370,6 @@
                 <circle cx="9.2" cy="6.8" r="1.5" fill="#ffffff"/>
               </svg>
               <span class="market-name">Taiwan</span>
-            </button>
-          </li>
-
-          <!-- Hong Kong -->
-          <li>
-            <button class="market-card" type="button" data-market="Hong Kong" data-highlight="Luxury resort, gastronomy, and weekend short-haul escapes for Hong Kong travelers and trade partners.">
-              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
-                <rect width="36" height="26" rx="5" fill="#de2910"/>
-                <!-- Stylized 5-petal white Bauhinia flower -->
-                <g fill="#ffffff" transform="translate(18,13)">
-                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(10)"/>
-                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(82)"/>
-                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(154)"/>
-                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(226)"/>
-                  <ellipse cx="0" cy="-3.6" rx="1.6" ry="3" transform="rotate(298)"/>
-                </g>
-              </svg>
-              <span class="market-name">Hong Kong</span>
             </button>
           </li>
 
@@ -465,85 +398,608 @@
         <div class="market-detail-bar" id="market-detail-bar" hidden aria-live="polite">
           <div class="market-detail-text">
             <strong id="market-detail-title">Japan</strong>
-            <span id="market-detail-desc">Flagship Indonesia Travel Fair 2026 in Tokyo (12–14 Dec 2026) and island leisure partnerships.</span>
+            <span id="market-detail-desc">Sales Mission Pasar Jepang di Tokyo (Maret 2027) dan Tourism Expo Japan (TEJ) di Tokyo (23–26 September 2027).</span>
           </div>
           <button class="market-detail-close" id="market-detail-close" type="button" aria-label="Dismiss market highlight">&times;</button>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Event Calendar Banner -->
-    <section class="section calendar-section" id="event-calendar" aria-labelledby="calendar-heading">
-      <div class="container">
-        <div class="calendar-banner">
-          <img
-            class="calendar-banner-bg"
-            src="assets/images/calendar-borobudur.jpg"
-            alt=""
-            width="1400"
-            height="720"
-            loading="lazy"
-          >
-          <div class="calendar-banner-overlay" aria-hidden="true"></div>
+    <!-- Section 3: Featured Events -->
+    <section class="section events-section events-section--home" id="featured-events" aria-labelledby="events-heading">
+      <!-- Subtle Floral Batik Ornament Top-Right -->
+      <svg class="batik-ornament events-ornament" viewBox="0 0 280 280" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M250 16C192 22 154 70 166 126C176 170 220 190 254 164"/>
+          <path d="M268 78C208 58 136 92 128 158C120 218 172 264 234 256"/>
+          <path d="M164 134C132 126 102 146 98 178C94 210 122 236 154 230"/>
+          <circle cx="218" cy="116" r="14"/>
+          <circle cx="140" cy="186" r="10"/>
+        </g>
+      </svg>
 
-          <div class="calendar-copy">
-            <p class="eyebrow eyebrow--light-subtle">
-              <span>EVENT CALENDAR</span>
+      <div class="container">
+        <div class="events-header-row">
+          <header class="section-header">
+            <p class="eyebrow">
+              <span>FEATURED EVENTS</span>
               <span class="eyebrow-line" aria-hidden="true"></span>
             </p>
-            <h2 id="calendar-heading">Plan Your<br>Participation</h2>
-            <p class="calendar-description">
-              Check the complete schedule of Wonderful Indonesia's activities in East Asia and Oceania.
-            </p>
-            <a class="btn btn--navy" href="#featured-events">
-              <span>View Full Schedule</span>
-              <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
-                <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+            <h2 id="events-heading">Upcoming Activities</h2>
+            <p class="section-subtitle">Be part of our exciting events across East Asia and Oceania.</p>
+          </header>
+
+          <a class="btn btn--white-elevated" href="event">
+            <span>View All Events</span>
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
+              <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="events-carousel" role="region" aria-roledescription="carousel" aria-label="Upcoming Wonderful Indonesia activities">
+        <button
+          class="carousel-nav-btn carousel-nav-btn--prev"
+          id="events-carousel-prev"
+          type="button"
+          aria-controls="events-carousel-track"
+          aria-label="Previous events"
+        >
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path d="M12.5 4.5L7 10L12.5 15.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="events-carousel-track" id="events-carousel-track" tabindex="0">
+          <!-- 1. Sales Mission Pasar Jepang -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--sales">Sales Mission</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-tokyo.jpg"
+                alt="Tokyo skyline featuring Tokyo Tower and blooming pink cherry blossoms in Japan"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=sales-mission-pasar-jepang">Sales Mission Pasar Jepang</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>Maret 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Tokyo, Jepang</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Sales Mission Pasar Korea -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--sales">Sales Mission</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-seoul.jpg"
+                alt="Namsan Seoul Tower rising atop Namsan mountain ridge over Seoul, South Korea"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=sales-mission-pasar-korea">Sales Mission Pasar Korea</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>Maret 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Seoul, Republik Korea</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Sales Mission Pasar Australia & Selandia Baru -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--sales">Sales Mission</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-melbourne.jpg"
+                alt="Melbourne skyline and Yarra River waterfront at golden hour in Australia"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=sales-mission-pasar-australia-selandia-baru">Sales Mission Pasar Australia &amp; Selandia Baru</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>1–9 Apr 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Auckland &amp; Melbourne</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Auckland Travel Show -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--bursa">Bursa Pariwisata</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-auckland.jpg"
+                alt="Auckland city skyline with Sky Tower and sailboats on Waitemata Harbour, New Zealand"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=auckland-travel-show">Auckland Travel Show</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>3–4 Apr 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Auckland, Selandia Baru</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Sales Mission Pasar Tiongkok 1 -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--sales">Sales Mission</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-shanghai.jpg"
+                alt="Shanghai skyline viewed from The Bund across the Huangpu River, China"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=sales-mission-pasar-tiongkok-1">Sales Mission Pasar Tiongkok 1</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>Mei 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Shanghai, RRT</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Seoul International Travel Fair (SITF) -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--bursa">Bursa Pariwisata</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-seoul-sitf.jpg"
+                alt="Seoul modern Gangnam and Jamsil skyline with Lotte World Tower along the Han River, South Korea"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=seoul-international-travel-fair-sitf">Seoul International Travel Fair (SITF)</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>13–16 Mei 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Seoul, Republik Korea</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. DRT Show Shanghai -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--bursa">Bursa Pariwisata</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-shanghai-drt.jpg"
+                alt="Shanghai Pudong skyline and Oriental Pearl Tower illuminated along the Huangpu River waterfront, China"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=drt-show-shanghai">DRT Show Shanghai</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>14–16 Mei 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Shanghai, RRT</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Sales Mission Pasar Tiongkok 2 -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--sales">Sales Mission</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-shenzhen-chengdu.jpg"
+                alt="Modern coastal skyscrapers and waterfront promenade along Shenzhen Bay, China"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=sales-mission-pasar-tiongkok-2">Sales Mission Pasar Tiongkok 2</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>Agustus / September 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Shenzhen &amp; Chengdu, RRT</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Sales Mission Pasar Taiwan -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--sales">Sales Mission</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-taipei.jpg"
+                alt="Taipei 101 skyscraper and city skyline at sunset framed by green mountains in Taiwan"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=sales-mission-pasar-taiwan">Sales Mission Pasar Taiwan</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>September 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Taipei, Taiwan</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. Sales Mission Pasar Australia 2 -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--sales">Sales Mission</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-sydney.jpg"
+                alt="Sydney Opera House and Sydney Harbour Bridge in golden sunset light, Australia"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=sales-mission-pasar-australia-2">Sales Mission Pasar Australia 2</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>September 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Sydney, Australia</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. Tourism Expo Japan (TEJ) -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--bursa">Bursa Pariwisata</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-tokyo-tej.jpg"
+                alt="Tokyo Bay and Odaiba waterfront with Rainbow Bridge and modern Tokyo skyline, Japan"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=tourism-expo-japan-tej">Tourism Expo Japan (TEJ)</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>23–26 Sep 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Tokyo, Jepang</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. Luxperience -->
+          <article class="poster-event-card">
+            <span class="poster-ribbon poster-ribbon--bursa">Bursa Pariwisata</span>
+            <div class="poster-card-frame">
+              <img
+                src="assets/images/event-sydney-luxperience.jpg"
+                alt="Sydney Harbour Bridge and illuminated city waterfront skyline at twilight, Australia"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+              <div class="poster-card-scrim" aria-hidden="true"></div>
+              <div class="poster-card-body">
+                <h3>
+                  <a class="card-link" href="event-detail?slug=luxperience">Luxperience</a>
+                </h3>
+                <ul class="poster-card-meta">
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>12–14 Okt 2027</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z" fill="currentColor"/>
+                    </svg>
+                    <span>Sydney, Australia</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button
+          class="carousel-nav-btn carousel-nav-btn--next"
+          id="events-carousel-next"
+          type="button"
+          aria-controls="events-carousel-track"
+          aria-label="Next events"
+        >
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path d="M7.5 4.5L13 10L7.5 15.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 4: Event Calendar & Monthly Highlight Activities -->
+    <section class="section calendar-section" id="event-calendar" aria-labelledby="calendar-heading">
+      <div class="container">
+        <div class="calendar-layout">
+          <!-- Left Panel: Plan Your Participation + Interactive Calendar -->
+          <div class="calendar-main-panel">
+            <div class="calendar-copy">
+              <p class="eyebrow calendar-eyebrow">
+                <span>EVENT CALENDAR</span>
+                <span class="eyebrow-line" aria-hidden="true"></span>
+              </p>
+              <h2 id="calendar-heading">Plan Your<br>Participation</h2>
+              <p class="calendar-description">
+                Check the complete schedule of Wonderful Indonesia's activities in East Asia and Oceania.
+              </p>
+              <a class="btn btn--navy" href="event">
+                <span>View Full Schedule</span>
+                <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+                  <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Interactive Calendar Widget -->
+            <div class="calendar-card" role="region" aria-label="Interactive activity calendar">
+              <div class="calendar-toolbar">
+                <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="Previous month">
+                  <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                    <path d="M10 3.5L5.5 8L10 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <h3 class="cal-month-label" id="cal-month-label" aria-live="polite">April 2027</h3>
+                <button class="cal-nav-btn" id="cal-next" type="button" aria-label="Next month">
+                  <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+
+              <div class="cal-days" id="cal-days" role="grid" aria-label="Calendar dates">
+                <!-- Populated dynamically with progressive enhancement default for Apr 2027 -->
+              </div>
+
+              <ul class="cal-legend" aria-label="Activity categories">
+                <li><span class="cal-dot cal-dot--sales-mission" aria-hidden="true"></span>Sales Mission</li>
+                <li><span class="cal-dot cal-dot--bursa-pariwisata" aria-hidden="true"></span>Bursa Pariwisata</li>
+              </ul>
+            </div>
           </div>
 
-          <!-- Interactive Calendar Widget -->
-          <div class="calendar-card" role="region" aria-label="Interactive activity calendar">
-            <div class="calendar-toolbar">
-              <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="Previous month">
-                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                  <path d="M10 3.5L5.5 8L10 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-              <h3 class="cal-month-label" id="cal-month-label" aria-live="polite">December 2026</h3>
-              <button class="cal-nav-btn" id="cal-next" type="button" aria-label="Next month">
-                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                  <path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
+          <!-- Right Panel: Highlight Activities for Selected Month or Date (Slideable when > 2 events) -->
+          <aside class="calendar-highlights-panel" aria-labelledby="highlights-heading">
+            <div class="highlights-header">
+              <p class="eyebrow calendar-eyebrow" id="highlights-heading">
+                <span>HIGHLIGHT ACTIVITIES</span>
+                <span class="eyebrow-line" aria-hidden="true"></span>
+              </p>
+
+              <div class="highlights-header-actions">
+                <button
+                  class="highlights-date-pill"
+                  id="highlights-date-pill"
+                  type="button"
+                  hidden
+                >
+                  <span id="highlights-date-pill-label"></span>
+                  <svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true">
+                    <path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+
+                <div class="highlights-controls" id="highlights-controls" hidden>
+                  <button
+                    class="highlights-nav-btn"
+                    id="highlights-prev"
+                    type="button"
+                    aria-controls="highlights-track"
+                    aria-label="Previous highlight activities"
+                  >
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M10 3.5L5.5 8L10 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <span class="highlights-page-indicator" id="highlights-page-indicator" aria-live="polite">1 / 2</span>
+                  <button
+                    class="highlights-nav-btn"
+                    id="highlights-next"
+                    type="button"
+                    aria-controls="highlights-track"
+                    aria-label="Next highlight activities"
+                  >
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div class="cal-weekdays" aria-hidden="true">
-              <span>Sun</span>
-              <span>Mon</span>
-              <span>Tue</span>
-              <span>Wed</span>
-              <span>Thu</span>
-              <span>Fri</span>
-              <span>Sat</span>
+            <div class="highlights-track" id="highlights-track" aria-live="polite">
+              <!-- Populated dynamically for the active calendar month -->
             </div>
-
-            <div class="cal-days" id="cal-days" role="grid" aria-label="Calendar dates">
-              <!-- Populated dynamically with progressive enhancement default for Dec 2026 -->
-            </div>
-
-            <div class="cal-selected-info" id="cal-selected-info" aria-live="polite">
-              <span class="cal-dot cal-dot--event" aria-hidden="true"></span>
-              <span><strong>12 Dec 2026:</strong> Indonesia Travel Fair 2026 in Tokyo</span>
-            </div>
-
-            <ul class="cal-legend" aria-label="Activity categories">
-              <li><span class="cal-dot cal-dot--event" aria-hidden="true"></span>Event</li>
-              <li><span class="cal-dot cal-dot--promotion" aria-hidden="true"></span>Promotion</li>
-              <li><span class="cal-dot cal-dot--other" aria-hidden="true"></span>Other Activities</li>
-            </ul>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -702,20 +1158,50 @@
         </div>
       </div>
     </section>
+
+    <!-- Section 7: Subscribe to Our Newsletter -->
+    <section class="section newsletter-section" id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-copy">
+            <p class="eyebrow">
+              <span>STAY CONNECTED</span>
+              <span class="eyebrow-line" aria-hidden="true"></span>
+            </p>
+            <h2 id="newsletter-heading">Subscribe to Our Newsletter</h2>
+            <p class="newsletter-description">
+              Receive curated updates on Indonesia’s upcoming sales missions, international travel fairs, destination highlights, and trade partnership opportunities across East Asia &amp; Oceania.
+            </p>
+          </div>
+
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="newsletter-input-group">
+              <label class="visually-hidden" for="newsletter-email">Email address</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="email"
+                autocomplete="email"
+                placeholder="Enter your email address"
+                required
+              >
+              <button class="btn btn--navy" type="submit">
+                <span>Subscribe</span>
+                <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+                  <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <p class="newsletter-note">We respect your inbox — curated regional updates only, unsubscribe anytime.</p>
+            <p class="newsletter-status" id="newsletter-status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Site Footer -->
   <footer class="site-footer">
-    <!-- Decorative Wave Motif Bottom-Right -->
-    <svg class="footer-wave-ornament" viewBox="0 0 440 130" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-        <path d="M18 118C78 86 154 78 214 102C250 116 284 96 270 74C258 56 226 66 236 86"/>
-        <path d="M84 122C146 94 218 94 282 114C334 128 386 92 432 62"/>
-        <path d="M254 96C296 62 356 46 428 42"/>
-        <path d="M312 118C354 98 394 82 434 80"/>
-      </g>
-    </svg>
-
     <div class="container">
       <div class="footer-top">
         <!-- Brand & Office Address Column -->
@@ -731,9 +1217,9 @@
             >
           </a>
           <address class="footer-address">
-            <p class="footer-address-unit">Asisten Deputi Pemasaran Pariwisata Mancanegara III</p>
-            <p>Deputi Bidang Pemasaran<br>Kementerian Pariwisata Republik Indonesia</p>
-            <p class="footer-address-street">Gedung Sapta Pesona, Lantai 10, Jalan Medan Merdeka Barat No. 17, Jakarta Pusat Indonesia</p>
+            <p class="footer-address-unit">Assistant Deputy for International Tourism Marketing II</p>
+            <p>Deputy for Marketing<br>Ministry of Tourism of the Republic of Indonesia</p>
+            <p class="footer-address-street">Sapta Pesona Building, 10th Floor, 17 Medan Merdeka Barat Street, Central Jakarta, Indonesia</p>
           </address>
         </div>
 
@@ -741,11 +1227,10 @@
         <nav class="footer-links" aria-label="Quick Links">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="#featured-events">Events</a></li>
-            <li><a href="#about-region">About</a></li>
-            <li><a href="#event-calendar">Promotion</a></li>
-            <li><a href="#focus-region">Partnership</a></li>
+            <li><a href="event">Events</a></li>
+            <li><a href="#explore-archipelago">Experience</a></li>
             <li><a href="#news-updates">News</a></li>
+            <li><a href="#about-region">About</a></li>
           </ul>
         </nav>
 
@@ -784,21 +1269,8 @@
                 </svg>
               </a>
             </li>
-            <li>
-              <a href="https://x.com" aria-label="Follow Wonderful Indonesia on X" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
-                  <path d="M3.5 3.5L8.78 10.46L3.4 16.5H5.05L9.54 11.46L13.2 16.5H16.6L11.02 9.15L16 3.5H14.35L10.26 8.15L6.95 3.5ZM5.75 4.7H6.62L14.35 15.3H13.48Z" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
           </ul>
         </div>
-
-        <!-- Tagline Quote Column -->
-        <p class="footer-tagline">
-          More Events, More Experiences,<br>
-          A More Wonderful Indonesia.
-        </p>
       </div>
 
       <div class="footer-bottom">
@@ -826,16 +1298,17 @@
             type="search"
             id="site-search-input"
             name="q"
-            placeholder="Search Tokyo Travel Fair, Sydney Expo, Seoul Roadshow..."
+            placeholder="Search Sales Mission, Auckland Travel Show, SITF, TEJ, Luxperience..."
             autocomplete="off"
           >
           <button class="btn btn--navy" type="submit">Search</button>
         </form>
       </search>
       <ul class="search-results" id="search-results" aria-live="polite">
-        <li><a href="#featured-events">Indonesia Travel Fair 2026 in Tokyo — 12–14 Dec 2026</a></li>
-        <li><a href="#featured-events">Wonderful Indonesia Travel Expo 2027 in Sydney — 20–22 Jan 2027</a></li>
-        <li><a href="#featured-events">Indonesia Tourism Roadshow 2027 in Seoul — 15–17 Feb 2027</a></li>
+        <li><a href="event">Sales Mission Pasar Jepang — Tokyo, Jepang (Maret 2027)</a></li>
+        <li><a href="event">Auckland Travel Show — Auckland, Selandia Baru (3–4 April 2027)</a></li>
+        <li><a href="event">Seoul International Travel Fair (SITF) — Seoul, Republik Korea (13–16 Mei 2027)</a></li>
+        <li><a href="event">Tourism Expo Japan (TEJ) — Tokyo, Jepang (23–26 September 2027)</a></li>
       </ul>
     </div>
   </dialog>

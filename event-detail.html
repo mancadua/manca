@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Detail | Wonderful Indonesia — East Asia &amp; Oceania</title>
+  <meta name="description" content="Event schedule, location, and participation information for Wonderful Indonesia activities across East Asia and Oceania.">
+
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="event-detail.js"></script>
+</head>
+<body class="page-event-detail">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Single-Tree Responsive Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <!-- Brand + Regional Label -->
+      <div class="brand-cluster">
+        <a class="site-logo" href="./" aria-label="Wonderful Indonesia — Home">
+          <img
+            class="site-logo-img"
+            src="assets/images/logo-wonderful-indonesia.webp"
+            alt="Wonderful Indonesia"
+            width="480"
+            height="192"
+            fetchpriority="high"
+          >
+        </a>
+
+        <span class="brand-divider" aria-hidden="true"></span>
+
+        <span class="brand-region">East Asia &amp;<br>Oceania</span>
+      </div>
+
+      <!-- Single-Tree Primary Navigation -->
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="event" aria-current="page">Events</a></li>
+          <li><a href="./#explore-archipelago">Experience</a></li>
+          <li><a href="./#news-updates">News</a></li>
+          <li><a href="./#about-region">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Utility Actions -->
+      <div class="header-actions">
+        <div class="lang-picker">
+          <button
+            class="lang-pill"
+            id="lang-trigger"
+            type="button"
+            popovertarget="lang-popover"
+            aria-controls="lang-popover"
+            aria-expanded="false"
+            aria-label="Language: English"
+          >
+            <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <ellipse cx="9" cy="9" rx="3.2" ry="7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M2.3 9H15.7M3.5 5.4H14.5M3.5 12.6H14.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <span id="current-lang-code">EN</span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path d="M4.5 6.5L8 10L11.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="lang-popover" class="floating-popover lang-popover" popover="auto">
+            <ul class="popover-list" id="lang-options">
+              <li><button type="button" data-lang="EN" aria-pressed="true">English (EN)</button></li>
+              <li><button type="button" data-lang="ID" aria-pressed="false">Bahasa Indonesia (ID)</button></li>
+              <li><button type="button" data-lang="JA" aria-pressed="false">日本語 (JA)</button></li>
+              <li><button type="button" data-lang="KO" aria-pressed="false">한국어 (KO)</button></li>
+              <li><button type="button" data-lang="ZH" aria-pressed="false">中文 (ZH)</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Full-Bleed Event Hero Banner (No text overlay, matching indonesia.travel) -->
+    <section class="event-detail-hero" id="event-hero" aria-label="Event banner">
+      <img
+        id="event-hero-img"
+        src="assets/images/event-tokyo.jpg"
+        alt="Event banner photography"
+        width="1440"
+        height="540"
+        fetchpriority="high"
+      >
+      <div class="event-detail-hero-scrim" aria-hidden="true"></div>
+    </section>
+
+    <!-- Main 2-Column Detail Body -->
+    <section class="section event-detail-main">
+      <div class="container">
+        <div class="event-detail-grid">
+          <!-- Left Primary Column -->
+          <article class="event-detail-body">
+            <h1 class="event-detail-title" id="event-title">Loading Event...</h1>
+
+            <div class="event-detail-content" id="event-content">
+              <!-- Populated dynamically by event-detail.js -->
+            </div>
+
+            <hr class="event-detail-divider">
+
+            <!-- Secondary 3-Column Metadata Row -->
+            <div class="event-detail-meta-row" id="event-meta-row">
+              <div class="event-detail-meta-col">
+                <h2 class="event-detail-meta-label">Category</h2>
+                <p id="event-meta-category">—</p>
+              </div>
+              <div class="event-detail-meta-col">
+                <h2 class="event-detail-meta-label">Organizer</h2>
+                <p id="event-meta-organizer">—</p>
+              </div>
+              <div class="event-detail-meta-col">
+                <h2 class="event-detail-meta-label">Location</h2>
+                <p id="event-meta-location">—</p>
+              </div>
+            </div>
+
+            <hr class="event-detail-divider">
+
+            <!-- Venue & Embedded Map Block -->
+            <div class="event-detail-map-block" id="event-map-section">
+              <div class="event-detail-map-header">
+                <p class="event-detail-venue" id="event-venue"></p>
+                <a
+                  class="event-detail-gmaps-link"
+                  id="event-gmaps-link"
+                  href="https://www.google.com/maps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>View on Google Maps</span>
+                  <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+                    <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+              <div class="event-detail-map-frame">
+                <iframe
+                  id="event-map-iframe"
+                  title="Event location map"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Sticky Sidebar -->
+          <aside class="event-detail-sidebar" aria-label="Event summary">
+            <div class="event-sidebar-sticky">
+              <!-- Register CTA Button -->
+              <button class="btn btn--navy event-register-btn" id="event-register-btn" type="button">
+                <span>Register</span>
+                <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+                  <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <!-- Date Block -->
+              <div class="event-sidebar-date-card">
+                <h2 class="event-sidebar-kicker">DATE</h2>
+                <p class="event-sidebar-value" id="sidebar-date">—</p>
+              </div>
+
+              <hr class="event-sidebar-divider">
+
+              <!-- Participation / Access Block -->
+              <div class="event-sidebar-block">
+                <h2 class="event-sidebar-kicker">PARTICIPATION</h2>
+                <p class="event-sidebar-subvalue" id="sidebar-participation">—</p>
+              </div>
+
+              <!-- Destination / City Promo Card -->
+              <a class="event-sidebar-city-card" id="sidebar-calendar-link" href="./#event-calendar">
+                <img
+                  id="sidebar-city-img"
+                  src="assets/images/event-tokyo.jpg"
+                  alt=""
+                  width="480"
+                  height="600"
+                  loading="lazy"
+                >
+                <div class="event-sidebar-city-scrim" aria-hidden="true"></div>
+                <div class="event-sidebar-city-body">
+                  <span class="event-sidebar-city-kicker">View on 2027 Calendar →</span>
+                  <strong id="sidebar-city-name">—</strong>
+                </div>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Related / Upcoming Events Section -->
+    <section class="section event-related-section" aria-labelledby="related-events-heading">
+      <div class="container">
+        <header class="event-related-header">
+          <p class="eyebrow">
+            <span>COMING SOON</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <div class="event-related-title-row">
+            <h2 id="related-events-heading">Upcoming Events</h2>
+            <span class="event-related-rule" aria-hidden="true"></span>
+            <a class="view-all-link" href="event">
+              <span>View All Events</span>
+              <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
+                <path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <div class="event-related-grid" id="related-events-grid">
+          <!-- Populated dynamically with 3 related poster cards -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand & Office Address Column -->
+        <div class="footer-brand">
+          <a class="site-logo site-logo--footer" href="./" aria-label="Wonderful Indonesia — Home">
+            <img
+              class="site-logo-img site-logo-img--footer"
+              src="assets/images/logo-wonderful-indonesia.webp"
+              alt="Wonderful Indonesia"
+              width="480"
+              height="192"
+              loading="lazy"
+            >
+          </a>
+          <address class="footer-address">
+            <p class="footer-address-unit">Assistant Deputy for International Tourism Marketing II</p>
+            <p>Deputy for Marketing<br>Ministry of Tourism of the Republic of Indonesia</p>
+            <p class="footer-address-street">Sapta Pesona Building, 10th Floor, 17 Medan Merdeka Barat Street, Central Jakarta, Indonesia</p>
+          </address>
+        </div>
+
+        <!-- Quick Links Column -->
+        <nav class="footer-links" aria-label="Quick Links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="event" aria-current="page">Events</a></li>
+            <li><a href="./#explore-archipelago">Experience</a></li>
+            <li><a href="./#news-updates">News</a></li>
+            <li><a href="./#about-region">About</a></li>
+          </ul>
+        </nav>
+
+        <!-- Follow Us Column -->
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <ul class="social-list">
+            <li>
+              <a href="https://www.instagram.com" aria-label="Follow Wonderful Indonesia on Instagram" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="15" height="15" rx="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="14.3" cy="5.7" r="0.9" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com" aria-label="Follow Wonderful Indonesia on YouTube" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <rect x="2" y="4.5" width="16" height="11" rx="3" fill="currentColor"/>
+                  <polygon points="8.4,7.4 13.2,10 8.4,12.6" fill="#0d1e3a"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com" aria-label="Follow Wonderful Indonesia on Facebook" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M11.4 17V10.7H13.6L13.95 8.2H11.4V6.6C11.4 5.88 11.62 5.4 12.66 5.4H14V3.15C13.34 3.07 12.68 3.03 12.02 3.04C10.06 3.04 8.72 4.24 8.72 6.43V8.2H6.5V10.7H8.72V17Z" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com" aria-label="Follow Wonderful Indonesia on TikTok" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M12.4 3V12.2C12.4 13.58 11.28 14.7 9.9 14.7C8.52 14.7 7.4 13.58 7.4 12.2C7.4 10.82 8.52 9.7 9.9 9.7C10.16 9.7 10.42 9.74 10.65 9.82V7.46C10.4 7.42 10.15 7.4 9.9 7.4C7.25 7.4 5.1 9.55 5.1 12.2C5.1 14.85 7.25 17 9.9 17C12.55 17 14.7 14.85 14.7 12.2V7.66C15.65 8.34 16.82 8.74 18.08 8.75V6.45C16.25 6.38 14.8 4.9 14.7 3Z" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Wonderful Indonesia. All rights reserved.</p>
+        <ul class="legal-links">
+          <li><a href="./">Privacy Policy</a></li>
+          <li><a href="./">Terms of Use</a></li>
+          <li><a href="./">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

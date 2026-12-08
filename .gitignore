@@ -1,0 +1,2 @@
+# Exclude large local hero video (>100 MB GitHub file limit)
+assets/videos/hero.mp4

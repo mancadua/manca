@@ -12,10 +12,11 @@ There is no bundler, package manager, or build step. Edits to HTML, CSS, and JS 
 
 ```text
 .
-├── index.html       # Full single-page markup, inline SVG icons/flags/ornaments, and native <dialog> search modal
+├── index.html       # Home landing page markup, inline SVG icons/flags/ornaments, and native <dialog> search modal
+├── event.html       # Dedicated /event directory page displaying all featured events with category filters
 ├── styles.css       # Design tokens, logical-property layout, container queries, anchor positioning, and responsive rules
-├── app.js           # Vanilla ES module handling responsive nav, popovers, market cards, calendar widget, and search
-├── server.mjs       # Zero-dependency Node.js static file server (default http://127.0.0.1:4173)
+├── app.js           # Vanilla ES module handling responsive nav, popovers, market cards, calendar widget, search, and event filters
+├── server.mjs       # Zero-dependency Node.js static file server with clean extensionless HTML routes (default http://127.0.0.1:4173)
 └── assets/
     └── images/      # Static photography (JPG) and Wonderful Indonesia brand logo (WEBP)
 ```
@@ -58,7 +59,7 @@ Organized into five modular sections (no build tools or external dependencies ex
 1. **Responsive Site Navigation**: Uses `ResizeObserver` on `#site-header` to measure whether `.header-inner` fits inline (`>= 760px`), toggling `.is-wide` and the `popover` attribute on `#site-menu`.
 2. **Floating Header Popover**: Wires `#lang-popover` (`aria-expanded` syncing, JS positioning fallback, language pill label updates).
 3. **Focus Region Market Cards**: Toggles `.is-active`, `aria-pressed`, and `#market-detail-bar` using `data-market` and `data-highlight` attributes on `.market-card` buttons.
-4. **Interactive Event Calendar**: Renders month grids from `CALENDAR_EVENTS` (defaulting to December 2026 / `2026-12-12`), supports prev/next month navigation, and listens to `[data-calendar-jump]` links on event cards.
+4. **Interactive Event Calendar**: Renders month grids from `CALENDAR_EVENTS` (defaulting to April 2027 / `2027-04-03`), supports prev/next month navigation, and listens to `[data-calendar-jump]` links on event cards.
 5. **Native Modal Search Dialog**: Filters `SEARCH_INDEX` live on input and smooth-scrolls to the selected section anchor on click or form submit.
 
 **DOM safety**: Construct dynamic elements with `document.createElement`, `textContent`, and `replaceChildren()` (as done in `renderCalendar`, `updateSelectedCaption`, and `renderSearchItems`). Avoid `innerHTML`.
@@ -67,7 +68,7 @@ Organized into five modular sections (no build tools or external dependencies ex
 
 Event and news items appear in multiple places. When adding, editing, or removing content, update all relevant sources together:
 - **Upcoming Events**:
-  1. Cards in `index.html` (`#featured-events`, including `data-calendar-jump="YYYY-MM-DD"`).
+  1. Cards in `index.html` (`#featured-events`, including `data-calendar-jump="YYYY-MM-DD"`) and `event.html` (`#featured-events`, including `data-category` and `./?date=YYYY-MM-DD#event-calendar` links).
   2. Date entries in `CALENDAR_EVENTS` in `app.js`.
   3. Entries in `SEARCH_INDEX` in `app.js`.
 - **News & Updates**:
