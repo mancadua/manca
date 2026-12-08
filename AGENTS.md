@@ -40,7 +40,7 @@ node server.mjs
 ### HTML (`index.html`)
 - **Semantic structure**: Uses `<header>`, `<main>`, `<section>`, `<article>`, `<nav>`, `<search>`, `<dialog>`, `<footer>`, and a `.skip-link`.
 - **Single-tree navigation**: `#site-menu` serves both the wide inline desktop nav and the narrow mobile popover without duplicating link markup.
-- **Native UI primitives**: Uses the Popover API (`popover="auto"`, `popovertarget`) for the mobile menu, region picker, and language switcher, and `<dialog closedby="any">` for the search modal.
+- **Native UI primitives**: Uses the Popover API (`popover="auto"`, `popovertarget`) for the mobile menu and language switcher, and `<dialog closedby="any">` for the search modal.
 - **Media & performance**: All `<img>` elements include explicit `width` and `height` attributes. The hero image uses `fetchpriority="high"`; below-the-fold images use `loading="lazy"`. Decorative SVGs carry `aria-hidden="true"`.
 - **Typography**: Loads `Playfair Display` (serif display) and `Plus Jakarta Sans` (UI/body sans) from Google Fonts.
 
@@ -56,7 +56,7 @@ node server.mjs
 ### JavaScript (`app.js`)
 Organized into five modular sections (no build tools or external dependencies except the conditional Popover polyfill from unpkg when native `HTMLElement.prototype.popover` is absent):
 1. **Responsive Site Navigation**: Uses `ResizeObserver` on `#site-header` to measure whether `.header-inner` fits inline (`>= 760px`), toggling `.is-wide` and the `popover` attribute on `#site-menu`.
-2. **Floating Header Popovers**: Wires `#region-popover` and `#lang-popover` (`aria-expanded` syncing, JS positioning fallback, language pill label updates).
+2. **Floating Header Popover**: Wires `#lang-popover` (`aria-expanded` syncing, JS positioning fallback, language pill label updates).
 3. **Focus Region Market Cards**: Toggles `.is-active`, `aria-pressed`, and `#market-detail-bar` using `data-market` and `data-highlight` attributes on `.market-card` buttons.
 4. **Interactive Event Calendar**: Renders month grids from `CALENDAR_EVENTS` (defaulting to December 2026 / `2026-12-12`), supports prev/next month navigation, and listens to `[data-calendar-jump]` links on event cards.
 5. **Native Modal Search Dialog**: Filters `SEARCH_INDEX` live on input and smooth-scrolls to the selected section anchor on click or form submit.
@@ -83,6 +83,6 @@ Event and news items appear in multiple places. When adding, editing, or removin
 After making changes, run `node server.mjs` and verify in a browser:
 - No console errors or 404s for assets, fonts, or scripts.
 - Header switches cleanly between inline desktop nav and mobile popover menu across narrow and wide viewports.
-- Region picker, language switcher, and search modal open, update ARIA states, and dismiss properly (including via Escape / light-dismiss).
+- Language switcher and search modal open, update ARIA states, and dismiss properly (including via Escape / light-dismiss).
 - Clicking `.market-card` buttons updates and dismisses `#market-detail-bar`.
 - Calendar month navigation, date selection, and event card `[data-calendar-jump]` links work as expected.

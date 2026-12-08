@@ -208,24 +208,13 @@ button {
   background-color: rgba(16, 35, 68, 0.22);
 }
 
-.region-trigger {
-  anchor-name: --region-trigger;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding-block: 0.2rem;
-  padding-inline: 0.35rem;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-navy-900);
-  text-align: start;
-}
-
-.region-trigger-text {
+.brand-region {
+  display: inline-block;
+  padding-inline: 0.2rem;
   font-size: 0.74rem;
   font-weight: 600;
   line-height: 1.22;
+  color: var(--color-navy-900);
 }
 
 .chevron-icon {
@@ -233,7 +222,6 @@ button {
   transition: rotate 0.2s ease;
 }
 
-.region-trigger[aria-expanded="true"] .chevron-icon,
 .lang-pill[aria-expanded="true"] .chevron-icon {
   rotate: 180deg;
 }
@@ -418,7 +406,7 @@ button {
   background: #ffffff;
 }
 
-/* Floating Region & Language Popovers */
+/* Floating Language Popover */
 .floating-popover {
   margin: 0;
   margin-block-start: 0.45rem;
@@ -433,14 +421,6 @@ button {
   box-shadow: var(--shadow-popover);
 }
 
-.region-popover {
-  position: absolute;
-  position-anchor: --region-trigger;
-  position-area: block-end span-inline-end;
-  position-try-fallbacks: flip-block, flip-inline;
-  inset: auto;
-}
-
 .lang-popover {
   position: absolute;
   position-anchor: --lang-trigger;
@@ -450,7 +430,6 @@ button {
 }
 
 @supports not (position-area: block-end) {
-  .region-popover,
   .lang-popover {
     position: fixed;
     margin: 0;
@@ -527,12 +506,8 @@ button {
     block-size: 1.45rem;
   }
 
-  .site-header:not(.is-wide) .region-trigger {
-    padding-inline: 0.15rem;
-    gap: 0.2rem;
-  }
-
-  .site-header:not(.is-wide) .region-trigger-text {
+  .site-header:not(.is-wide) .brand-region {
+    padding-inline: 0.1rem;
     font-size: 0.68rem;
   }
 

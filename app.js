@@ -84,7 +84,7 @@ if (siteHeader && headerInner && siteMenu) {
 }
 
 /* ==========================================================================
-   2. Floating Header Popovers (Region & Language) + Anchor Fallback
+   2. Floating Header Popover (Language) + Anchor Fallback
    ========================================================================== */
 function wireFloatingPopover(triggerId, popoverId) {
   const trigger = document.getElementById(triggerId);
@@ -113,7 +113,6 @@ function wireFloatingPopover(triggerId, popoverId) {
   });
 }
 
-wireFloatingPopover('region-trigger', 'region-popover');
 wireFloatingPopover('lang-trigger', 'lang-popover');
 
 // Language option switcher
@@ -135,14 +134,6 @@ if (langOptions && currentLangCode && langTrigger) {
     langPopover?.hidePopover?.();
   });
 }
-
-// Close region popover on link click
-const regionPopover = document.getElementById('region-popover');
-regionPopover?.addEventListener('click', (event) => {
-  if (event.target.closest('a')) {
-    regionPopover.hidePopover?.();
-  }
-});
 
 /* ==========================================================================
    3. Focus Region Market Cards Interactive Insight Bar

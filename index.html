@@ -17,7 +17,7 @@
   <header class="site-header" id="site-header">
     <div class="header-inner container">
       <div class="brand-cluster">
-        <a class="site-logo" href="#top">
+        <a class="site-logo" href="./" aria-current="page" aria-label="Wonderful Indonesia — Home">
           <img
             class="site-logo-img"
             src="assets/images/logo-wonderful-indonesia.webp"
@@ -29,31 +29,7 @@
 
         <span class="brand-divider" aria-hidden="true"></span>
 
-        <div class="region-picker">
-          <button
-            class="region-trigger"
-            id="region-trigger"
-            type="button"
-            popovertarget="region-popover"
-            aria-controls="region-popover"
-            aria-expanded="false"
-          >
-            <span class="region-trigger-text">East Asia &amp;<br>Oceania</span>
-            <svg class="chevron-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-              <path d="M4 6.25L8 10.25L12 6.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div id="region-popover" class="floating-popover region-popover" popover="auto">
-            <p class="popover-heading">Select Region</p>
-            <ul class="popover-list">
-              <li><a href="#focus-region" aria-current="true">East Asia &amp; Oceania</a></li>
-              <li><a href="#focus-region">Southeast Asia (ASEAN)</a></li>
-              <li><a href="#focus-region">South &amp; Central Asia</a></li>
-              <li><a href="#focus-region">Europe &amp; Americas</a></li>
-              <li><a href="#focus-region">Middle East &amp; Africa</a></li>
-            </ul>
-          </div>
-        </div>
+        <span class="brand-region">East Asia &amp;<br>Oceania</span>
       </div>
 
       <!-- Primary Navigation (Single Semantic Tree for Narrow Popover & Wide Inline) -->
@@ -74,7 +50,7 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#featured-events" aria-current="page">Events</a></li>
+          <li><a href="#featured-events">Events</a></li>
           <li><a href="#about-region">About</a></li>
           <li><a href="#event-calendar">Promotion</a></li>
           <li><a href="#focus-region">Partnership</a></li>
@@ -744,7 +720,7 @@
       <div class="footer-top">
         <!-- Brand & Office Address Column -->
         <div class="footer-brand">
-          <a class="site-logo site-logo--footer" href="#top">
+          <a class="site-logo site-logo--footer" href="./" aria-label="Wonderful Indonesia — Home">
             <img
               class="site-logo-img site-logo-img--footer"
               src="assets/images/logo-wonderful-indonesia.webp"
