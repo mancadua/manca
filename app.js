@@ -1380,10 +1380,12 @@ if (heroVideo && heroHotspotsLayer) {
     }
   }
 
+  const HOTSPOT_LEAD_SECONDS = 0.5;
+
   function syncActiveHotspot() {
     if (hoveredIndex !== -1) return;
-    const t = heroVideo.currentTime || 0;
-    const idx = HERO_HOTSPOTS.findIndex((item) => t >= item.start && t < item.end);
+    const currentTime = (heroVideo.currentTime || 0) + HOTSPOT_LEAD_SECONDS;
+    const idx = HERO_HOTSPOTS.findIndex((item) => currentTime >= item.start && currentTime < item.end);
     setActiveHotspot(idx === -1 ? 0 : idx);
   }
 
