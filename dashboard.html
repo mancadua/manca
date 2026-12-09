@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard — Wonderful Indonesia East Asia &amp; Oceania</title>
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <!-- Login Gate View -->
+  <section class="admin-login-screen" id="admin-login-view" aria-labelledby="admin-login-title">
+    <img
+      class="admin-login-map"
+      src="assets/images/focus-region-map.svg"
+      alt=""
+      width="1024"
+      height="944"
+      aria-hidden="true"
+    >
+
+    <div class="admin-login-card">
+      <div class="admin-login-brand">
+        <img
+          src="assets/images/logo-wonderful-indonesia.webp"
+          alt="Wonderful Indonesia"
+          width="480"
+          height="192"
+        >
+        <span class="admin-badge">Admin Portal</span>
+      </div>
+
+      <h1 id="admin-login-title">Sign In to Dashboard</h1>
+      <p class="admin-login-subtitle">
+        Manage Events and News content for Wonderful Indonesia — East Asia &amp; Oceania.
+      </p>
+
+      <form class="admin-login-form" id="admin-login-form" novalidate>
+        <div class="admin-field">
+          <label for="admin-username">Username</label>
+          <input
+            id="admin-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter admin username"
+            required
+          >
+        </div>
+
+        <div class="admin-field">
+          <label for="admin-password">Password</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter admin password"
+            required
+          >
+        </div>
+
+        <p class="admin-login-error" id="admin-login-error" role="alert" hidden></p>
+
+        <button class="admin-btn admin-btn--primary admin-btn--full" type="submit">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="admin-login-footer">
+        <a href="./">← Back to Public Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Dashboard View -->
+  <div class="admin-app" id="admin-app-view" hidden>
+    <header class="admin-topbar">
+      <div class="admin-container admin-topbar-inner">
+        <div class="admin-topbar-brand">
+          <a href="./" class="admin-logo-link" aria-label="Wonderful Indonesia — Home">
+            <img
+              src="assets/images/logo-wonderful-indonesia.webp"
+              alt="Wonderful Indonesia"
+              width="480"
+              height="192"
+            >
+          </a>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <div class="admin-topbar-titles">
+            <span class="admin-topbar-kicker">Content Management</span>
+            <span class="admin-topbar-region">East Asia &amp; Oceania</span>
+          </div>
+        </div>
+
+        <nav class="admin-preview-nav" aria-label="Preview website pages">
+          <a href="./" target="_blank" rel="noopener noreferrer">View Home</a>
+          <a href="event" target="_blank" rel="noopener noreferrer">View Events</a>
+          <a href="news" target="_blank" rel="noopener noreferrer">View News</a>
+        </nav>
+
+        <div class="admin-topbar-actions">
+          <button class="admin-btn admin-btn--ghost" type="button" id="admin-export-btn">Export JSON</button>
+          <button class="admin-btn admin-btn--danger-outline" type="button" id="admin-logout-btn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-container">
+        <!-- Dashboard Header -->
+        <div class="admin-page-head">
+          <div>
+            <p class="admin-eyebrow">ADMINISTRATOR WORKSPACE</p>
+            <h1>Website Content Dashboard</h1>
+            <p class="admin-page-desc">
+              Add, edit, or remove upcoming events and regional news articles. All changes sync immediately across Home, Events, Event Detail, and News pages.
+            </p>
+          </div>
+          <div class="admin-sync-badge" id="admin-sync-badge">
+            <span class="admin-sync-dot" aria-hidden="true"></span>
+            <span id="admin-sync-label">Default Seed Data Active</span>
+          </div>
+        </div>
+
+        <!-- KPI Stats Strip -->
+        <section class="admin-stats-grid" aria-label="Content statistics">
+          <article class="admin-stat-card">
+            <p class="admin-stat-label">Total Events</p>
+            <p class="admin-stat-value" id="stat-total-events">0</p>
+          </article>
+          <article class="admin-stat-card">
+            <p class="admin-stat-label">Sales Missions</p>
+            <p class="admin-stat-value" id="stat-sales-missions">0</p>
+          </article>
+          <article class="admin-stat-card">
+            <p class="admin-stat-label">International Exhibitions</p>
+            <p class="admin-stat-value" id="stat-exhibitions">0</p>
+          </article>
+          <article class="admin-stat-card">
+            <p class="admin-stat-label">News Articles</p>
+            <p class="admin-stat-value" id="stat-total-news">0</p>
+          </article>
+        </section>
+
+        <!-- Section Tabs -->
+        <div class="admin-tabs-bar" role="tablist" aria-label="Content sections">
+          <button
+            class="admin-tab is-active"
+            id="tab-events"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-events"
+            data-tab="events"
+          >
+            <span>Manage Events</span>
+            <span class="admin-tab-count" id="tab-count-events">0</span>
+          </button>
+          <button
+            class="admin-tab"
+            id="tab-news"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-news"
+            data-tab="news"
+          >
+            <span>Manage News</span>
+            <span class="admin-tab-count" id="tab-count-news">0</span>
+          </button>
+        </div>
+
+        <!-- Events Management Panel -->
+        <section class="admin-panel" id="panel-events" role="tabpanel" aria-labelledby="tab-events">
+          <div class="admin-toolbar">
+            <div class="admin-toolbar-filters">
+              <input
+                class="admin-search-input"
+                id="events-search-input"
+                type="search"
+                placeholder="Search events by title, city, or country..."
+                aria-label="Search events"
+              >
+              <select class="admin-select" id="events-category-filter" aria-label="Filter events by category">
+                <option value="all">All Categories</option>
+                <option value="sales-mission">Sales Mission</option>
+                <option value="bursa-pariwisata">International Exhibition</option>
+              </select>
+            </div>
+            <div class="admin-toolbar-actions">
+              <button class="admin-btn admin-btn--ghost" type="button" id="reset-events-btn">Reset Default Events</button>
+              <button class="admin-btn admin-btn--primary" type="button" id="add-event-btn">+ Add Event</button>
+            </div>
+          </div>
+
+          <div class="admin-list" id="admin-events-list"></div>
+          <p class="admin-empty-msg" id="admin-events-empty" hidden>No events match your search.</p>
+        </section>
+
+        <!-- News Management Panel -->
+        <section class="admin-panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+          <div class="admin-toolbar">
+            <div class="admin-toolbar-filters">
+              <input
+                class="admin-search-input"
+                id="news-search-input"
+                type="search"
+                placeholder="Search news by title, market, or summary..."
+                aria-label="Search news"
+              >
+              <select class="admin-select" id="news-category-filter" aria-label="Filter news by category">
+                <option value="all">All Categories</option>
+                <option value="quality-tourism">Quality Tourism</option>
+                <option value="market-expansion">Market Expansion</option>
+                <option value="international-promotion">International Promotion</option>
+                <option value="industry-update">Industry Update</option>
+              </select>
+            </div>
+            <div class="admin-toolbar-actions">
+              <button class="admin-btn admin-btn--ghost" type="button" id="reset-news-btn">Reset Default News</button>
+              <button class="admin-btn admin-btn--primary" type="button" id="add-news-btn">+ Add News</button>
+            </div>
+          </div>
+
+          <div class="admin-list" id="admin-news-list"></div>
+          <p class="admin-empty-msg" id="admin-news-empty" hidden>No news articles match your search.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Event Dialog -->
+  <dialog class="admin-dialog" id="event-modal" closedby="any" aria-labelledby="event-modal-title">
+    <form class="admin-modal-form" id="event-form">
+      <div class="admin-modal-header">
+        <h2 id="event-modal-title">Add New Event</h2>
+        <button class="admin-modal-close" type="button" data-close-dialog="event-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <input type="hidden" id="event-edit-index" value="-1">
+
+        <div class="admin-form-grid">
+          <div class="admin-field admin-field--full">
+            <label for="ev-title">Event Title *</label>
+            <input id="ev-title" type="text" required placeholder="e.g., Osaka Travel Showcase 2027">
+          </div>
+
+          <div class="admin-field">
+            <label for="ev-category">Category *</label>
+            <select id="ev-category" required>
+              <option value="sales-mission">Sales Mission</option>
+              <option value="bursa-pariwisata">International Exhibition</option>
+            </select>
+          </div>
+
+          <div class="admin-field">
+            <label for="ev-calendar-iso">Calendar Start Date *</label>
+            <input id="ev-calendar-iso" type="date" required value="2027-06-15">
+          </div>
+
+          <div class="admin-field">
+            <label for="ev-short-date">Display Date *</label>
+            <input id="ev-short-date" type="text" required placeholder="e.g., 15–17 Jun 2027">
+          </div>
+
+          <div class="admin-field">
+            <label for="ev-location">Location (City, Country) *</label>
+            <input id="ev-location" type="text" required placeholder="e.g., Osaka, Japan">
+          </div>
+
+          <div class="admin-field admin-field--full">
+            <span class="admin-field-label">Target Market Filter(s) *</span>
+            <div class="admin-checkbox-group" id="ev-markets-group">
+              <label class="admin-check-pill"><input type="checkbox" value="china"><span>China</span></label>
+              <label class="admin-check-pill"><input type="checkbox" value="japan"><span>Japan</span></label>
+              <label class="admin-check-pill"><input type="checkbox" value="korea"><span>S. Korea</span></label>
+              <label class="admin-check-pill"><input type="checkbox" value="australia"><span>Australia</span></label>
+              <label class="admin-check-pill"><input type="checkbox" value="taiwan"><span>Taiwan</span></label>
+              <label class="admin-check-pill"><input type="checkbox" value="more"><span>New Zealand &amp; Oceania</span></label>
+            </div>
+          </div>
+
+          <div class="admin-field admin-field--full">
+            <label for="ev-venue">Venue / District</label>
+            <input id="ev-venue" type="text" placeholder="e.g., INTEX Osaka Exhibition Center, Japan">
+          </div>
+
+          <div class="admin-field">
+            <label for="ev-image-preset">Cover Image Preset</label>
+            <select id="ev-image-preset"></select>
+          </div>
+
+          <div class="admin-field">
+            <label for="ev-image-url">Or Custom Image Path / URL</label>
+            <input id="ev-image-url" type="text" placeholder="assets/images/event-tokyo.jpg or https://...">
+          </div>
+
+          <div class="admin-field admin-field--full">
+            <label for="ev-desc">Short Description *</label>
+            <textarea id="ev-desc" rows="3" required placeholder="Brief summary shown on event cards and detail overview..."></textarea>
+          </div>
+
+          <div class="admin-field admin-field--full">
+            <label for="ev-organizer">Organizer</label>
+            <input id="ev-organizer" type="text" value="Assistant Deputy for International Tourism Marketing II, Ministry of Tourism RI">
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button class="admin-btn admin-btn--ghost" type="button" data-close-dialog="event-modal">Cancel</button>
+        <button class="admin-btn admin-btn--primary" type="submit" id="event-submit-btn">Save Event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add / Edit News Dialog -->
+  <dialog class="admin-dialog" id="news-modal" closedby="any" aria-labelledby="news-modal-title">
+    <form class="admin-modal-form" id="news-form">
+      <div class="admin-modal-header">
+        <h2 id="news-modal-title">Add New News Article</h2>
+        <button class="admin-modal-close" type="button" data-close-dialog="news-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <input type="hidden" id="news-edit-index" value="-1">
+
+        <div class="admin-form-grid">
+          <div class="admin-field admin-field--full">
+            <label for="nw-title">Headline *</label>
+            <input id="nw-title" type="text" required placeholder="e.g., Wonderful Indonesia Launches 2027 East Asia Campaign">
+          </div>
+
+          <div class="admin-field">
+            <label for="nw-category">Category *</label>
+            <select id="nw-category" required>
+              <option value="quality-tourism">Quality Tourism</option>
+              <option value="market-expansion">Market Expansion</option>
+              <option value="international-promotion">International Promotion</option>
+              <option value="industry-update">Industry Update</option>
+            </select>
+          </div>
+
+          <div class="admin-field">
+            <label for="nw-date-iso">Publish Date *</label>
+            <input id="nw-date-iso" type="date" required value="2026-12-09">
+          </div>
+
+          <div class="admin-field">
+            <label for="nw-market">Region / Market Tag *</label>
+            <input id="nw-market" type="text" required placeholder="e.g., Japan &amp; South Korea">
+          </div>
+
+          <div class="admin-field">
+            <label for="nw-url">Article URL *</label>
+            <input id="nw-url" type="url" required placeholder="https://kemenpar.go.id/berita/..." value="https://kemenpar.go.id/news">
+          </div>
+
+          <div class="admin-field">
+            <label for="nw-image-preset">Thumbnail Image Preset</label>
+            <select id="nw-image-preset"></select>
+          </div>
+
+          <div class="admin-field">
+            <label for="nw-image-url">Or Custom Image Path / URL</label>
+            <input id="nw-image-url" type="text" placeholder="assets/images/news/luxperience-sydney.jpg">
+          </div>
+
+          <div class="admin-field admin-field--full">
+            <label for="nw-summary">Summary *</label>
+            <textarea id="nw-summary" rows="3" required placeholder="Concise article summary shown on Home and News pages..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button class="admin-btn admin-btn--ghost" type="button" data-close-dialog="news-modal">Cancel</button>
+        <button class="admin-btn admin-btn--primary" type="submit" id="news-submit-btn">Save News</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete / Reset Confirmation Dialog -->
+  <dialog class="admin-dialog admin-dialog--compact" id="confirm-modal" closedby="any" aria-labelledby="confirm-modal-title">
+    <div class="admin-modal-form">
+      <div class="admin-modal-header">
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+        <button class="admin-modal-close" type="button" data-close-dialog="confirm-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="admin-modal-body">
+        <p class="admin-confirm-msg" id="confirm-modal-msg"></p>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="admin-btn admin-btn--ghost" type="button" data-close-dialog="confirm-modal">Cancel</button>
+        <button class="admin-btn admin-btn--danger" type="button" id="confirm-modal-ok">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { EVENTS_DATA, EVENTS_BY_SLUG } from './event-data.js';
+import { getEvents } from './content-store.js';
 import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -50,9 +50,10 @@ function createPinSvg() {
 }
 
 function renderEventDetail() {
+  const allEvents = getEvents();
   const params = new URLSearchParams(window.location.search);
   const requestedSlug = params.get('slug');
-  const event = (requestedSlug && EVENTS_BY_SLUG[requestedSlug]) || EVENTS_DATA[0];
+  const event = (requestedSlug && allEvents.find((item) => item.slug === requestedSlug)) || allEvents[0];
   if (!event) return;
 
   document.title = `${t(event.title)} | ${t('Wonderful Indonesia — East Asia & Oceania')}`;
@@ -148,10 +149,10 @@ function renderEventDetail() {
   // Related Upcoming Events (3 other events, starting with the next chronological ones)
   const relatedGrid = document.getElementById('related-events-grid');
   if (relatedGrid) {
-    const currentIndex = EVENTS_DATA.findIndex((item) => item.slug === event.slug);
+    const currentIndex = allEvents.findIndex((item) => item.slug === event.slug);
     const related = [];
-    for (let offset = 1; offset < EVENTS_DATA.length && related.length < 3; offset++) {
-      related.push(EVENTS_DATA[(currentIndex + offset) % EVENTS_DATA.length]);
+    for (let offset = 1; offset < allEvents.length && related.length < 3; offset++) {
+      related.push(allEvents[(currentIndex + offset) % allEvents.length]);
     }
 
     const frag = document.createDocumentFragment();

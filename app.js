@@ -1,5 +1,6 @@
 import { INDONESIA_MAP } from './map-data.js';
 import { initI18n, setLang, t, formatMonthYear, formatHumanDate as formatLocalizedDate } from './i18n.js';
+import { getEvents, getNews, hasCustomEvents, hasCustomNews, formatBadgeDate } from './content-store.js';
 
 // Conditional Popover API polyfill per Modern Web Guidance
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
@@ -975,7 +976,100 @@ if (eventFilters && eventsGrid) {
   const marketButtons = eventMarketFilters
     ? eventMarketFilters.querySelectorAll('button[data-market-filter]')
     : [];
-  const eventCards = eventsGrid.querySelectorAll('.event-card[data-category]');
+
+  const getEventCards = () => eventsGrid.querySelectorAll('.event-card[data-category]');
+
+  const renderEventsDirectoryFromStore = () => {
+    if (!hasCustomEvents()) return;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const items = getEvents();
+    const frag = document.createDocumentFragment();
+
+    for (const ev of items) {
+      const article = document.createElement('article');
+      article.className = 'event-card';
+      article.dataset.category = ev.categorySlug || 'sales-mission';
+      article.dataset.markets = (ev.markets || ['more']).join(',');
+
+      const media = document.createElement('div');
+      media.className = 'media event-media';
+      const img = document.createElement('img');
+      img.src = ev.image || 'assets/images/event-tokyo.jpg';
+      img.alt = ev.alt || ev.title;
+      img.width = 640;
+      img.height = 400;
+      img.loading = 'lazy';
+
+      const badge = document.createElement('div');
+      badge.className = 'date-badge';
+      const { days, month } = formatBadgeDate(ev.shortDate || ev.dateRange);
+      const spanDays = document.createElement('span');
+      spanDays.className = 'date-days';
+      spanDays.textContent = t(days);
+      const spanMonth = document.createElement('span');
+      spanMonth.className = 'date-month';
+      spanMonth.textContent = t(month);
+      badge.append(spanDays, spanMonth);
+      media.append(img, badge);
+
+      const locP = document.createElement('p');
+      locP.className = 'event-location';
+      const pinSvg = document.createElementNS(SVG_NS, 'svg');
+      pinSvg.setAttribute('viewBox', '0 0 16 16');
+      pinSvg.setAttribute('width', '14');
+      pinSvg.setAttribute('height', '14');
+      pinSvg.setAttribute('aria-hidden', 'true');
+      const pinPath = document.createElementNS(SVG_NS, 'path');
+      pinPath.setAttribute('d', 'M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z');
+      pinPath.setAttribute('fill', 'currentColor');
+      pinSvg.append(pinPath);
+      const locSpan = document.createElement('span');
+      locSpan.textContent = t(ev.location);
+      locP.append(pinSvg, locSpan);
+
+      const h3 = document.createElement('h3');
+      const link = document.createElement('a');
+      link.className = 'card-link';
+      link.href = `event-detail?slug=${encodeURIComponent(ev.slug)}`;
+      link.textContent = t(ev.title);
+      h3.append(link);
+
+      const desc = document.createElement('p');
+      desc.className = 'event-desc';
+      desc.textContent = t(ev.cardDesc || (ev.overview && ev.overview[0]) || '');
+
+      const footer = document.createElement('footer');
+      footer.className = 'event-card-footer';
+      const pill = document.createElement('span');
+      pill.className = ev.categorySlug === 'bursa-pariwisata' ? 'tag-pill tag-pill--bursa' : 'tag-pill';
+      pill.textContent = t(ev.category);
+
+      const arrowWrap = document.createElement('span');
+      arrowWrap.className = 'circle-arrow';
+      arrowWrap.setAttribute('aria-hidden', 'true');
+      const arrowSvg = document.createElementNS(SVG_NS, 'svg');
+      arrowSvg.setAttribute('viewBox', '0 0 16 16');
+      arrowSvg.setAttribute('width', '14');
+      arrowSvg.setAttribute('height', '14');
+      const arrowPath = document.createElementNS(SVG_NS, 'path');
+      arrowPath.setAttribute('d', 'M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75');
+      arrowPath.setAttribute('fill', 'none');
+      arrowPath.setAttribute('stroke', 'currentColor');
+      arrowPath.setAttribute('stroke-width', '1.6');
+      arrowPath.setAttribute('stroke-linecap', 'round');
+      arrowPath.setAttribute('stroke-linejoin', 'round');
+      arrowSvg.append(arrowPath);
+      arrowWrap.append(arrowSvg);
+
+      footer.append(pill, arrowWrap);
+      article.append(media, locP, h3, desc, footer);
+      frag.append(article);
+    }
+
+    eventsGrid.replaceChildren(frag);
+  };
+
+  renderEventsDirectoryFromStore();
 
   let activeCategory = 'all';
   let activeMarket = 'all';
@@ -991,6 +1085,7 @@ if (eventFilters && eventsGrid) {
   };
 
   const applyEventFilters = () => {
+    const eventCards = getEventCards();
     for (const item of filterButtons) {
       const active = item.dataset.filter === activeCategory;
       item.classList.toggle('is-active', active);
@@ -1075,6 +1170,14 @@ if (eventFilters && eventsGrid) {
     activeCategory = 'all';
     activeMarket = 'all';
     activeMarketLabel = '';
+    applyEventFilters();
+  });
+
+  // Initial filter count sync (e.g. when admin added/deleted events)
+  applyEventFilters();
+
+  window.addEventListener('storage', () => {
+    renderEventsDirectoryFromStore();
     applyEventFilters();
   });
 
@@ -1627,8 +1730,204 @@ newsletterForm?.addEventListener('submit', (event) => {
   newsletterForm.reset();
 });
 
+/* ==========================================================================
+   10. Home Live Sync with Admin Dashboard Content Store (Events & News)
+   ========================================================================== */
+function syncHomeContentFromStore() {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  // Sync Home Upcoming Activities Carousel & Calendar when admin modified events
+  if (hasCustomEvents()) {
+    const customEvents = getEvents();
+
+    // Sync Calendar catalog & dates for custom events
+    for (const key of Object.keys(EVENTS_CATALOG)) delete EVENTS_CATALOG[key];
+    for (const key of Object.keys(CALENDAR_EVENTS)) delete CALENDAR_EVENTS[key];
+    for (const key of Object.keys(MONTHLY_HIGHLIGHTS)) delete MONTHLY_HIGHLIGHTS[key];
+
+    for (const ev of customEvents) {
+      const id = ev.id || ev.slug;
+      EVENTS_CATALOG[id] = {
+        type: ev.categorySlug || 'sales-mission',
+        date: ev.shortDate || ev.dateRange,
+        title: ev.title,
+        description: ev.cardDesc || (ev.overview && ev.overview[0]) || '',
+        image: ev.image || 'assets/images/event-tokyo.jpg',
+        alt: ev.alt || ev.title,
+        href: `event-detail?slug=${encodeURIComponent(ev.slug)}`
+      };
+
+      const iso = ev.calendarIso || '2027-04-01';
+      if (!CALENDAR_EVENTS[iso]) {
+        CALENDAR_EVENTS[iso] = {
+          type: ev.categorySlug || 'sales-mission',
+          title: ev.title,
+          items: []
+        };
+      }
+      CALENDAR_EVENTS[iso].items.push({ id, date: `${ev.shortDate || ev.dateRange} · ${ev.location}` });
+
+      const monthKey = iso.slice(0, 7);
+      if (!MONTHLY_HIGHLIGHTS[monthKey]) MONTHLY_HIGHLIGHTS[monthKey] = [];
+      if (!MONTHLY_HIGHLIGHTS[monthKey].includes(id)) MONTHLY_HIGHLIGHTS[monthKey].push(id);
+    }
+
+    renderCalendar();
+    renderHighlights();
+
+    if (carouselTrack) {
+      const frag = document.createDocumentFragment();
+      for (const ev of customEvents) {
+        const card = document.createElement('article');
+        card.className = 'poster-event-card';
+
+        const ribbon = document.createElement('span');
+        ribbon.className = `poster-ribbon ${ev.categorySlug === 'bursa-pariwisata' ? 'poster-ribbon--bursa' : 'poster-ribbon--sales'}`;
+        ribbon.textContent = t(ev.category);
+
+        const frame = document.createElement('div');
+        frame.className = 'poster-card-frame';
+
+        const img = document.createElement('img');
+        img.src = ev.image || 'assets/images/event-tokyo.jpg';
+        img.alt = ev.alt || ev.title;
+        img.width = 640;
+        img.height = 400;
+        img.loading = 'lazy';
+
+        const scrim = document.createElement('div');
+        scrim.className = 'poster-card-scrim';
+        scrim.setAttribute('aria-hidden', 'true');
+
+        const body = document.createElement('div');
+        body.className = 'poster-card-body';
+
+        const h3 = document.createElement('h3');
+        const link = document.createElement('a');
+        link.className = 'card-link';
+        link.href = `event-detail?slug=${encodeURIComponent(ev.slug)}`;
+        link.textContent = t(ev.title);
+        h3.append(link);
+
+        const meta = document.createElement('ul');
+        meta.className = 'poster-card-meta';
+
+        const liDate = document.createElement('li');
+        const calSvg = document.createElementNS(SVG_NS, 'svg');
+        calSvg.setAttribute('viewBox', '0 0 16 16');
+        calSvg.setAttribute('width', '14');
+        calSvg.setAttribute('height', '14');
+        calSvg.setAttribute('aria-hidden', 'true');
+        const rect = document.createElementNS(SVG_NS, 'rect');
+        rect.setAttribute('x', '2');
+        rect.setAttribute('y', '3');
+        rect.setAttribute('width', '12');
+        rect.setAttribute('height', '11');
+        rect.setAttribute('rx', '2');
+        rect.setAttribute('fill', 'none');
+        rect.setAttribute('stroke', 'currentColor');
+        rect.setAttribute('stroke-width', '1.4');
+        const cPath = document.createElementNS(SVG_NS, 'path');
+        cPath.setAttribute('d', 'M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2');
+        cPath.setAttribute('fill', 'none');
+        cPath.setAttribute('stroke', 'currentColor');
+        cPath.setAttribute('stroke-width', '1.4');
+        cPath.setAttribute('stroke-linecap', 'round');
+        calSvg.append(rect, cPath);
+        const dateSpan = document.createElement('span');
+        dateSpan.textContent = t(ev.shortDate || ev.dateRange);
+        liDate.append(calSvg, dateSpan);
+
+        const liLoc = document.createElement('li');
+        const pinSvg = document.createElementNS(SVG_NS, 'svg');
+        pinSvg.setAttribute('viewBox', '0 0 16 16');
+        pinSvg.setAttribute('width', '14');
+        pinSvg.setAttribute('height', '14');
+        pinSvg.setAttribute('aria-hidden', 'true');
+        const pPath = document.createElementNS(SVG_NS, 'path');
+        pPath.setAttribute('d', 'M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.1 8 14.5 8 14.5C8 14.5 13 10.1 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.3C7.01 8.3 6.2 7.49 6.2 6.5C6.2 5.51 7.01 4.7 8 4.7C8.99 4.7 9.8 5.51 9.8 6.5C9.8 7.49 8.99 8.3 8 8.3Z');
+        pPath.setAttribute('fill', 'currentColor');
+        pinSvg.append(pPath);
+        const locSpan = document.createElement('span');
+        locSpan.textContent = t(ev.location);
+        liLoc.append(pinSvg, locSpan);
+
+        meta.append(liDate, liLoc);
+        body.append(h3, meta);
+        frame.append(img, scrim, body);
+        card.append(ribbon, frame);
+        frag.append(card);
+      }
+      carouselTrack.replaceChildren(frag);
+    }
+  }
+
+  // Sync Home Stay Updated News Grid (top 3) when admin modified news
+  const homeNewsGrid = document.querySelector('#news-updates .news-grid');
+  if (homeNewsGrid && hasCustomNews()) {
+    const topNews = getNews().slice(0, 3);
+    const frag = document.createDocumentFragment();
+    for (const item of topNews) {
+      const article = document.createElement('article');
+      article.className = 'news-card';
+
+      const img = document.createElement('img');
+      img.src = item.image || 'assets/images/news/luxperience-sydney.jpg';
+      img.alt = item.alt || item.title;
+      img.width = 640;
+      img.height = 380;
+      img.loading = 'lazy';
+
+      const dateP = document.createElement('p');
+      dateP.className = 'news-date';
+      const calSvg = document.createElementNS(SVG_NS, 'svg');
+      calSvg.setAttribute('viewBox', '0 0 16 16');
+      calSvg.setAttribute('width', '14');
+      calSvg.setAttribute('height', '14');
+      calSvg.setAttribute('aria-hidden', 'true');
+      const rect = document.createElementNS(SVG_NS, 'rect');
+      rect.setAttribute('x', '2');
+      rect.setAttribute('y', '3');
+      rect.setAttribute('width', '12');
+      rect.setAttribute('height', '11');
+      rect.setAttribute('rx', '2');
+      rect.setAttribute('fill', 'none');
+      rect.setAttribute('stroke', 'currentColor');
+      rect.setAttribute('stroke-width', '1.4');
+      const cPath = document.createElementNS(SVG_NS, 'path');
+      cPath.setAttribute('d', 'M2 6.5H14M5.2 1.8V4.2M10.8 1.8V4.2');
+      cPath.setAttribute('fill', 'none');
+      cPath.setAttribute('stroke', 'currentColor');
+      cPath.setAttribute('stroke-width', '1.4');
+      cPath.setAttribute('stroke-linecap', 'round');
+      calSvg.append(rect, cPath);
+      const time = document.createElement('time');
+      time.dateTime = item.dateIso || '';
+      time.textContent = t(item.dateLabel || item.dateIso || '');
+      dateP.append(calSvg, time);
+
+      const h3 = document.createElement('h3');
+      const link = document.createElement('a');
+      link.className = 'card-link';
+      link.href = item.url || 'https://kemenpar.go.id/news';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t(item.title);
+      h3.append(link);
+
+      article.append(img, dateP, h3);
+      frag.append(article);
+    }
+    homeNewsGrid.replaceChildren(frag);
+  }
+}
+
+syncHomeContentFromStore();
+window.addEventListener('storage', syncHomeContentFromStore);
+
 // Re-render dynamic calendar & highlights when language switches
 window.addEventListener('wi:langchange', () => {
+  syncHomeContentFromStore();
   renderCalendar();
   renderHighlights();
   syncNavbarLayout(true);

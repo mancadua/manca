@@ -1,4 +1,4 @@
-import { NEWS_DATA } from './news-data.js';
+import { getNews } from './content-store.js';
 import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -207,10 +207,16 @@ function renderNews(filter = 'all') {
   if (!directoryGrid || !spotlightWrap) return;
   currentNewsFilter = filter;
 
+  const allNews = getNews();
+  const allBtn = filterContainer?.querySelector('button[data-news-filter="all"]');
+  if (allBtn) {
+    allBtn.textContent = `${t('All News')} (${allNews.length})`;
+  }
+
   const filtered =
     filter === 'all'
-      ? NEWS_DATA
-      : NEWS_DATA.filter((item) => item.categorySlug === filter);
+      ? allNews
+      : allNews.filter((item) => item.categorySlug === filter);
 
   if (filterStatus) {
     filterStatus.textContent = t('Showing {count} news articles.', { count: filtered.length });
@@ -241,6 +247,10 @@ filterContainer?.addEventListener('click', (event) => {
 });
 
 window.addEventListener('wi:langchange', () => {
+  renderNews(currentNewsFilter);
+});
+
+window.addEventListener('storage', () => {
   renderNews(currentNewsFilter);
 });
 
