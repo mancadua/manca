@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin Dashboard — Wonderful Indonesia East Asia &amp; Oceania</title>
+  <title>Admin &amp; Moderator Dashboard — Wonderful Indonesia East Asia &amp; Oceania</title>
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,18 +28,25 @@
 
     <div class="admin-login-card">
       <div class="admin-login-brand">
-        <img
-          src="assets/images/logo-wonderful-indonesia.webp"
-          alt="Wonderful Indonesia"
-          width="480"
-          height="192"
-        >
-        <span class="admin-badge">Admin Portal</span>
+        <div class="brand-cluster admin-brand-cluster">
+          <a class="site-logo" href="./" aria-label="Wonderful Indonesia — Home">
+            <img
+              class="site-logo-img"
+              src="assets/images/logo-wonderful-indonesia.webp"
+              alt="Wonderful Indonesia"
+              width="480"
+              height="192"
+            >
+          </a>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-region">East Asia &amp;<br>Oceania</span>
+        </div>
+        <span class="admin-badge">CMS Portal</span>
       </div>
 
       <h1 id="admin-login-title">Sign In to Dashboard</h1>
       <p class="admin-login-subtitle">
-        Manage Events and News content for Wonderful Indonesia — East Asia &amp; Oceania.
+        Sign in with your Administrator or Moderator account to manage Wonderful Indonesia — East Asia &amp; Oceania content.
       </p>
 
       <form class="admin-login-form" id="admin-login-form" novalidate>
@@ -48,7 +57,7 @@
             name="username"
             type="text"
             autocomplete="username"
-            placeholder="Enter admin username"
+            placeholder="Enter username"
             required
           >
         </div>
@@ -60,7 +69,7 @@
             name="password"
             type="password"
             autocomplete="current-password"
-            placeholder="Enter admin password"
+            placeholder="Enter password"
             required
           >
         </div>
@@ -68,7 +77,7 @@
         <p class="admin-login-error" id="admin-login-error" role="alert" hidden></p>
 
         <button class="admin-btn admin-btn--primary admin-btn--full" type="submit">
-          Sign In to Dashboard
+          Sign In
         </button>
       </form>
 
@@ -78,13 +87,22 @@
     </div>
   </section>
 
-  <!-- Authenticated Admin Dashboard View -->
-  <div class="admin-app" id="admin-app-view" hidden>
-    <header class="admin-topbar">
-      <div class="admin-container admin-topbar-inner">
-        <div class="admin-topbar-brand">
-          <a href="./" class="admin-logo-link" aria-label="Wonderful Indonesia — Home">
+  <!-- Authenticated Dashboard Shell (Full-Width Top Navbar + Left Sidebar + Main Workspace) -->
+  <div class="admin-shell" id="admin-app-view" hidden>
+    <!-- Full-Width Sticky Top Navbar: Brand Logo (Left) + Live Preview (Center) + Profile (Top-Right) -->
+    <header class="admin-top-navbar">
+      <div class="admin-top-navbar-left">
+        <button class="admin-menu-toggle" id="admin-sidebar-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <div class="brand-cluster admin-brand-cluster">
+          <a class="site-logo" href="./" aria-label="Wonderful Indonesia — Home">
             <img
+              class="site-logo-img"
               src="assets/images/logo-wonderful-indonesia.webp"
               alt="Wonderful Indonesia"
               width="480"
@@ -92,155 +110,383 @@
             >
           </a>
           <span class="brand-divider" aria-hidden="true"></span>
-          <div class="admin-topbar-titles">
-            <span class="admin-topbar-kicker">Content Management</span>
-            <span class="admin-topbar-region">East Asia &amp; Oceania</span>
-          </div>
+          <span class="brand-region">East Asia &amp;<br>Oceania</span>
         </div>
 
-        <nav class="admin-preview-nav" aria-label="Preview website pages">
-          <a href="./" target="_blank" rel="noopener noreferrer">View Home</a>
-          <a href="event" target="_blank" rel="noopener noreferrer">View Events</a>
-          <a href="news" target="_blank" rel="noopener noreferrer">View News</a>
-        </nav>
+        <span class="admin-mobile-title" id="admin-mobile-title" hidden>Overview</span>
+      </div>
 
-        <div class="admin-topbar-actions">
-          <button class="admin-btn admin-btn--ghost" type="button" id="admin-export-btn">Export JSON</button>
-          <button class="admin-btn admin-btn--danger-outline" type="button" id="admin-logout-btn">Sign Out</button>
+      <nav class="admin-top-preview-nav" aria-label="Live preview links">
+        <a href="./" target="_blank" rel="noopener noreferrer">Home Page <span aria-hidden="true">↗</span></a>
+        <a href="event" target="_blank" rel="noopener noreferrer">Events Directory <span aria-hidden="true">↗</span></a>
+        <a href="news" target="_blank" rel="noopener noreferrer">News Directory <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <div class="admin-top-right">
+        <button
+          class="theme-toggle-btn theme-toggle-btn--dashboard"
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false"
+        >
+          <span class="theme-option theme-option--to-dark">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M16.5 11.7A6.8 6.8 0 0 1 8.3 3.5a6.8 6.8 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="visually-hidden">Switch to dark mode</span>
+          </span>
+          <span class="theme-option theme-option--to-light">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.65"/>
+              <path d="M10 2.5V4.4M10 15.6V17.5M2.5 10H4.4M15.6 10H17.5M4.7 4.7L6.05 6.05M13.95 13.95L15.3 15.3M15.3 4.7L13.95 6.05M6.05 13.95L4.7 15.3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+            </svg>
+            <span class="visually-hidden">Switch to light mode</span>
+          </span>
+        </button>
+
+        <div class="admin-top-profile">
+          <span class="admin-user-avatar" id="sidebar-user-avatar" aria-hidden="true">AD</span>
+          <div class="admin-top-profile-meta">
+            <p class="admin-top-profile-name" id="sidebar-user-name">Super Administrator</p>
+            <div class="admin-user-role-row">
+              <span class="admin-role-badge" id="sidebar-role-badge">Admin</span>
+            </div>
+          </div>
         </div>
       </div>
     </header>
 
-    <main class="admin-main">
-      <div class="admin-container">
-        <!-- Dashboard Header -->
-        <div class="admin-page-head">
-          <div>
-            <p class="admin-eyebrow">ADMINISTRATOR WORKSPACE</p>
-            <h1>Website Content Dashboard</h1>
-            <p class="admin-page-desc">
-              Add, edit, or remove upcoming events and regional news articles. All changes sync immediately across Home, Events, Event Detail, and News pages.
-            </p>
-          </div>
-          <div class="admin-sync-badge" id="admin-sync-badge">
-            <span class="admin-sync-dot" aria-hidden="true"></span>
-            <span id="admin-sync-label">Default Seed Data Active</span>
-          </div>
-        </div>
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" hidden></div>
 
-        <!-- KPI Stats Strip -->
-        <section class="admin-stats-grid" aria-label="Content statistics">
-          <article class="admin-stat-card">
-            <p class="admin-stat-label">Total Events</p>
-            <p class="admin-stat-value" id="stat-total-events">0</p>
-          </article>
-          <article class="admin-stat-card">
-            <p class="admin-stat-label">Sales Missions</p>
-            <p class="admin-stat-value" id="stat-sales-missions">0</p>
-          </article>
-          <article class="admin-stat-card">
-            <p class="admin-stat-label">International Exhibitions</p>
-            <p class="admin-stat-value" id="stat-exhibitions">0</p>
-          </article>
-          <article class="admin-stat-card">
-            <p class="admin-stat-label">News Articles</p>
-            <p class="admin-stat-value" id="stat-total-news">0</p>
-          </article>
-        </section>
+    <!-- Left Navigation Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Dashboard navigation">
+      <!-- Primary Left Sidebar Menu -->
+      <nav class="admin-sidebar-nav" aria-label="Workspace sections">
+        <p class="admin-nav-label">Workspace</p>
 
-        <!-- Section Tabs -->
-        <div class="admin-tabs-bar" role="tablist" aria-label="Content sections">
-          <button
-            class="admin-tab is-active"
-            id="tab-events"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-events"
-            data-tab="events"
-          >
-            <span>Manage Events</span>
-            <span class="admin-tab-count" id="tab-count-events">0</span>
-          </button>
-          <button
-            class="admin-tab"
-            id="tab-news"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-news"
-            data-tab="news"
-          >
-            <span>Manage News</span>
-            <span class="admin-tab-count" id="tab-count-news">0</span>
-          </button>
-        </div>
+        <button class="admin-nav-item is-active" type="button" data-nav="overview" aria-current="page">
+          <span class="admin-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <rect x="3" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="11" y="3" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="3" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="11" y="11" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="admin-nav-text">Overview</span>
+        </button>
 
-        <!-- Events Management Panel -->
-        <section class="admin-panel" id="panel-events" role="tabpanel" aria-labelledby="tab-events">
-          <div class="admin-toolbar">
-            <div class="admin-toolbar-filters">
-              <input
-                class="admin-search-input"
-                id="events-search-input"
-                type="search"
-                placeholder="Search events by title, city, or country..."
-                aria-label="Search events"
-              >
-              <select class="admin-select" id="events-category-filter" aria-label="Filter events by category">
-                <option value="all">All Categories</option>
-                <option value="sales-mission">Sales Mission</option>
-                <option value="bursa-pariwisata">International Exhibition</option>
-              </select>
-            </div>
-            <div class="admin-toolbar-actions">
-              <button class="admin-btn admin-btn--ghost" type="button" id="reset-events-btn">Reset Default Events</button>
-              <button class="admin-btn admin-btn--primary" type="button" id="add-event-btn">+ Add Event</button>
-            </div>
-          </div>
+        <button class="admin-nav-item" type="button" data-nav="events">
+          <span class="admin-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M3 8.5H17M6.5 2.5V5.5M13.5 2.5V5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="admin-nav-text">Events</span>
+          <span class="admin-nav-badge" id="nav-count-events">0</span>
+        </button>
 
-          <div class="admin-list" id="admin-events-list"></div>
-          <p class="admin-empty-msg" id="admin-events-empty" hidden>No events match your search.</p>
-        </section>
+        <button class="admin-nav-item" type="button" data-nav="news">
+          <span class="admin-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <rect x="3.5" y="3.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M6.5 7.5H13.5M6.5 10.5H13.5M6.5 13.5H10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="admin-nav-text">News</span>
+          <span class="admin-nav-badge" id="nav-count-news">0</span>
+        </button>
 
-        <!-- News Management Panel -->
-        <section class="admin-panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
-          <div class="admin-toolbar">
-            <div class="admin-toolbar-filters">
-              <input
-                class="admin-search-input"
-                id="news-search-input"
-                type="search"
-                placeholder="Search news by title, market, or summary..."
-                aria-label="Search news"
-              >
-              <select class="admin-select" id="news-category-filter" aria-label="Filter news by category">
-                <option value="all">All Categories</option>
-                <option value="quality-tourism">Quality Tourism</option>
-                <option value="market-expansion">Market Expansion</option>
-                <option value="international-promotion">International Promotion</option>
-                <option value="industry-update">Industry Update</option>
-              </select>
-            </div>
-            <div class="admin-toolbar-actions">
-              <button class="admin-btn admin-btn--ghost" type="button" id="reset-news-btn">Reset Default News</button>
-              <button class="admin-btn admin-btn--primary" type="button" id="add-news-btn">+ Add News</button>
-            </div>
-          </div>
+        <button class="admin-nav-item" type="button" data-nav="requests">
+          <span class="admin-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <path d="M4 5.5H16M4 10H11M4 14.5H9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M12.5 13.5L14.2 15.2L17.5 11.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="admin-nav-text" id="nav-label-requests">Approval Queue</span>
+          <span class="admin-nav-badge admin-nav-badge--alert" id="nav-count-pending" hidden>0</span>
+        </button>
 
-          <div class="admin-list" id="admin-news-list"></div>
-          <p class="admin-empty-msg" id="admin-news-empty" hidden>No news articles match your search.</p>
-        </section>
+        <button class="admin-nav-item" type="button" data-nav="moderators" id="nav-item-moderators">
+          <span class="admin-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <circle cx="8" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M2.8 16.2C3.5 13.6 5.5 12.2 8 12.2C10.5 12.2 12.5 13.6 13.2 16.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M15 6.5V10.5M13 8.5H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="admin-nav-text">Moderators</span>
+          <span class="admin-nav-badge" id="nav-count-mods">0</span>
+        </button>
+
+        <button class="admin-nav-item" type="button" data-nav="history" id="nav-item-history">
+          <span class="admin-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18">
+              <path d="M4.2 10A5.8 5.8 0 1 1 5.9 14.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M4.2 6.8V10.2H7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 7.2V10.2L12.2 11.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="admin-nav-text">History</span>
+          <span class="admin-nav-badge" id="nav-count-history">0</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="admin-sidebar-foot">
+        <button class="admin-btn admin-btn--ghost admin-btn--full" type="button" id="admin-edit-profile-btn">
+          Edit Profile
+        </button>
+        <button class="admin-btn admin-btn--danger-outline admin-btn--full" type="button" id="admin-logout-btn">
+          Sign Out
+        </button>
       </div>
-    </main>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="admin-workspace">
+
+      <main class="admin-main">
+        <!-- PANEL 1: OVERVIEW -->
+        <section class="admin-view" id="view-overview" aria-labelledby="overview-heading">
+          <div class="admin-page-head">
+            <div>
+              <p class="admin-eyebrow" id="overview-eyebrow">ADMINISTRATOR WORKSPACE</p>
+              <h1 id="overview-heading">Content Overview</h1>
+              <p class="admin-page-desc" id="overview-desc">
+                Monitor live website events, regional news articles, pending moderator change requests, and team access.
+              </p>
+            </div>
+          </div>
+
+          <section class="admin-stats-grid" aria-label="Content statistics">
+            <article class="admin-stat-card">
+              <p class="admin-stat-label">Total Events</p>
+              <p class="admin-stat-value" id="stat-total-events">0</p>
+              <p class="admin-stat-sub" id="stat-events-breakdown">0 Sales Missions · 0 Exhibitions</p>
+            </article>
+            <article class="admin-stat-card">
+              <p class="admin-stat-label">News Articles</p>
+              <p class="admin-stat-value" id="stat-total-news">0</p>
+              <p class="admin-stat-sub">Published on Home &amp; News</p>
+            </article>
+            <article class="admin-stat-card admin-stat-card--accent">
+              <p class="admin-stat-label" id="stat-pending-label">Pending Approvals</p>
+              <p class="admin-stat-value" id="stat-pending-requests">0</p>
+              <p class="admin-stat-sub" id="stat-pending-sub">Awaiting Admin review</p>
+            </article>
+            <article class="admin-stat-card" id="stat-card-mods">
+              <p class="admin-stat-label">Active Moderators</p>
+              <p class="admin-stat-value" id="stat-active-mods">0</p>
+              <p class="admin-stat-sub">Appointed editorial accounts</p>
+            </article>
+          </section>
+
+          <div class="admin-overview-grid">
+            <article class="admin-panel">
+              <div class="admin-panel-head">
+                <h2>Quick Actions</h2>
+              </div>
+              <div class="admin-quick-actions">
+                <button class="admin-btn admin-btn--primary" type="button" id="quick-add-event">+ Add Event</button>
+                <button class="admin-btn admin-btn--primary" type="button" id="quick-add-news">+ Add News</button>
+                <button class="admin-btn admin-btn--ghost" type="button" id="quick-open-requests">Open Change Requests</button>
+                <button class="admin-btn admin-btn--ghost" type="button" id="quick-open-mods">Manage Moderators</button>
+              </div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 id="overview-recent-title">Recent Change Requests</h2>
+                <button class="admin-link-btn" type="button" id="overview-view-all-req">View All →</button>
+              </div>
+              <div class="admin-recent-list" id="overview-recent-requests"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PANEL 2: EVENTS -->
+        <section class="admin-view" id="view-events" aria-labelledby="events-view-heading" hidden>
+          <div class="admin-page-head">
+            <div>
+              <p class="admin-eyebrow">EVENTS DIRECTORY</p>
+              <h1 id="events-view-heading">Manage Events</h1>
+              <p class="admin-page-desc" id="events-view-desc">
+                Add, update, or remove Sales Missions and International Exhibitions shown on Home, Calendar, and Events pages.
+              </p>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input
+                  class="admin-search-input"
+                  id="events-search-input"
+                  type="search"
+                  placeholder="Search events by title, city, or country..."
+                  aria-label="Search events"
+                >
+                <select class="admin-select" id="events-category-filter" aria-label="Filter events by category">
+                  <option value="all">All Categories</option>
+                  <option value="sales-mission">Sales Mission</option>
+                  <option value="bursa-pariwisata">International Exhibition</option>
+                </select>
+              </div>
+              <div class="admin-toolbar-actions">
+                <button class="admin-btn admin-btn--primary" type="button" id="add-event-btn">+ Add Event</button>
+              </div>
+            </div>
+
+            <div class="admin-list admin-list--three-col" id="admin-events-list"></div>
+            <p class="admin-empty-msg" id="admin-events-empty" hidden>No events match your search.</p>
+          </div>
+        </section>
+
+        <!-- PANEL 3: NEWS -->
+        <section class="admin-view" id="view-news" aria-labelledby="news-view-heading" hidden>
+          <div class="admin-page-head">
+            <div>
+              <p class="admin-eyebrow">REGIONAL NEWSROOM</p>
+              <h1 id="news-view-heading">Manage News</h1>
+              <p class="admin-page-desc" id="news-view-desc">
+                Publish, edit, or remove regional tourism news and press releases displayed on Home and News pages.
+              </p>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input
+                  class="admin-search-input"
+                  id="news-search-input"
+                  type="search"
+                  placeholder="Search news by title, market, or summary..."
+                  aria-label="Search news"
+                >
+                <select class="admin-select" id="news-category-filter" aria-label="Filter news by category">
+                  <option value="all">All Categories</option>
+                  <option value="quality-tourism">Quality Tourism</option>
+                  <option value="market-expansion">Market Expansion</option>
+                  <option value="international-promotion">International Promotion</option>
+                  <option value="industry-update">Industry Update</option>
+                </select>
+              </div>
+              <div class="admin-toolbar-actions">
+                <button class="admin-btn admin-btn--primary" type="button" id="add-news-btn">+ Add News</button>
+              </div>
+            </div>
+
+            <div class="admin-list admin-list--three-col" id="admin-news-list"></div>
+            <p class="admin-empty-msg" id="admin-news-empty" hidden>No news articles match your search.</p>
+          </div>
+        </section>
+
+        <!-- PANEL 4: CHANGE REQUESTS / APPROVAL QUEUE -->
+        <section class="admin-view" id="view-requests" aria-labelledby="requests-view-heading" hidden>
+          <div class="admin-page-head">
+            <div>
+              <p class="admin-eyebrow" id="requests-eyebrow">MODERATION WORKFLOW</p>
+              <h1 id="requests-view-heading">Approval Queue</h1>
+              <p class="admin-page-desc" id="requests-view-desc">
+                Review event and news change requests submitted by Moderators. Approving a request publishes the change live immediately.
+              </p>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-toolbar">
+              <div class="admin-status-tabs" role="group" aria-label="Filter change requests by status" id="requests-status-filters">
+                <button class="admin-status-pill is-active" type="button" data-req-status="all">All</button>
+                <button class="admin-status-pill" type="button" data-req-status="pending">Pending Review</button>
+                <button class="admin-status-pill" type="button" data-req-status="approved">Approved</button>
+                <button class="admin-status-pill" type="button" data-req-status="rejected">Declined</button>
+              </div>
+            </div>
+
+            <div class="admin-list" id="admin-requests-list"></div>
+            <p class="admin-empty-msg" id="admin-requests-empty" hidden>No change requests found.</p>
+          </div>
+        </section>
+
+        <!-- PANEL 5: MODERATORS (ADMIN ONLY) -->
+        <section class="admin-view" id="view-moderators" aria-labelledby="moderators-view-heading" hidden>
+          <div class="admin-page-head">
+            <div>
+              <p class="admin-eyebrow">ACCESS &amp; GOVERNANCE</p>
+              <h1 id="moderators-view-heading">Manage Moderators</h1>
+              <p class="admin-page-desc">
+                Appoint new content moderators, update credentials, suspend access, or revoke moderator privileges.
+              </p>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input
+                  class="admin-search-input"
+                  id="mods-search-input"
+                  type="search"
+                  placeholder="Search moderators by name, username, or division..."
+                  aria-label="Search moderators"
+                >
+              </div>
+              <div class="admin-toolbar-actions">
+                <button class="admin-btn admin-btn--primary" type="button" id="add-mod-btn">+ Appoint Moderator</button>
+              </div>
+            </div>
+
+            <div class="admin-list" id="admin-mods-list"></div>
+            <p class="admin-empty-msg" id="admin-mods-empty" hidden>No moderator accounts found.</p>
+          </div>
+        </section>
+
+        <!-- PANEL 6: HISTORY & 7-DAY RECOVERY (ADMIN ONLY) -->
+        <section class="admin-view" id="view-history" aria-labelledby="history-view-heading" hidden>
+          <div class="admin-page-head">
+            <div>
+              <p class="admin-eyebrow">AUDIT LOG &amp; RECOVERY</p>
+              <h1 id="history-view-heading">Change History</h1>
+              <p class="admin-page-desc">
+                Complete log of all changes performed by Administrators. Deleted events and news articles remain recoverable for <strong>7 days</strong> before permanent expiration.
+              </p>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-toolbar">
+              <div class="admin-status-tabs" role="group" aria-label="Filter history entries" id="history-filters">
+                <button class="admin-status-pill is-active" type="button" data-hist-filter="all">All Activity</button>
+                <button class="admin-status-pill" type="button" data-hist-filter="deleted">Deleted (Recoverable)</button>
+                <button class="admin-status-pill" type="button" data-hist-filter="event">Events</button>
+                <button class="admin-status-pill" type="button" data-hist-filter="news">News</button>
+                <button class="admin-status-pill" type="button" data-hist-filter="moderator">Moderators</button>
+              </div>
+            </div>
+
+            <div class="admin-list" id="admin-history-list"></div>
+            <p class="admin-empty-msg" id="admin-history-empty" hidden>No admin change history recorded yet.</p>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
   <!-- Add / Edit Event Dialog -->
-  <dialog class="admin-dialog" id="event-modal" closedby="any" aria-labelledby="event-modal-title">
+  <dialog class="admin-dialog admin-dialog--wide" id="event-modal" closedby="any" aria-labelledby="event-modal-title">
     <form class="admin-modal-form" id="event-form">
       <div class="admin-modal-header">
         <h2 id="event-modal-title">Add New Event</h2>
-        <button class="admin-modal-close" type="button" data-close-dialog="event-modal" aria-label="Close">&times;</button>
+        <button class="admin-modal-close" type="button" data-close-dialog="event-modal" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
 
       <div class="admin-modal-body">
@@ -261,18 +507,18 @@
           </div>
 
           <div class="admin-field">
+            <label for="ev-location">Location (City, Country) *</label>
+            <input id="ev-location" type="text" required placeholder="e.g., Osaka, Japan">
+          </div>
+
+          <div class="admin-field">
             <label for="ev-calendar-iso">Calendar Start Date *</label>
             <input id="ev-calendar-iso" type="date" required value="2027-06-15">
           </div>
 
           <div class="admin-field">
-            <label for="ev-short-date">Display Date *</label>
-            <input id="ev-short-date" type="text" required placeholder="e.g., 15–17 Jun 2027">
-          </div>
-
-          <div class="admin-field">
-            <label for="ev-location">Location (City, Country) *</label>
-            <input id="ev-location" type="text" required placeholder="e.g., Osaka, Japan">
+            <label for="ev-calendar-end-iso">Calendar End Date *</label>
+            <input id="ev-calendar-end-iso" type="date" required value="2027-06-17">
           </div>
 
           <div class="admin-field admin-field--full">
@@ -283,7 +529,8 @@
               <label class="admin-check-pill"><input type="checkbox" value="korea"><span>S. Korea</span></label>
               <label class="admin-check-pill"><input type="checkbox" value="australia"><span>Australia</span></label>
               <label class="admin-check-pill"><input type="checkbox" value="taiwan"><span>Taiwan</span></label>
-              <label class="admin-check-pill"><input type="checkbox" value="more"><span>New Zealand &amp; Oceania</span></label>
+              <label class="admin-check-pill"><input type="checkbox" value="new-zealand"><span>New Zealand</span></label>
+              <label class="admin-check-pill"><input type="checkbox" value="more"><span>More</span></label>
             </div>
           </div>
 
@@ -292,19 +539,90 @@
             <input id="ev-venue" type="text" placeholder="e.g., INTEX Osaka Exhibition Center, Japan">
           </div>
 
-          <div class="admin-field">
-            <label for="ev-image-preset">Cover Image Preset</label>
-            <select id="ev-image-preset"></select>
-          </div>
-
-          <div class="admin-field">
-            <label for="ev-image-url">Or Custom Image Path / URL</label>
-            <input id="ev-image-url" type="text" placeholder="assets/images/event-tokyo.jpg or https://...">
-          </div>
-
           <div class="admin-field admin-field--full">
-            <label for="ev-desc">Short Description *</label>
-            <textarea id="ev-desc" rows="3" required placeholder="Brief summary shown on event cards and detail overview..."></textarea>
+            <label for="ev-register-url">Registration Link (URL)</label>
+            <input id="ev-register-url" type="url" placeholder="e.g., https://forms.gle/... or official registration URL">
+          </div>
+
+          <!-- Event Cover Image: Upload or URL + Interactive Pan/Zoom Preview (Landscape 16:10 & Portrait 3:4) -->
+          <div class="admin-field admin-field--full admin-media-editor" id="ev-cover-editor">
+            <div class="admin-media-head">
+              <span class="admin-field-label">Card Cover Image * (Upload or Online URL)</span>
+              <div class="admin-ratio-tabs" role="group" aria-label="Preview card aspect ratio">
+                <button class="admin-ratio-btn is-active" type="button" data-ratio="landscape">Landscape (16:10)</button>
+                <button class="admin-ratio-btn" type="button" data-ratio="portrait">Portrait (3:4)</button>
+              </div>
+            </div>
+
+            <div class="admin-upload-row">
+              <label class="admin-btn admin-btn--ghost admin-btn--sm admin-file-btn">
+                <input type="file" id="ev-cover-file" accept="image/*" hidden>
+                <span>Upload Image</span>
+              </label>
+              <input id="ev-cover-url" type="text" placeholder="Or paste image URL (https://... or assets/images/...)">
+            </div>
+
+            <div class="admin-crop-stage-wrap">
+              <div class="admin-crop-stage admin-crop-stage--landscape" id="ev-cover-stage" title="Drag image to adjust framing">
+                <img id="ev-cover-preview" src="assets/images/event-tokyo.jpg" alt="Event cover preview" draggable="false">
+                <span class="admin-crop-hint">Drag to reposition</span>
+              </div>
+              <div class="admin-crop-controls">
+                <label class="admin-zoom-label" for="ev-cover-zoom">Zoom <strong id="ev-cover-zoom-val">1.00×</strong></label>
+                <div class="admin-zoom-bar">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="-0.1" aria-label="Zoom out">−</button>
+                  <input id="ev-cover-zoom" type="range" min="1" max="2.5" step="0.05" value="1">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="0.1" aria-label="Zoom in">+</button>
+                  <button class="admin-btn admin-btn--ghost admin-btn--sm" type="button" data-zoom-reset>Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Detail Hero Banner Background Image + Live Preview -->
+          <div class="admin-field admin-field--full admin-media-editor" id="ev-hero-editor">
+            <div class="admin-media-head">
+              <span class="admin-field-label">Event Detail Background Banner (Top Hero on Detail Page)</span>
+              <span class="admin-media-subhint">Optional · falls back to Cover Image if empty</span>
+            </div>
+
+            <div class="admin-upload-row">
+              <label class="admin-btn admin-btn--ghost admin-btn--sm admin-file-btn">
+                <input type="file" id="ev-hero-file" accept="image/*" hidden>
+                <span>Upload Banner</span>
+              </label>
+              <input id="ev-hero-url" type="text" placeholder="Or paste banner image URL (https://...)">
+            </div>
+
+            <div class="admin-crop-stage-wrap">
+              <div class="admin-crop-stage admin-crop-stage--hero" id="ev-hero-stage" title="Drag banner to adjust framing">
+                <img id="ev-hero-preview" src="assets/images/event-tokyo.jpg" alt="Event detail banner preview" draggable="false">
+                <span class="admin-crop-hint">Detail Hero Banner Preview · Drag to reposition</span>
+              </div>
+              <div class="admin-crop-controls">
+                <label class="admin-zoom-label" for="ev-hero-zoom">Zoom <strong id="ev-hero-zoom-val">1.00×</strong></label>
+                <div class="admin-zoom-bar">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="-0.1" aria-label="Zoom out">−</button>
+                  <input id="ev-hero-zoom" type="range" min="1" max="2.5" step="0.05" value="1">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="0.1" aria-label="Zoom in">+</button>
+                  <button class="admin-btn admin-btn--ghost admin-btn--sm" type="button" data-zoom-reset>Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rich Formatted Description -->
+          <div class="admin-field admin-field--full">
+            <label for="ev-desc">Description * (Supports Bold, Italic, Bullet &amp; Numbered Lists)</label>
+            <div class="admin-rich-toolbar" data-rich-for="ev-desc">
+              <button type="button" class="admin-rich-btn" data-fmt="bold" title="Bold"><strong>B</strong></button>
+              <button type="button" class="admin-rich-btn" data-fmt="italic" title="Italic"><em>I</em></button>
+              <button type="button" class="admin-rich-btn" data-fmt="bullet" title="Bullet List">• Bullet List</button>
+              <button type="button" class="admin-rich-btn" data-fmt="number" title="Numbered List">1. Numbering</button>
+              <button type="button" class="admin-rich-btn admin-rich-btn--preview" data-fmt="preview">Preview</button>
+            </div>
+            <textarea id="ev-desc" rows="5" required placeholder="Write event overview... Use toolbar for bullet lists, numbering, or bold emphasis."></textarea>
+            <div class="admin-rich-preview" id="ev-desc-preview" hidden></div>
           </div>
 
           <div class="admin-field admin-field--full">
@@ -321,12 +639,16 @@
     </form>
   </dialog>
 
-  <!-- Add / Edit News Dialog -->
-  <dialog class="admin-dialog" id="news-modal" closedby="any" aria-labelledby="news-modal-title">
+  <!-- Add / Edit News Dialog (Matching All Event Features: Upload + URL + Pan/Zoom + Banner + Rich Editor) -->
+  <dialog class="admin-dialog admin-dialog--wide" id="news-modal" closedby="any" aria-labelledby="news-modal-title">
     <form class="admin-modal-form" id="news-form">
       <div class="admin-modal-header">
         <h2 id="news-modal-title">Add New News Article</h2>
-        <button class="admin-modal-close" type="button" data-close-dialog="news-modal" aria-label="Close">&times;</button>
+        <button class="admin-modal-close" type="button" data-close-dialog="news-modal" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
 
       <div class="admin-modal-body">
@@ -363,19 +685,85 @@
             <input id="nw-url" type="url" required placeholder="https://kemenpar.go.id/berita/..." value="https://kemenpar.go.id/news">
           </div>
 
-          <div class="admin-field">
-            <label for="nw-image-preset">Thumbnail Image Preset</label>
-            <select id="nw-image-preset"></select>
+          <!-- News Cover Image: Upload or URL + Interactive Pan/Zoom Preview (Landscape 16:10 & Portrait 3:4) -->
+          <div class="admin-field admin-field--full admin-media-editor" id="nw-cover-editor">
+            <div class="admin-media-head">
+              <span class="admin-field-label">Cover Image * (Upload or Online URL)</span>
+              <div class="admin-ratio-tabs" role="group" aria-label="Preview card aspect ratio">
+                <button class="admin-ratio-btn is-active" type="button" data-ratio="landscape">Landscape (16:10)</button>
+                <button class="admin-ratio-btn" type="button" data-ratio="portrait">Portrait (3:4)</button>
+              </div>
+            </div>
+
+            <div class="admin-upload-row">
+              <label class="admin-btn admin-btn--ghost admin-btn--sm admin-file-btn">
+                <input type="file" id="nw-cover-file" accept="image/*" hidden>
+                <span>Upload Image</span>
+              </label>
+              <input id="nw-cover-url" type="text" placeholder="Or paste image URL (https://... or assets/images/news/...)">
+            </div>
+
+            <div class="admin-crop-stage-wrap">
+              <div class="admin-crop-stage admin-crop-stage--landscape" id="nw-cover-stage" title="Drag image to adjust framing">
+                <img id="nw-cover-preview" src="assets/images/news/luxperience-sydney.jpg" alt="News cover preview" draggable="false">
+                <span class="admin-crop-hint">Drag to reposition</span>
+              </div>
+              <div class="admin-crop-controls">
+                <label class="admin-zoom-label" for="nw-cover-zoom">Zoom <strong id="nw-cover-zoom-val">1.00×</strong></label>
+                <div class="admin-zoom-bar">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="-0.1" aria-label="Zoom out">−</button>
+                  <input id="nw-cover-zoom" type="range" min="1" max="2.5" step="0.05" value="1">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="0.1" aria-label="Zoom in">+</button>
+                  <button class="admin-btn admin-btn--ghost admin-btn--sm" type="button" data-zoom-reset>Reset</button>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="admin-field">
-            <label for="nw-image-url">Or Custom Image Path / URL</label>
-            <input id="nw-image-url" type="text" placeholder="assets/images/news/luxperience-sydney.jpg">
+          <!-- News Spotlight / Banner Background Image + Live Preview -->
+          <div class="admin-field admin-field--full admin-media-editor" id="nw-hero-editor">
+            <div class="admin-media-head">
+              <span class="admin-field-label">Spotlight / Banner Image (Optional)</span>
+              <span class="admin-media-subhint">Used for spotlight lead display · falls back to Cover Image</span>
+            </div>
+
+            <div class="admin-upload-row">
+              <label class="admin-btn admin-btn--ghost admin-btn--sm admin-file-btn">
+                <input type="file" id="nw-hero-file" accept="image/*" hidden>
+                <span>Upload Banner</span>
+              </label>
+              <input id="nw-hero-url" type="text" placeholder="Or paste banner image URL (https://...)">
+            </div>
+
+            <div class="admin-crop-stage-wrap">
+              <div class="admin-crop-stage admin-crop-stage--hero" id="nw-hero-stage" title="Drag banner to adjust framing">
+                <img id="nw-hero-preview" src="assets/images/news/luxperience-sydney.jpg" alt="News banner preview" draggable="false">
+                <span class="admin-crop-hint">Spotlight Banner Preview · Drag to reposition</span>
+              </div>
+              <div class="admin-crop-controls">
+                <label class="admin-zoom-label" for="nw-hero-zoom">Zoom <strong id="nw-hero-zoom-val">1.00×</strong></label>
+                <div class="admin-zoom-bar">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="-0.1" aria-label="Zoom out">−</button>
+                  <input id="nw-hero-zoom" type="range" min="1" max="2.5" step="0.05" value="1">
+                  <button class="admin-zoom-step" type="button" data-zoom-step="0.1" aria-label="Zoom in">+</button>
+                  <button class="admin-btn admin-btn--ghost admin-btn--sm" type="button" data-zoom-reset>Reset</button>
+                </div>
+              </div>
+            </div>
           </div>
 
+          <!-- Rich Formatted Summary -->
           <div class="admin-field admin-field--full">
-            <label for="nw-summary">Summary *</label>
-            <textarea id="nw-summary" rows="3" required placeholder="Concise article summary shown on Home and News pages..."></textarea>
+            <label for="nw-summary">Summary &amp; Key Points * (Supports Bold, Italic, Bullet &amp; Numbered Lists)</label>
+            <div class="admin-rich-toolbar" data-rich-for="nw-summary">
+              <button type="button" class="admin-rich-btn" data-fmt="bold" title="Bold"><strong>B</strong></button>
+              <button type="button" class="admin-rich-btn" data-fmt="italic" title="Italic"><em>I</em></button>
+              <button type="button" class="admin-rich-btn" data-fmt="bullet" title="Bullet List">• Bullet List</button>
+              <button type="button" class="admin-rich-btn" data-fmt="number" title="Numbered List">1. Numbering</button>
+              <button type="button" class="admin-rich-btn admin-rich-btn--preview" data-fmt="preview">Preview</button>
+            </div>
+            <textarea id="nw-summary" rows="4" required placeholder="Write article summary... Use toolbar for bullet lists, numbering, or bold emphasis."></textarea>
+            <div class="admin-rich-preview" id="nw-summary-preview" hidden></div>
           </div>
         </div>
       </div>
@@ -387,19 +775,143 @@
     </form>
   </dialog>
 
-  <!-- Delete / Reset Confirmation Dialog -->
+  <!-- Appoint / Edit Moderator Dialog (Admin Only) -->
+  <dialog class="admin-dialog admin-dialog--compact" id="mod-modal" closedby="any" aria-labelledby="mod-modal-title">
+    <form class="admin-modal-form" id="mod-form">
+      <div class="admin-modal-header">
+        <h2 id="mod-modal-title">Appoint Moderator</h2>
+        <button class="admin-modal-close" type="button" data-close-dialog="mod-modal" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="admin-modal-body">
+        <input type="hidden" id="mod-edit-id" value="">
+        <div class="admin-login-form">
+          <div class="admin-avatar-upload-row">
+            <span class="admin-user-avatar admin-user-avatar--lg admin-user-avatar--mod" id="mod-avatar-preview" aria-hidden="true">MD</span>
+            <div class="admin-avatar-upload-actions">
+              <label class="admin-btn admin-btn--ghost admin-btn--sm admin-file-btn">
+                <input type="file" id="mod-avatar-file" accept="image/*" hidden>
+                <span>Upload Photo</span>
+              </label>
+              <button class="admin-btn admin-btn--danger-outline admin-btn--sm" type="button" id="mod-avatar-clear" hidden>Remove</button>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label for="mod-name">Full Name *</label>
+            <input id="mod-name" type="text" required placeholder="e.g., Budi Santoso">
+          </div>
+          <div class="admin-field">
+            <label for="mod-division">Division / Market Team *</label>
+            <input id="mod-division" type="text" required placeholder="e.g., Japan &amp; South Korea Market Team">
+          </div>
+          <div class="admin-field">
+            <label for="mod-username">Login Username *</label>
+            <input id="mod-username" type="text" required placeholder="e.g., budi.mod">
+          </div>
+          <div class="admin-field">
+            <label for="mod-password">Login Password *</label>
+            <input id="mod-password" type="text" required placeholder="Enter password">
+          </div>
+          <p class="admin-login-error" id="mod-form-error" role="alert" hidden></p>
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="admin-btn admin-btn--ghost" type="button" data-close-dialog="mod-modal">Cancel</button>
+        <button class="admin-btn admin-btn--primary" type="submit" id="mod-submit-btn">Save Moderator</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reject Request Note Dialog (Admin Only) -->
+  <dialog class="admin-dialog admin-dialog--compact" id="reject-modal" closedby="any" aria-labelledby="reject-modal-title">
+    <form class="admin-modal-form" id="reject-form">
+      <div class="admin-modal-header">
+        <h2 id="reject-modal-title">Decline Change Request</h2>
+        <button class="admin-modal-close" type="button" data-close-dialog="reject-modal" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="admin-modal-body">
+        <input type="hidden" id="reject-req-id" value="">
+        <div class="admin-field">
+          <label for="reject-note">Reason / Feedback for Moderator (optional)</label>
+          <textarea id="reject-note" rows="3" placeholder="e.g., Please confirm exact event dates before resubmitting."></textarea>
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="admin-btn admin-btn--ghost" type="button" data-close-dialog="reject-modal">Cancel</button>
+        <button class="admin-btn admin-btn--danger" type="submit">Decline Request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Edit Profile Dialog (Admin & Moderator) -->
+  <dialog class="admin-dialog admin-dialog--compact" id="profile-modal" closedby="any" aria-labelledby="profile-modal-title">
+    <form class="admin-modal-form" id="profile-form">
+      <div class="admin-modal-header">
+        <h2 id="profile-modal-title">Edit Profile</h2>
+        <button class="admin-modal-close" type="button" data-close-dialog="profile-modal" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="admin-modal-body">
+        <div class="admin-login-form">
+          <div class="admin-avatar-upload-row">
+            <span class="admin-user-avatar admin-user-avatar--lg" id="prof-avatar-preview" aria-hidden="true">AD</span>
+            <div class="admin-avatar-upload-actions">
+              <label class="admin-btn admin-btn--ghost admin-btn--sm admin-file-btn">
+                <input type="file" id="prof-avatar-file" accept="image/*" hidden>
+                <span>Upload Photo</span>
+              </label>
+              <button class="admin-btn admin-btn--danger-outline admin-btn--sm" type="button" id="prof-avatar-clear" hidden>Remove</button>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label for="prof-name">Display Name *</label>
+            <input id="prof-name" type="text" required placeholder="e.g., Super Administrator">
+          </div>
+          <div class="admin-field">
+            <label for="prof-username">Username *</label>
+            <input id="prof-username" type="text" required placeholder="Enter new username">
+          </div>
+          <div class="admin-field">
+            <label for="prof-password">Password *</label>
+            <input id="prof-password" type="password" required placeholder="Enter new password">
+          </div>
+          <p class="admin-login-error" id="profile-form-error" role="alert" hidden></p>
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="admin-btn admin-btn--ghost" type="button" data-close-dialog="profile-modal">Cancel</button>
+        <button class="admin-btn admin-btn--primary" type="submit">Save Profile</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete Confirmation Dialog -->
   <dialog class="admin-dialog admin-dialog--compact" id="confirm-modal" closedby="any" aria-labelledby="confirm-modal-title">
     <div class="admin-modal-form">
       <div class="admin-modal-header">
         <h2 id="confirm-modal-title">Confirm Action</h2>
-        <button class="admin-modal-close" type="button" data-close-dialog="confirm-modal" aria-label="Close">&times;</button>
+        <button class="admin-modal-close" type="button" data-close-dialog="confirm-modal" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
       <div class="admin-modal-body">
         <p class="admin-confirm-msg" id="confirm-modal-msg"></p>
       </div>
       <div class="admin-modal-footer">
         <button class="admin-btn admin-btn--ghost" type="button" data-close-dialog="confirm-modal">Cancel</button>
-        <button class="admin-btn admin-btn--danger" type="button" id="confirm-modal-ok">Delete</button>
+        <button class="admin-btn admin-btn--danger" type="button" id="confirm-modal-ok">Confirm</button>
       </div>
     </div>
   </dialog>

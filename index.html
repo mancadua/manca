@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
   <title>Wonderful Indonesia — East Asia &amp; Oceania</title>
   <meta name="description" content="Discover Indonesia's vibrant culture, breathtaking nature, and upcoming tourism events, promotions, and partnerships across East Asia and Oceania.">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
@@ -61,6 +63,26 @@
 
       <!-- Header Utility Actions -->
       <div class="header-actions">
+        <button
+          class="theme-toggle-btn"
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false"
+        >
+          <span class="theme-option theme-option--to-dark">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M16.5 11.7A6.8 6.8 0 0 1 8.3 3.5a6.8 6.8 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="visually-hidden">Switch to dark mode</span>
+          </span>
+          <span class="theme-option theme-option--to-light">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.65"/>
+              <path d="M10 2.5V4.4M10 15.6V17.5M2.5 10H4.4M15.6 10H17.5M4.7 4.7L6.05 6.05M13.95 13.95L15.3 15.3M15.3 4.7L13.95 6.05M6.05 13.95L4.7 15.3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+            </svg>
+            <span class="visually-hidden">Switch to light mode</span>
+          </span>
+        </button>
         <div class="lang-picker">
           <button
             class="lang-pill"
@@ -365,6 +387,30 @@
                 <circle cx="9.2" cy="6.8" r="1.5" fill="#ffffff"/>
               </svg>
               <span class="market-name">Taiwan</span>
+            </button>
+          </li>
+
+          <!-- New Zealand -->
+          <li>
+            <button class="market-card" type="button" data-market="New Zealand" data-highlight="Australia &amp; New Zealand Sales Mission (Auckland, 1 &amp; 6 Apr 2027) and Auckland Travel Show (3–4 Apr 2027).">
+              <svg class="flag-icon" viewBox="0 0 36 26" width="34" height="24" aria-hidden="true">
+                <rect width="36" height="26" rx="5" fill="#012169"/>
+                <!-- Union Jack canton -->
+                <path d="M2 2L17 12M17 2L2 12" stroke="#ffffff" stroke-width="2.2"/>
+                <path d="M2 2L17 12M17 2L2 12" stroke="#c8102e" stroke-width="1.1"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#ffffff" stroke-width="3.2"/>
+                <path d="M9.5 1V13M1 7H18" stroke="#c8102e" stroke-width="1.8"/>
+                <!-- Southern Cross red stars with white borders -->
+                <circle cx="27" cy="6" r="1.8" fill="#ffffff"/>
+                <circle cx="27" cy="6" r="1.1" fill="#cc142b"/>
+                <circle cx="23.5" cy="11.2" r="1.7" fill="#ffffff"/>
+                <circle cx="23.5" cy="11.2" r="1.0" fill="#cc142b"/>
+                <circle cx="30.5" cy="10.2" r="1.6" fill="#ffffff"/>
+                <circle cx="30.5" cy="10.2" r="0.95" fill="#cc142b"/>
+                <circle cx="27" cy="19.5" r="2.0" fill="#ffffff"/>
+                <circle cx="27" cy="19.5" r="1.25" fill="#cc142b"/>
+              </svg>
+              <span class="market-name">New Zealand</span>
             </button>
           </li>
 
@@ -1070,8 +1116,22 @@
             </svg>
           </a>
         </div>
+      </div>
 
-        <div class="news-grid">
+      <div class="news-carousel" role="region" aria-roledescription="carousel" aria-label="Latest Wonderful Indonesia news">
+        <button
+          class="carousel-nav-btn carousel-nav-btn--prev"
+          id="news-carousel-prev"
+          type="button"
+          aria-controls="news-carousel-track"
+          aria-label="Previous news"
+        >
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path d="M12.5 4.5L7 10L12.5 15.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="news-carousel-track" id="news-carousel-track" tabindex="0">
           <!-- Highlighted News 1: Luxperience Sydney 2026 -->
           <article class="news-card">
             <img
@@ -1150,6 +1210,18 @@
             </h3>
           </article>
         </div>
+
+        <button
+          class="carousel-nav-btn carousel-nav-btn--next"
+          id="news-carousel-next"
+          type="button"
+          aria-controls="news-carousel-track"
+          aria-label="Next news"
+        >
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path d="M7.5 4.5L13 10L7.5 15.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -1271,6 +1343,12 @@
               </a>
             </li>
           </ul>
+          <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p class="footer-contact-email">
+              <a href="mailto:marketing2@indonesia.travel">marketing2@indonesia.travel</a>
+            </p>
+          </div>
         </div>
       </div>
 

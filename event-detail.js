@@ -1,4 +1,4 @@
-import { getEvents } from './content-store.js';
+import { applyImageFit, getEvents, renderFormattedText } from './content-store.js';
 import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -62,11 +62,12 @@ function renderEventDetail() {
     metaDesc.setAttribute('content', t(event.overview[0]));
   }
 
-  // Hero Banner
+  // Hero Banner (uses dedicated heroImage & heroImageFit when set, else cover image)
   const heroImg = document.getElementById('event-hero-img');
   if (heroImg) {
-    heroImg.src = event.image;
+    heroImg.src = event.heroImage || event.image;
     heroImg.alt = event.alt;
+    applyImageFit(heroImg, event.heroImageFit || event.imageFit);
   }
 
   // Title
@@ -78,10 +79,17 @@ function renderEventDetail() {
   if (contentEl) {
     const frag = document.createDocumentFragment();
 
-    for (const para of event.overview) {
-      const p = document.createElement('p');
-      p.textContent = t(para);
-      frag.append(p);
+    if (event.richDescription) {
+      const richWrap = document.createElement('div');
+      richWrap.className = 'rich-text-block';
+      renderFormattedText(richWrap, t(event.richDescription));
+      frag.append(richWrap);
+    } else {
+      for (const para of event.overview || []) {
+        const p = document.createElement('p');
+        p.textContent = t(para);
+        frag.append(p);
+      }
     }
 
     const infoHeading = document.createElement('p');
@@ -129,17 +137,31 @@ function renderEventDetail() {
   }
 
   // Right Sticky Sidebar
+  const registerBtn = document.getElementById('event-register-btn');
   const sidebarDate = document.getElementById('sidebar-date');
   const sidebarParticipation = document.getElementById('sidebar-participation');
   const sidebarCityImg = document.getElementById('sidebar-city-img');
   const sidebarCityName = document.getElementById('sidebar-city-name');
   const sidebarCalendarLink = document.getElementById('sidebar-calendar-link');
 
+  if (registerBtn) {
+    if (event.registerUrl) {
+      registerBtn.href = event.registerUrl;
+      registerBtn.target = '_blank';
+      registerBtn.rel = 'noopener noreferrer';
+    } else {
+      registerBtn.href = `mailto:asdep.manca2@kemenpar.go.id?subject=${encodeURIComponent(`Registration Inquiry: ${event.title}`)}`;
+      registerBtn.removeAttribute('target');
+      registerBtn.removeAttribute('rel');
+    }
+  }
+
   if (sidebarDate) sidebarDate.textContent = t(event.dateRange);
   if (sidebarParticipation) sidebarParticipation.textContent = t(event.participation);
   if (sidebarCityImg) {
     sidebarCityImg.src = event.image;
     sidebarCityImg.alt = event.alt;
+    applyImageFit(sidebarCityImg, event.imageFit);
   }
   if (sidebarCityName) sidebarCityName.textContent = t(event.city);
   if (sidebarCalendarLink) {
@@ -173,6 +195,7 @@ function renderEventDetail() {
       img.width = 640;
       img.height = 400;
       img.loading = 'lazy';
+      applyImageFit(img, rel.imageFit);
 
       const scrim = document.createElement('div');
       scrim.className = 'poster-card-scrim';

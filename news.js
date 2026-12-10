@@ -1,4 +1,4 @@
-import { getNews } from './content-store.js';
+import { applyImageFit, getNews, renderFormattedText, stripFormatting } from './content-store.js';
 import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -62,11 +62,12 @@ function buildSpotlightCard(item) {
   const media = document.createElement('div');
   media.className = 'news-spotlight-media';
   const img = document.createElement('img');
-  img.src = item.image;
+  img.src = item.heroImage || item.image;
   img.alt = item.alt;
   img.width = 800;
   img.height = 500;
   img.fetchPriority = 'high';
+  applyImageFit(img, item.heroImageFit || item.imageFit);
   media.append(img);
 
   const body = document.createElement('div');
@@ -97,9 +98,15 @@ function buildSpotlightCard(item) {
   link.textContent = t(item.title);
   h2.append(link);
 
-  const summary = document.createElement('p');
-  summary.className = 'news-spotlight-summary';
-  summary.textContent = t(item.summary);
+  const summary = document.createElement('div');
+  summary.className = 'news-spotlight-summary rich-text-block';
+  if (item.richSummary) {
+    renderFormattedText(summary, t(item.richSummary));
+  } else {
+    const p = document.createElement('p');
+    p.textContent = t(item.summary);
+    summary.append(p);
+  }
 
   const footer = document.createElement('div');
   footer.className = 'news-card-cta';
@@ -124,6 +131,7 @@ function buildDirectoryCard(item) {
   img.width = 640;
   img.height = 400;
   img.loading = 'lazy';
+  applyImageFit(img, item.imageFit);
   const badge = document.createElement('span');
   badge.className = 'news-directory-badge';
   badge.textContent = t(item.category);
@@ -150,7 +158,7 @@ function buildDirectoryCard(item) {
 
   const summary = document.createElement('p');
   summary.className = 'news-directory-summary';
-  summary.textContent = t(item.summary);
+  summary.textContent = stripFormatting(t(item.richSummary || item.summary));
 
   const footer = document.createElement('div');
   footer.className = 'news-card-cta';

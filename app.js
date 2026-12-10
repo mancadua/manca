@@ -1,6 +1,9 @@
 import { INDONESIA_MAP } from './map-data.js';
 import { initI18n, setLang, t, formatMonthYear, formatHumanDate as formatLocalizedDate } from './i18n.js';
-import { getEvents, getNews, hasCustomEvents, hasCustomNews, formatBadgeDate } from './content-store.js';
+import { applyImageFit, formatBadgeDate, getEvents, getNews, hasCustomEvents, stripFormatting } from './content-store.js';
+import { initTheme } from './theme.js';
+
+initTheme();
 
 // Conditional Popover API polyfill per Modern Web Guidance
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
@@ -999,6 +1002,7 @@ if (eventFilters && eventsGrid) {
       img.width = 640;
       img.height = 400;
       img.loading = 'lazy';
+      applyImageFit(img, ev.imageFit);
 
       const badge = document.createElement('div');
       badge.className = 'date-badge';
@@ -1036,7 +1040,7 @@ if (eventFilters && eventsGrid) {
 
       const desc = document.createElement('p');
       desc.className = 'event-desc';
-      desc.textContent = t(ev.cardDesc || (ev.overview && ev.overview[0]) || '');
+      desc.textContent = stripFormatting(t(ev.richDescription || ev.cardDesc || (ev.overview && ev.overview[0]) || ''));
 
       const footer = document.createElement('footer');
       footer.className = 'event-card-footer';
@@ -1194,38 +1198,56 @@ if (eventFilters && eventsGrid) {
 }
 
 /* ==========================================================================
-   7. Home Featured Events Poster Carousel Controls
+   7. Home Featured Events & News Carousel Controls
    ========================================================================== */
-const carouselTrack = document.getElementById('events-carousel-track');
-const carouselPrev = document.getElementById('events-carousel-prev');
-const carouselNext = document.getElementById('events-carousel-next');
+function bindHorizontalCarousel(trackId, prevId, nextId, cardSelector) {
+  const track = document.getElementById(trackId);
+  const prevBtn = document.getElementById(prevId);
+  const nextBtn = document.getElementById(nextId);
+  if (!track || !prevBtn || !nextBtn) return null;
 
-if (carouselTrack && carouselPrev && carouselNext) {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function syncCarouselButtons() {
-    const maxScroll = Math.max(0, carouselTrack.scrollWidth - carouselTrack.clientWidth);
-    carouselPrev.disabled = carouselTrack.scrollLeft <= 4;
-    carouselNext.disabled = carouselTrack.scrollLeft >= maxScroll - 4;
+  function syncButtons() {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    prevBtn.disabled = track.scrollLeft <= 4;
+    nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
   }
 
-  function scrollCarousel(direction) {
-    const firstCard = carouselTrack.querySelector('.poster-event-card');
-    const style = getComputedStyle(carouselTrack);
+  function scrollByCard(direction) {
+    const firstCard = track.querySelector(cardSelector);
+    const style = getComputedStyle(track);
     const gap = parseFloat(style.columnGap || style.gap) || 20;
-    const step = firstCard ? firstCard.getBoundingClientRect().width + gap : carouselTrack.clientWidth * 0.8;
-    carouselTrack.scrollBy({
+    const step = firstCard ? firstCard.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+    track.scrollBy({
       left: direction * step,
       behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
     });
   }
 
-  carouselPrev.addEventListener('click', () => scrollCarousel(-1));
-  carouselNext.addEventListener('click', () => scrollCarousel(1));
-  carouselTrack.addEventListener('scroll', syncCarouselButtons, { passive: true });
-  new ResizeObserver(syncCarouselButtons).observe(carouselTrack);
-  syncCarouselButtons();
+  prevBtn.addEventListener('click', () => scrollByCard(-1));
+  nextBtn.addEventListener('click', () => scrollByCard(1));
+  track.addEventListener('scroll', syncButtons, { passive: true });
+  new ResizeObserver(syncButtons).observe(track);
+  syncButtons();
+
+  return { track, syncButtons };
 }
+
+const eventsCarousel = bindHorizontalCarousel(
+  'events-carousel-track',
+  'events-carousel-prev',
+  'events-carousel-next',
+  '.poster-event-card'
+);
+const carouselTrack = eventsCarousel?.track || document.getElementById('events-carousel-track');
+
+const newsCarousel = bindHorizontalCarousel(
+  'news-carousel-track',
+  'news-carousel-prev',
+  'news-carousel-next',
+  '.news-card'
+);
 
 /* ==========================================================================
    8. Hero Video Floating Destination Hotspots (Synced to Video Timestamps)
@@ -1757,19 +1779,30 @@ function syncHomeContentFromStore() {
         href: `event-detail?slug=${encodeURIComponent(ev.slug)}`
       };
 
-      const iso = ev.calendarIso || '2027-04-01';
-      if (!CALENDAR_EVENTS[iso]) {
-        CALENDAR_EVENTS[iso] = {
-          type: ev.categorySlug || 'sales-mission',
-          title: ev.title,
-          items: []
-        };
+      const startIso = ev.calendarIso || '2027-04-01';
+      const endIso = ev.calendarEndIso && ev.calendarEndIso >= startIso ? ev.calendarEndIso : startIso;
+      const startDate = new Date(`${startIso}T00:00:00`);
+      const endDate = new Date(`${endIso}T00:00:00`);
+      const maxDays = 31;
+      for (let d = new Date(startDate), step = 0; d <= endDate && step < maxDays; d.setDate(d.getDate() + 1), step += 1) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${day}`;
+        if (!CALENDAR_EVENTS[iso]) {
+          CALENDAR_EVENTS[iso] = {
+            type: ev.categorySlug || 'sales-mission',
+            title: ev.title,
+            items: []
+          };
+        }
+        if (!CALENDAR_EVENTS[iso].items.some((x) => x.id === id)) {
+          CALENDAR_EVENTS[iso].items.push({ id, date: `${ev.shortDate || ev.dateRange} · ${ev.location}` });
+        }
+        const monthKey = iso.slice(0, 7);
+        if (!MONTHLY_HIGHLIGHTS[monthKey]) MONTHLY_HIGHLIGHTS[monthKey] = [];
+        if (!MONTHLY_HIGHLIGHTS[monthKey].includes(id)) MONTHLY_HIGHLIGHTS[monthKey].push(id);
       }
-      CALENDAR_EVENTS[iso].items.push({ id, date: `${ev.shortDate || ev.dateRange} · ${ev.location}` });
-
-      const monthKey = iso.slice(0, 7);
-      if (!MONTHLY_HIGHLIGHTS[monthKey]) MONTHLY_HIGHLIGHTS[monthKey] = [];
-      if (!MONTHLY_HIGHLIGHTS[monthKey].includes(id)) MONTHLY_HIGHLIGHTS[monthKey].push(id);
     }
 
     renderCalendar();
@@ -1794,6 +1827,7 @@ function syncHomeContentFromStore() {
         img.width = 640;
         img.height = 400;
         img.loading = 'lazy';
+        applyImageFit(img, ev.imageFit);
 
         const scrim = document.createElement('div');
         scrim.className = 'poster-card-scrim';
@@ -1862,12 +1896,12 @@ function syncHomeContentFromStore() {
     }
   }
 
-  // Sync Home Stay Updated News Grid (top 3) when admin modified news
-  const homeNewsGrid = document.querySelector('#news-updates .news-grid');
-  if (homeNewsGrid && hasCustomNews()) {
-    const topNews = getNews().slice(0, 3);
+  // Sync Home Stay Updated News Carousel with all articles from Content Store
+  const homeNewsTrack = document.getElementById('news-carousel-track');
+  if (homeNewsTrack) {
+    const allNews = getNews();
     const frag = document.createDocumentFragment();
-    for (const item of topNews) {
+    for (const item of allNews) {
       const article = document.createElement('article');
       article.className = 'news-card';
 
@@ -1877,6 +1911,7 @@ function syncHomeContentFromStore() {
       img.width = 640;
       img.height = 380;
       img.loading = 'lazy';
+      applyImageFit(img, item.imageFit);
 
       const dateP = document.createElement('p');
       dateP.className = 'news-date';
@@ -1918,8 +1953,10 @@ function syncHomeContentFromStore() {
       article.append(img, dateP, h3);
       frag.append(article);
     }
-    homeNewsGrid.replaceChildren(frag);
+    homeNewsTrack.replaceChildren(frag);
+    newsCarousel?.syncButtons();
   }
+  eventsCarousel?.syncButtons();
 }
 
 syncHomeContentFromStore();
