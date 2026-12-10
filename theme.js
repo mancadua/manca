@@ -1,7 +1,7 @@
 /* ==========================================================================
    Wonderful Indonesia — Color Scheme / Dark Mode Controller
-   Follows Modern Web Guidance: <meta name="color-scheme"> + localStorage
-   two-state toggle with system preference support and cross-tab sync.
+   Defaults to Light Mode for all new visitors; persists explicit user toggle
+   ('light' | 'dark') in localStorage and syncs across open tabs.
    ========================================================================== */
 
 const STORAGE_KEY = 'color-scheme';
@@ -11,7 +11,7 @@ function getMeta() {
   if (!meta) {
     meta = document.createElement('meta');
     meta.name = 'color-scheme';
-    meta.content = 'light dark';
+    meta.content = 'light';
     document.head.append(meta);
   }
   return meta;
@@ -19,20 +19,15 @@ function getMeta() {
 
 function readStoredScheme() {
   try {
-    const val = localStorage.getItem(STORAGE_KEY);
-    return val === 'light' || val === 'dark' ? val : null;
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
   } catch {
-    return null;
+    return 'light';
   }
 }
 
 function writeStoredScheme(val) {
   try {
-    if (val === 'light' || val === 'dark') {
-      localStorage.setItem(STORAGE_KEY, val);
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    localStorage.setItem(STORAGE_KEY, val === 'dark' ? 'dark' : 'light');
   } catch {
     // Ignore storage errors (e.g. blocked site data); theme still applies in-memory
   }
@@ -40,16 +35,11 @@ function writeStoredScheme(val) {
 
 export function initTheme() {
   const meta = getMeta();
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  let currentOverride = readStoredScheme();
-
-  const getSystemScheme = () => (mq.matches ? 'dark' : 'light');
-  const getEffectiveScheme = () => currentOverride || getSystemScheme();
+  let currentScheme = readStoredScheme();
 
   const applyScheme = () => {
-    meta.content = currentOverride || 'light dark';
-    const effective = getEffectiveScheme();
-    const isDark = effective === 'dark';
+    const isDark = currentScheme === 'dark';
+    meta.content = isDark ? 'dark' : 'light';
 
     document.querySelectorAll('#theme-toggle, [data-theme-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(isDark));
@@ -61,29 +51,16 @@ export function initTheme() {
 
   document.querySelectorAll('#theme-toggle, [data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = getEffectiveScheme() === 'dark' ? 'light' : 'dark';
-      const system = getSystemScheme();
-
-      if (target !== system) {
-        currentOverride = target;
-        writeStoredScheme(target);
-      } else {
-        currentOverride = null;
-        writeStoredScheme(null);
-      }
+      currentScheme = currentScheme === 'dark' ? 'light' : 'dark';
+      writeStoredScheme(currentScheme);
       applyScheme();
     });
-  });
-
-  // React to OS theme changes when following system default (never clear an explicit override)
-  mq.addEventListener('change', () => {
-    applyScheme();
   });
 
   // Stay synced when theme is toggled in another tab
   window.addEventListener('storage', (event) => {
     if (event.key !== STORAGE_KEY) return;
-    currentOverride = readStoredScheme();
+    currentScheme = readStoredScheme();
     applyScheme();
   });
 }
