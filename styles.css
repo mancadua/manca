@@ -55,15 +55,15 @@
 
 @supports (color: light-dark(white, black)) {
   :root {
-    --color-surface: light-dark(#ffffff, #071124);
-    --color-surface-subtle: light-dark(#f7f9fd, #0f1d38);
-    --color-border: light-dark(#e4ebf5, rgba(148, 179, 224, 0.2));
-    --color-text-primary: light-dark(#102344, #f1f5f9);
-    --color-text-secondary: light-dark(#4a5b78, #cbd5e1);
-    --color-text-muted: light-dark(#6e7f99, #94a3b8);
-    --color-sky-50: light-dark(#f2f6fc, #132547);
-    --color-sky-100: light-dark(#e5effd, #1b3461);
-    accent-color: light-dark(#1a52b8, #60a5fa);
+    --color-surface: light-dark(#ffffff, #0f1f3d);
+    --color-surface-subtle: light-dark(#f7f9fd, #15294f);
+    --color-border: light-dark(#e4ebf5, rgba(173, 206, 255, 0.22));
+    --color-text-primary: light-dark(#102344, #f5f8ff);
+    --color-text-secondary: light-dark(#4a5b78, #c7d7f0);
+    --color-text-muted: light-dark(#6e7f99, #96afd4);
+    --color-sky-50: light-dark(#f2f6fc, #1c3666);
+    --color-sky-100: light-dark(#e5effd, #244580);
+    accent-color: light-dark(#1a52b8, #93c5fd);
   }
 }
 
@@ -7258,21 +7258,21 @@ button.cal-day:hover:not(.is-selected) {
   display: inline-grid;
 }
 
-/* Shared Dark Mode Rules via :root[color-scheme=dark] helper tokens */
+/* Shared Dark Mode Rules — Vibrant Ocean Royal Blue Scheme */
 :root {
-  --dm-header-bg: light-dark(#ffffff, rgba(7, 17, 36, 0.94));
-  --dm-popover-bg: light-dark(#ffffff, #0f1f3d);
-  --dm-card-bg: light-dark(#ffffff, #0f1d38);
-  --dm-card-elevated: light-dark(#ffffff, #142647);
-  --dm-input-bg: light-dark(#ffffff, #0b1730);
-  --dm-heading: light-dark(#102344, #f1f5f9);
-  --dm-accent-link: light-dark(#124096, #60a5fa);
-  --dm-pill-bg: light-dark(#ffffff, #132547);
-  --dm-admin-bg: light-dark(#f4f7fc, #060f20);
-  --dm-admin-topbar: light-dark(rgba(255, 255, 255, 0.97), rgba(9, 20, 42, 0.96));
-  --dm-map-land: light-dark(#dce7f6, #1b3159);
-  --dm-map-land-hover: light-dark(#adc8f0, #2b4d8a);
-  --dm-map-stroke: light-dark(#ffffff, #071124);
+  --dm-header-bg: light-dark(#ffffff, rgba(18, 41, 82, 0.96));
+  --dm-popover-bg: light-dark(#ffffff, #1b3668);
+  --dm-card-bg: light-dark(#ffffff, #18305c);
+  --dm-card-elevated: light-dark(#ffffff, #203e75);
+  --dm-input-bg: light-dark(#ffffff, #112447);
+  --dm-heading: light-dark(#102344, #f5f8ff);
+  --dm-accent-link: light-dark(#124096, #93c5fd);
+  --dm-pill-bg: light-dark(#ffffff, #1d396e);
+  --dm-admin-bg: light-dark(#f4f7fc, #0e1d38);
+  --dm-admin-topbar: light-dark(rgba(255, 255, 255, 0.97), rgba(18, 41, 82, 0.96));
+  --dm-map-land: light-dark(#dce7f6, #254785);
+  --dm-map-land-hover: light-dark(#adc8f0, #3562b3);
+  --dm-map-stroke: light-dark(#ffffff, #0f1f3d);
 }
 
 /* Apply light-dark adaptive colors seamlessly across all surfaces */
@@ -7368,8 +7368,12 @@ button.cal-day:hover:not(.is-selected) {
 .site-menu a:hover,
 .site-menu a[aria-current="page"],
 .section-link,
+.text-link,
 .news-link,
+.org-role,
 .org-lead-role,
+.admin-eyebrow,
+.archipelago-pin svg,
 .event-detail-back,
 .admin-link-btn,
 .admin-top-preview-nav a:hover {
@@ -7501,11 +7505,21 @@ button.cal-day:hover:not(.is-selected) {
   background: var(--dm-card-elevated);
 }
 
-/* Non-color dark mode refinements (logo invert, shadows, hero silk wave, subtle dark pills) */
+/* Non-color & Executive Midnight Blue Dark Mode Refinements */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.52), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
-  --shadow-card-hover: 0 20px 42px -12px rgba(0, 0, 0, 0.65), 0 6px 16px -2px rgba(0, 0, 0, 0.42);
-  --shadow-popover: 0 20px 46px -10px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 1px 0 rgba(186, 214, 255, 0.05) inset, 0 12px 32px -12px rgba(4, 10, 24, 0.58);
+  --shadow-card-hover: 0 1px 0 rgba(186, 214, 255, 0.09) inset, 0 18px 42px -12px rgba(4, 10, 24, 0.72);
+  --shadow-popover: 0 1px 0 rgba(186, 214, 255, 0.08) inset, 0 20px 48px -12px rgba(4, 10, 24, 0.75);
+  -webkit-font-smoothing: antialiased;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-header:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-header:focus-within,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-header.is-scrolled,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-header.has-open-popover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-header--subpage {
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(155, 190, 240, 0.14);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .site-logo-img,
@@ -7514,87 +7528,212 @@ button.cal-day:hover:not(.is-selected) {
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .brand-divider {
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(186, 214, 255, 0.24);
 }
 
+/* Smooth Ocean-Blue Hero Silk Wave */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-wave #waveSurfaceGrad stop,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-wave #waveBottomFade stop {
-  stop-color: #071124;
+  stop-color: #0f1f3d;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-wave #waveSmokeBlue stop,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-wave #waveMistVeil stop {
-  stop-color: #16315e;
+  stop-color: #1f3f78;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-wave #waveRimLight stop {
-  stop-color: #60a5fa;
+  stop-color: rgba(173, 206, 255, 0.45);
 }
 
+/* Brand Royal Ocean Blue Sections, Footer & Ornaments */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .region-section,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .about-pipeline,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .about-hubs,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .about-cta,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .experience-pillar--dark {
+  background: linear-gradient(180deg, #153166 0%, #0f234a 100%);
+  border-block-start: 1px solid rgba(173, 206, 255, 0.18);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-footer {
+  background: linear-gradient(180deg, #132c59 0%, #0d1e40 100%);
+  border-block-start: 1px solid rgba(173, 206, 255, 0.2);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .newsletter-card {
+  background: linear-gradient(135deg, #1b3d7a 0%, #132b57 100%);
+  border: 1px solid rgba(173, 206, 255, 0.24);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .market-card {
+  background: rgba(29, 58, 112, 0.58);
+  border-color: rgba(173, 206, 255, 0.22);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .market-card:hover {
+  background: rgba(38, 76, 145, 0.78);
+  border-color: rgba(173, 206, 255, 0.4);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .market-card.is-active {
+  background: rgba(43, 108, 224, 0.42);
+  border-color: rgba(147, 197, 253, 0.75);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .archipelago-region-path.is-active {
+  fill: #4f8ef7;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .archipelago-pin-dot {
+  background-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.28);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .org-avatar {
+  background: linear-gradient(145deg, #2756a8 0%, #73aef9 100%);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .org-division-pill {
+  background: rgba(37, 71, 133, 0.68);
+  border-color: rgba(173, 206, 255, 0.26);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .org-lead-card {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(96, 165, 250, 0.22) 0%, transparent 72%),
+    #18305c;
+}
+
+/* Subtle Image Exposure Integration on Ocean Blue Canvas */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .news-card > img,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .event-card > img,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .event-card-media img {
+  filter: brightness(0.97) contrast(1.02);
+}
+
+/* Royal Navy Dashboard Sidebar (Cohesive with Navbar & Footer) */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-sidebar {
+  background: linear-gradient(180deg, #132c59 0%, #0e2145 100%);
+  border-inline-end: 1px solid rgba(173, 206, 255, 0.2);
+  color: #e4efff;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-nav-label {
+  color: rgba(173, 206, 255, 0.68);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-nav-item {
+  color: #c7d7f0;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-nav-item:hover {
+  background: rgba(147, 197, 253, 0.14);
+  color: #ffffff;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-nav-item.is-active {
+  background: rgba(43, 108, 224, 0.42);
+  border-color: rgba(147, 197, 253, 0.4);
+  color: #ffffff;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-nav-badge {
+  background: rgba(173, 206, 255, 0.18);
+  color: #e8f1ff;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-sidebar-foot {
+  border-block-start-color: rgba(173, 206, 255, 0.2);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-sidebar-foot .admin-btn--ghost {
+  background: rgba(32, 62, 117, 0.72);
+  border-color: rgba(173, 206, 255, 0.28);
+  color: #ffffff;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-sidebar-foot .admin-btn--ghost:hover {
+  background: rgba(44, 83, 153, 0.88);
+  border-color: rgba(173, 206, 255, 0.45);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-user-avatar {
+  background: linear-gradient(135deg, #255ec4 0%, #4d90f7 100%);
+  color: #ffffff;
+  border: 1px solid rgba(173, 206, 255, 0.35);
+}
+
+/* Refined Status Badges (Muted, Executive Contrast on Blue Surfaces) */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .tag-pill--bursa,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-pill--expo,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-status-badge--approved,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-review-note--approved,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-sync-badge.is-custom {
-  background-color: rgba(16, 185, 129, 0.18);
-  color: #6ee7b7;
-  border-color: rgba(16, 185, 129, 0.35);
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #7ee8be;
+  border-color: rgba(16, 185, 129, 0.28);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-pill--sales,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-pill--action-create {
-  background: rgba(59, 130, 246, 0.22);
-  color: #93c5fd;
+  background: rgba(59, 118, 212, 0.24);
+  color: #a9ccff;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-pill--news,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-pill--action-update {
-  background: rgba(99, 102, 241, 0.22);
+  background: rgba(129, 140, 248, 0.18);
   color: #c7d2fe;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-status-badge--pending,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-top-profile .admin-role-badge--admin {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fde047;
-  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(234, 179, 8, 0.16);
+  color: #f7d774;
+  border-color: rgba(234, 179, 8, 0.3);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-top-profile .admin-role-badge--mod {
-  background: rgba(56, 189, 248, 0.2);
-  color: #7dd3fc;
-  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.16);
+  color: #8bd8fc;
+  border-color: rgba(56, 189, 248, 0.28);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-status-badge--rejected,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-pill--action-delete,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-review-note--rejected,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-login-error {
-  background: rgba(239, 68, 68, 0.18);
+  background: rgba(239, 68, 68, 0.15);
   color: #fca5a5;
-  border-color: rgba(239, 68, 68, 0.35);
+  border-color: rgba(239, 68, 68, 0.28);
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-btn--primary {
-  background: #2563eb;
-  border-color: #3b82f6;
+/* Executive Royal Sapphire Primary Buttons */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-btn--primary,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .btn--navy {
+  background: #2b6ce0;
+  border-color: rgba(173, 206, 255, 0.38);
   color: #ffffff;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-btn--primary:hover {
-  background: #1d4ed8;
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-btn--primary:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .btn--navy:hover {
+  background: #3b7df2;
+  border-color: rgba(173, 206, 255, 0.56);
+  color: #ffffff;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-btn--danger-outline {
   color: #fca5a5;
-  border-color: rgba(239, 68, 68, 0.4);
+  border-color: rgba(239, 68, 68, 0.34);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-btn--danger-outline:hover {
-  background: rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.16);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .admin-stat-card--accent {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, #0f1d38 100%);
-  border-color: rgba(245, 158, 11, 0.35);
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.13) 0%, #18305c 100%);
+  border-color: rgba(234, 179, 8, 0.32);
 }
