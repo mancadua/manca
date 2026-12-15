@@ -1,4 +1,4 @@
-import { applyImageFit, getEvents, renderFormattedText } from './content-store.js';
+import { applyImageFit, getEvents, getRegistrationStatusInfo, renderFormattedText } from './content-store.js';
 import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -144,20 +144,42 @@ function renderEventDetail() {
   const sidebarCityName = document.getElementById('sidebar-city-name');
   const sidebarCalendarLink = document.getElementById('sidebar-calendar-link');
 
+  const regInfo = getRegistrationStatusInfo(event);
+
   if (registerBtn) {
-    if (event.registerUrl) {
-      registerBtn.href = event.registerUrl;
-      registerBtn.target = '_blank';
-      registerBtn.rel = 'noopener noreferrer';
+    const labelSpan = registerBtn.querySelector('span');
+    const arrowSvg = registerBtn.querySelector('svg');
+
+    if (regInfo.isOpen) {
+      registerBtn.classList.remove('is-disabled');
+      registerBtn.removeAttribute('aria-disabled');
+      if (labelSpan) labelSpan.textContent = regInfo.buttonLabel;
+      if (arrowSvg) arrowSvg.style.display = '';
+
+      if (event.registerUrl) {
+        registerBtn.href = event.registerUrl;
+        registerBtn.target = '_blank';
+        registerBtn.rel = 'noopener noreferrer';
+      } else {
+        registerBtn.href = `mailto:marketing2@indonesia.travel?subject=${encodeURIComponent(`Registration Inquiry: ${event.title}`)}`;
+        registerBtn.removeAttribute('target');
+        registerBtn.removeAttribute('rel');
+      }
     } else {
-      registerBtn.href = `mailto:asdep.manca2@kemenpar.go.id?subject=${encodeURIComponent(`Registration Inquiry: ${event.title}`)}`;
+      registerBtn.classList.add('is-disabled');
+      registerBtn.setAttribute('aria-disabled', 'true');
+      registerBtn.removeAttribute('href');
       registerBtn.removeAttribute('target');
       registerBtn.removeAttribute('rel');
+      if (labelSpan) labelSpan.textContent = regInfo.buttonLabel;
+      if (arrowSvg) arrowSvg.style.display = 'none';
     }
   }
 
   if (sidebarDate) sidebarDate.textContent = t(event.dateRange);
-  if (sidebarParticipation) sidebarParticipation.textContent = t(event.participation);
+  if (sidebarParticipation) {
+    sidebarParticipation.textContent = `${t(event.participation)} · ${regInfo.label}`;
+  }
   if (sidebarCityImg) {
     sidebarCityImg.src = event.image;
     sidebarCityImg.alt = event.alt;

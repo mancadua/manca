@@ -1,6 +1,6 @@
 import { INDONESIA_MAP } from './map-data.js';
 import { initI18n, setLang, t, formatMonthYear, formatHumanDate as formatLocalizedDate } from './i18n.js';
-import { applyImageFit, formatBadgeDate, getEvents, getNews, hasCustomEvents, stripFormatting } from './content-store.js';
+import { applyImageFit, formatBadgeDate, getEvents, getNews, getRegistrationStatusInfo, hasCustomEvents, stripFormatting } from './content-store.js';
 import { initTheme } from './theme.js';
 
 initTheme();
@@ -38,14 +38,17 @@ function syncNavbarLayout(forceMeasure = false) {
     siteMenu.hasAttribute('popover') &&
     siteMenu.matches(':popover-open');
 
+  siteHeader.classList.remove('is-narrow');
   siteHeader.classList.add('is-measuring', 'is-wide');
   const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth && window.innerWidth >= 760;
 
   if (fitsInline) {
+    siteHeader.classList.remove('is-narrow');
     siteMenu.removeAttribute('popover');
     menuButton.setAttribute('aria-expanded', 'false');
   } else {
     siteHeader.classList.remove('is-wide');
+    siteHeader.classList.add('is-narrow');
     if (!siteMenu.hasAttribute('popover')) {
       siteMenu.setAttribute('popover', 'auto');
     }
@@ -114,6 +117,47 @@ if (siteHeader) {
   syncHeaderScrollState();
   window.addEventListener('scroll', syncHeaderScrollState, { passive: true });
 }
+
+/* Primary Nav Dropdown (About -> About Us & Feedback) */
+const navDropdowns = document.querySelectorAll('.nav-dropdown');
+function closeAllNavDropdowns() {
+  navDropdowns.forEach((dd) => {
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    const menu = dd.querySelector('.nav-dropdown-menu');
+    dd.classList.remove('is-open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    if (menu) menu.hidden = true;
+  });
+}
+
+navDropdowns.forEach((dd) => {
+  const trigger = dd.querySelector('.nav-dropdown-trigger');
+  const menu = dd.querySelector('.nav-dropdown-menu');
+  if (!trigger || !menu) return;
+
+  trigger.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const willOpen = menu.hidden;
+    closeAllNavDropdowns();
+    if (willOpen) {
+      dd.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+    }
+  });
+});
+
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.nav-dropdown')) {
+    closeAllNavDropdowns();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeAllNavDropdowns();
+  }
+});
 
 /* ==========================================================================
    2. Floating Header Popover (Language) + Anchor Fallback
@@ -632,6 +676,7 @@ function renderHighlights() {
 
   if (!items.length) {
     currentHighlightSlides = 1;
+    stopHighlightsAutoSlide();
     if (highlightsControls) highlightsControls.hidden = true;
 
     const empty = document.createElement('div');
@@ -793,11 +838,15 @@ function renderHighlights() {
     highlightsControls.hidden = slides.length <= 1;
   }
   syncHighlightsNav();
+  startHighlightsAutoSlide();
 }
 
-function slideHighlights(direction) {
+const highlightsPanel = document.querySelector('.calendar-highlights-panel');
+let highlightsAutoTimer = null;
+let highlightsPaused = false;
+
+function goToHighlightPage(targetPage) {
   if (!highlightsTrack || currentHighlightSlides <= 1) return;
-  const targetPage = Math.min(currentHighlightSlides - 1, Math.max(0, currentHighlightPage + direction));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const style = getComputedStyle(highlightsTrack);
   const gap = parseFloat(style.columnGap || style.gap) || 16;
@@ -806,6 +855,52 @@ function slideHighlights(direction) {
     left: targetPage * step,
     behavior: reduced ? 'auto' : 'smooth'
   });
+}
+
+function stopHighlightsAutoSlide() {
+  if (highlightsAutoTimer) {
+    clearInterval(highlightsAutoTimer);
+    highlightsAutoTimer = null;
+  }
+}
+
+function startHighlightsAutoSlide() {
+  stopHighlightsAutoSlide();
+  if (currentHighlightSlides < 2 || highlightsPaused) return;
+  highlightsAutoTimer = setInterval(() => {
+    if (highlightsPaused || currentHighlightSlides < 2) return;
+    const nextPage = (currentHighlightPage + 1) % currentHighlightSlides;
+    goToHighlightPage(nextPage);
+  }, 3000);
+}
+
+highlightsPanel?.addEventListener('mouseenter', () => {
+  highlightsPaused = true;
+  stopHighlightsAutoSlide();
+});
+
+highlightsPanel?.addEventListener('mouseleave', () => {
+  highlightsPaused = false;
+  startHighlightsAutoSlide();
+});
+
+highlightsPanel?.addEventListener('focusin', () => {
+  highlightsPaused = true;
+  stopHighlightsAutoSlide();
+});
+
+highlightsPanel?.addEventListener('focusout', (event) => {
+  if (!highlightsPanel.contains(event.relatedTarget)) {
+    highlightsPaused = false;
+    startHighlightsAutoSlide();
+  }
+});
+
+function slideHighlights(direction) {
+  if (!highlightsTrack || currentHighlightSlides <= 1) return;
+  const targetPage = Math.min(currentHighlightSlides - 1, Math.max(0, currentHighlightPage + direction));
+  goToHighlightPage(targetPage);
+  startHighlightsAutoSlide();
 }
 
 calDaysGrid?.addEventListener('click', (event) => {
@@ -1042,6 +1137,16 @@ if (eventFilters && eventsGrid) {
       desc.className = 'event-desc';
       desc.textContent = stripFormatting(t(ev.richDescription || ev.cardDesc || (ev.overview && ev.overview[0]) || ''));
 
+      const regInfo = getRegistrationStatusInfo(ev);
+      const regStatus = document.createElement('p');
+      regStatus.className = `event-reg-status event-reg-status--${regInfo.status}`;
+      const regDot = document.createElement('span');
+      regDot.className = 'event-reg-dot';
+      regDot.setAttribute('aria-hidden', 'true');
+      const regText = document.createElement('span');
+      regText.textContent = regInfo.label;
+      regStatus.append(regDot, regText);
+
       const footer = document.createElement('footer');
       footer.className = 'event-card-footer';
       const pill = document.createElement('span');
@@ -1066,7 +1171,7 @@ if (eventFilters && eventsGrid) {
       arrowWrap.append(arrowSvg);
 
       footer.append(pill, arrowWrap);
-      article.append(media, locP, h3, desc, footer);
+      article.append(media, locP, h3, desc, regStatus, footer);
       frag.append(article);
     }
 

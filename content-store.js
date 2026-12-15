@@ -12,6 +12,7 @@ import { NEWS_DATA } from './news-data.js';
 
 export const EVENTS_STORAGE_KEY = 'wi_cms_events_v1';
 export const NEWS_STORAGE_KEY = 'wi_cms_news_v1';
+export const FEEDBACK_STORAGE_KEY = 'wi_cms_feedback_v1';
 
 export const MARKET_OPTIONS = [
   { slug: 'china', label: 'China' },
@@ -34,6 +35,63 @@ export const NEWS_CATEGORY_OPTIONS = [
   { slug: 'international-promotion', label: 'International Promotion' },
   { slug: 'industry-update', label: 'Industry Update' }
 ];
+
+export const REGISTRATION_STATUS_OPTIONS = [
+  { value: 'open', label: 'Registration Open (Ongoing)' },
+  { value: 'scheduled', label: 'Scheduled (Opens on specific date)' },
+  { value: 'closed', label: 'Registration Closed' },
+  { value: 'not-open', label: 'Registration Not Yet Open' }
+];
+
+export function getRegistrationStatusInfo(event = {}) {
+  const rawStatus = event?.registrationStatus;
+  const valid = ['open', 'scheduled', 'closed', 'not-open'];
+  const status = valid.includes(rawStatus)
+    ? rawStatus
+    : (event?.registerUrl ? 'open' : 'not-open');
+
+  const openDate = (event?.registrationOpenDate || '').trim();
+  const formattedDate = openDate ? formatIsoToLabel(openDate) : 'TBA';
+
+  if (status === 'open') {
+    return {
+      status,
+      isOpen: true,
+      openDate,
+      formattedDate,
+      label: 'Registration Open',
+      buttonLabel: 'Register'
+    };
+  }
+  if (status === 'scheduled') {
+    return {
+      status,
+      isOpen: false,
+      openDate,
+      formattedDate,
+      label: `Registration opens on: ${formattedDate}`,
+      buttonLabel: `Opens on: ${formattedDate}`
+    };
+  }
+  if (status === 'closed') {
+    return {
+      status,
+      isOpen: false,
+      openDate,
+      formattedDate,
+      label: 'Registration Closed',
+      buttonLabel: 'Registration Closed'
+    };
+  }
+  return {
+    status: 'not-open',
+    isOpen: false,
+    openDate,
+    formattedDate,
+    label: 'Registration Not Yet Open',
+    buttonLabel: 'Registration Not Yet Open'
+  };
+}
 
 export const EVENT_IMAGE_PRESETS = [
   { label: 'Tokyo Skyline (Japan)', value: 'assets/images/event-tokyo.jpg' },
@@ -704,4 +762,76 @@ export function restoreFromHistory(historyId, actor = { name: 'Super Administrat
   });
 
   return entry;
+}
+
+/* ==========================================================================
+   Feedback Submissions Store (B2B Feedback Form -> /dashboard Inbox)
+   ========================================================================== */
+export function getFeedbackList() {
+  try {
+    const raw = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveFeedbackList(list) {
+  try {
+    localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function addFeedbackEntry({
+  name,
+  organization = '',
+  country = 'Other',
+  email,
+  topic = 'General Feedback',
+  rating = 0,
+  message
+}) {
+  const list = getFeedbackList();
+  const parsedRating = Number(rating);
+  const safeRating = Number.isFinite(parsedRating) && parsedRating > 0
+    ? Math.max(1, Math.min(5, Math.round(parsedRating)))
+    : 0;
+  const entry = {
+    id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    name: String(name || '').trim(),
+    organization: String(organization || '').trim(),
+    country: String(country || 'Other').trim(),
+    email: String(email || '').trim(),
+    topic: String(topic || 'General Feedback').trim(),
+    rating: safeRating,
+    message: String(message || '').trim(),
+    status: 'new', // 'new' | 'reviewed' | 'resolved'
+    createdAt: new Date().toISOString()
+  };
+  list.unshift(entry);
+  saveFeedbackList(list);
+  return entry;
+}
+
+export function updateFeedbackStatus(id, status) {
+  const allowed = ['new', 'reviewed', 'resolved'];
+  if (!allowed.includes(status)) return null;
+  const list = getFeedbackList();
+  const target = list.find((item) => item.id === id);
+  if (!target) return null;
+  target.status = status;
+  target.updatedAt = new Date().toISOString();
+  saveFeedbackList(list);
+  return target;
+}
+
+export function deleteFeedbackEntry(id) {
+  const list = getFeedbackList();
+  const next = list.filter((item) => item.id !== id);
+  saveFeedbackList(next);
+  return next;
 }

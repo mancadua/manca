@@ -5,10 +5,12 @@ import {
   approveChangeRequest,
   authenticateUser,
   compressImageFile,
+  deleteFeedbackEntry,
   formatDateRange,
   formatIsoToLabel,
   getAdminProfile,
   getEvents,
+  getFeedbackList,
   getHistory,
   getModerators,
   getNews,
@@ -26,9 +28,11 @@ import {
   slugify,
   stripFormatting,
   submitChangeRequest,
+  updateFeedbackStatus,
   withdrawChangeRequest
 } from './content-store.js';
 import { initTheme } from './theme.js';
+import { COMPETITOR_BENCHMARK_AU, MARKETS_DATA, MONTHS_2026 } from './market-data.js';
 
 initTheme();
 
@@ -38,6 +42,7 @@ let currentUser = null;
 let activeView = 'overview';
 let activeReqStatusFilter = 'all';
 let activeHistoryFilter = 'all';
+let activeFeedbackStatusFilter = 'all';
 
 /* ==========================================================================
    1. Session & Role Auth (Admin + Moderator)
@@ -136,13 +141,13 @@ function applyRoleUI() {
   if (handleEl) handleEl.textContent = `@${currentUser?.username || ''}`;
 
   const modNavItem = document.getElementById('nav-item-moderators');
-  const historyNavItem = document.getElementById('nav-item-history');
+  const historyTabBtn = document.getElementById('contents-tab-history');
   const statCardMods = document.getElementById('stat-card-mods');
   const quickOpenMods = document.getElementById('quick-open-mods');
   const editProfileBtn = document.getElementById('admin-edit-profile-btn');
 
   if (modNavItem) modNavItem.hidden = !admin;
-  if (historyNavItem) historyNavItem.hidden = !admin;
+  if (historyTabBtn) historyTabBtn.hidden = !admin;
   if (statCardMods) statCardMods.hidden = !admin;
   if (quickOpenMods) quickOpenMods.hidden = !admin;
   if (editProfileBtn) editProfileBtn.hidden = false;
@@ -237,12 +242,35 @@ const mobileTitleEl = document.getElementById('admin-mobile-title');
 const navButtons = document.querySelectorAll('.admin-nav-item[data-nav]');
 const viewsMap = {
   overview: document.getElementById('view-overview'),
-  events: document.getElementById('view-events'),
-  news: document.getElementById('view-news'),
+  contents: document.getElementById('view-contents'),
   requests: document.getElementById('view-requests'),
   moderators: document.getElementById('view-moderators'),
-  history: document.getElementById('view-history')
+  analytics: document.getElementById('view-analytics'),
+  feedback: document.getElementById('view-feedback')
 };
+
+const contentTabButtons = document.querySelectorAll('.admin-content-tab[data-content-tab]');
+const contentPanelsMap = {
+  events: document.getElementById('contents-panel-events'),
+  news: document.getElementById('contents-panel-news'),
+  history: document.getElementById('contents-panel-history')
+};
+
+function switchContentTab(tabName) {
+  const safeTab = tabName === 'history' && !isAdmin() ? 'events' : tabName;
+  for (const [key, panel] of Object.entries(contentPanelsMap)) {
+    if (panel) panel.hidden = key !== safeTab;
+  }
+  for (const btn of contentTabButtons) {
+    const active = btn.dataset.contentTab === safeTab;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  }
+}
+
+for (const btn of contentTabButtons) {
+  btn.addEventListener('click', () => switchContentTab(btn.dataset.contentTab));
+}
 
 function closeMobileSidebar() {
   sidebarEl?.classList.remove('is-open');
@@ -260,7 +288,7 @@ sidebarToggleBtn?.addEventListener('click', () => {
 sidebarBackdrop?.addEventListener('click', closeMobileSidebar);
 
 function switchView(viewName) {
-  if ((viewName === 'moderators' || viewName === 'history') && !isAdmin()) return;
+  if (viewName === 'moderators' && !isAdmin()) return;
   activeView = viewName;
 
   for (const [key, section] of Object.entries(viewsMap)) {
@@ -289,12 +317,14 @@ for (const btn of navButtons) {
 }
 
 document.getElementById('quick-add-event')?.addEventListener('click', () => {
-  switchView('events');
+  switchView('contents');
+  switchContentTab('events');
   openEventModal(-1);
 });
 
 document.getElementById('quick-add-news')?.addEventListener('click', () => {
-  switchView('news');
+  switchView('contents');
+  switchContentTab('news');
   openNewsModal(-1);
 });
 
@@ -635,6 +665,7 @@ function updateStats() {
   setTxt('stat-pending-requests', pendingCount);
   setTxt('stat-active-mods', activeModsCount);
 
+  setTxt('nav-count-contents', events.length + news.length);
   setTxt('nav-count-events', events.length);
   setTxt('nav-count-news', news.length);
   setTxt('nav-count-mods', mods.length);
@@ -724,7 +755,18 @@ const evCalendarIso = document.getElementById('ev-calendar-iso');
 const evCalendarEndIso = document.getElementById('ev-calendar-end-iso');
 const evLocation = document.getElementById('ev-location');
 const evVenue = document.getElementById('ev-venue');
+const evRegStatus = document.getElementById('ev-reg-status');
+const evRegOpenDateWrap = document.getElementById('ev-reg-open-date-wrap');
+const evRegOpenDate = document.getElementById('ev-reg-open-date');
 const evRegisterUrl = document.getElementById('ev-register-url');
+
+function syncRegOpenDateVisibility() {
+  const isScheduled = evRegStatus?.value === 'scheduled';
+  if (evRegOpenDateWrap) evRegOpenDateWrap.hidden = !isScheduled;
+  if (evRegOpenDate) evRegOpenDate.required = Boolean(isScheduled);
+}
+
+evRegStatus?.addEventListener('change', syncRegOpenDateVisibility);
 const evDesc = document.getElementById('ev-desc');
 const evDescPreview = document.getElementById('ev-desc-preview');
 const evOrganizer = document.getElementById('ev-organizer');
@@ -881,6 +923,11 @@ function openEventModal(index = -1) {
     evCalendarEndIso.min = evCalendarIso.value;
     evLocation.value = item.location || '';
     evVenue.value = item.venue || '';
+    if (evRegStatus) {
+      evRegStatus.value = item.registrationStatus || (item.registerUrl ? 'open' : 'not-open');
+    }
+    if (evRegOpenDate) evRegOpenDate.value = item.registrationOpenDate || '';
+    syncRegOpenDateVisibility();
     if (evRegisterUrl) evRegisterUrl.value = item.registerUrl || '';
     evDesc.value = item.richDescription || item.cardDesc || (item.overview && item.overview.join('\n\n')) || '';
     evOrganizer.value = item.organizer || 'Assistant Deputy for International Tourism Marketing II, Ministry of Tourism RI';
@@ -897,6 +944,9 @@ function openEventModal(index = -1) {
     evCalendarEndIso.value = '2027-06-17';
     evCalendarEndIso.min = evCalendarIso.value;
     evOrganizer.value = 'Assistant Deputy for International Tourism Marketing II, Ministry of Tourism RI';
+    if (evRegStatus) evRegStatus.value = 'not-open';
+    if (evRegOpenDate) evRegOpenDate.value = '';
+    syncRegOpenDateVisibility();
     evCoverCtrl.set('assets/images/event-tokyo.jpg', { x: 50, y: 50, scale: 1 });
     evHeroCtrl.set('', { x: 50, y: 50, scale: 1 });
   }
@@ -928,6 +978,8 @@ eventForm?.addEventListener('submit', (event) => {
   const shortDate = formatDateRange(calendarIso, calendarEndIso);
   const location = evLocation.value.trim();
   const venue = evVenue.value.trim() || location;
+  const registrationStatus = evRegStatus?.value || 'not-open';
+  const registrationOpenDate = registrationStatus === 'scheduled' ? (evRegOpenDate?.value || '') : '';
   const registerUrl = (evRegisterUrl?.value || '').trim();
   const richDescription = evDesc.value.trim();
   const plainDesc = stripFormatting(richDescription);
@@ -965,6 +1017,8 @@ eventForm?.addEventListener('submit', (event) => {
     country,
     markets,
     venue,
+    registrationStatus,
+    registrationOpenDate,
     registerUrl,
     mapQuery: location.replace(/\s+/g, '+'),
     mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`,
@@ -2007,6 +2061,208 @@ function refreshAllViews() {
   renderRequestsList();
   renderModeratorsList();
   renderHistoryList();
+  renderAnalyticsView();
+  renderFeedbackView();
+}
+
+function renderFeedbackView() {
+  const listEl = document.getElementById('admin-feedback-list');
+  const emptyEl = document.getElementById('admin-feedback-empty');
+  const badgeEl = document.getElementById('nav-count-feedback');
+  const searchEl = document.getElementById('admin-feedback-search');
+  const query = (searchEl?.value || '').trim().toLowerCase();
+
+  const allFeedback = getFeedbackList();
+  const newCount = allFeedback.filter((f) => f.status === 'new').length;
+  if (badgeEl) {
+    badgeEl.textContent = String(newCount);
+    badgeEl.hidden = newCount === 0;
+  }
+
+  const filtered = allFeedback.filter((item) => {
+    if (activeFeedbackStatusFilter !== 'all' && item.status !== activeFeedbackStatusFilter) return false;
+    if (query) {
+      const hay = `${item.name} ${item.organization} ${item.country} ${item.email} ${item.topic} ${item.message}`.toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+
+  if (!listEl || !emptyEl) return;
+  if (filtered.length === 0) {
+    listEl.replaceChildren();
+    emptyEl.hidden = false;
+    return;
+  }
+
+  emptyEl.hidden = true;
+  const frag = document.createDocumentFragment();
+
+  filtered.forEach((item) => {
+    const card = document.createElement('article');
+    card.className = 'admin-request-card';
+
+    const top = document.createElement('div');
+    top.className = 'admin-request-top';
+
+    const left = document.createElement('div');
+    const title = document.createElement('h3');
+    title.className = 'admin-request-title';
+    title.textContent = `${item.name}${item.organization ? ` · ${item.organization}` : ''}`;
+
+    const meta = document.createElement('p');
+    meta.className = 'admin-request-meta';
+    const dt = item.createdAt ? new Date(item.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+    const ratingStr = item.rating > 0 ? `★ ${item.rating}/5` : 'No rating';
+    meta.textContent = `${item.country} · ${item.email} · ${item.topic} · ${ratingStr} · ${dt}`;
+    left.append(title, meta);
+
+    const statusBadge = document.createElement('span');
+    const badgeMap = {
+      new: { cls: 'admin-status-badge--pending', label: 'New' },
+      reviewed: { cls: 'admin-pill--action-update', label: 'Reviewed' },
+      resolved: { cls: 'admin-status-badge--approved', label: 'Resolved' }
+    };
+    const bInfo = badgeMap[item.status] || badgeMap.new;
+    statusBadge.className = `admin-status-badge ${bInfo.cls}`;
+    statusBadge.textContent = bInfo.label;
+
+    top.append(left, statusBadge);
+
+    const msg = document.createElement('p');
+    msg.className = 'admin-feedback-msg';
+    msg.textContent = item.message;
+
+    const actions = document.createElement('div');
+    actions.className = 'admin-item-actions';
+
+    if (item.status !== 'reviewed') {
+      const revBtn = document.createElement('button');
+      revBtn.type = 'button';
+      revBtn.className = 'admin-btn admin-btn--ghost admin-btn--sm';
+      revBtn.textContent = 'Mark Reviewed';
+      revBtn.addEventListener('click', () => {
+        updateFeedbackStatus(item.id, 'reviewed');
+        renderFeedbackView();
+      });
+      actions.append(revBtn);
+    }
+
+    if (item.status !== 'resolved') {
+      const resBtn = document.createElement('button');
+      resBtn.type = 'button';
+      resBtn.className = 'admin-btn admin-btn--primary admin-btn--sm';
+      resBtn.textContent = 'Mark Resolved';
+      resBtn.addEventListener('click', () => {
+        updateFeedbackStatus(item.id, 'resolved');
+        renderFeedbackView();
+      });
+      actions.append(resBtn);
+    }
+
+    if (isAdmin()) {
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'admin-btn admin-btn--danger-outline admin-btn--sm';
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', () => {
+        deleteFeedbackEntry(item.id);
+        renderFeedbackView();
+        showToast('Feedback entry removed.');
+      });
+      actions.append(delBtn);
+    }
+
+    card.append(top, msg, actions);
+    frag.append(card);
+  });
+
+  listEl.replaceChildren(frag);
+}
+
+document.querySelectorAll('#feedback-status-filters [data-fb-status]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeFeedbackStatusFilter = btn.dataset.fbStatus || 'all';
+    document.querySelectorAll('#feedback-status-filters [data-fb-status]').forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+    });
+    renderFeedbackView();
+  });
+});
+
+document.getElementById('admin-feedback-search')?.addEventListener('input', renderFeedbackView);
+
+window.addEventListener('storage', (event) => {
+  if (event.key === 'wi_cms_feedback_v1') {
+    renderFeedbackView();
+  }
+});
+
+function renderAnalyticsView() {
+  const marketsBody = document.getElementById('admin-analytics-markets-body');
+  const benchBody = document.getElementById('admin-analytics-benchmark-body');
+  const nfInt = new Intl.NumberFormat('en-US');
+  const nfDec = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const nfUsd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  if (marketsBody) {
+    const totals = MARKETS_DATA.map((m) => m.arrivals2026.reduce((a, v) => a + (typeof v === 'number' ? v : 0), 0));
+    const grandTotal = totals.reduce((a, b) => a + b, 0);
+    const frag = document.createDocumentFragment();
+
+    MARKETS_DATA.forEach((m, idx) => {
+      const ytd = totals[idx];
+      const share = grandTotal > 0 ? ((ytd / grandTotal) * 100).toFixed(1) : '0.0';
+      let peakVal = -1;
+      let peakIdx = 0;
+      m.arrivals2026.forEach((v, i) => {
+        if (typeof v === 'number' && v > peakVal) {
+          peakVal = v;
+          peakIdx = i;
+        }
+      });
+
+      const tr = document.createElement('tr');
+      const cells = [
+        { text: m.name, cls: 'month-cell' },
+        { text: nfInt.format(ytd), cls: 'num total-cell' },
+        { text: `${share}%`, cls: 'num' },
+        { text: `${MONTHS_2026[peakIdx].short} (${nfInt.format(peakVal)})`, cls: 'num' },
+        { text: `${nfDec.format(m.los2025)} days`, cls: 'num' },
+        { text: nfUsd.format(m.aspa2025), cls: 'num' },
+      ];
+      cells.forEach((c) => {
+        const td = document.createElement('td');
+        td.className = c.cls;
+        td.textContent = c.text;
+        tr.append(td);
+      });
+      frag.append(tr);
+    });
+    marketsBody.replaceChildren(frag);
+  }
+
+  if (benchBody) {
+    const frag = document.createDocumentFragment();
+    COMPETITOR_BENCHMARK_AU.forEach((row) => {
+      const tr = document.createElement('tr');
+      if (row.country === 'Indonesia') tr.className = 'is-highlighted';
+      const cells = [
+        { text: row.country, cls: 'month-cell' },
+        { text: nfInt.format(row.y2025), cls: 'num' },
+        { text: nfInt.format(row.y2026), cls: 'num total-cell' },
+        { text: row.period2026, cls: 'num' },
+      ];
+      cells.forEach((c) => {
+        const td = document.createElement('td');
+        td.className = c.cls;
+        td.textContent = c.text;
+        tr.append(td);
+      });
+      frag.append(tr);
+    });
+    benchBody.replaceChildren(frag);
+  }
 }
 
 const existingSession = readSession();
