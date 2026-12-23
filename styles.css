@@ -4728,32 +4728,67 @@ button.cal-day:hover:not(.is-selected) {
 .about-connect-card {
   display: grid;
   grid-template-columns: 1fr;
-  align-items: center;
+  align-items: stretch;
   gap: clamp(1.75rem, 3.5vw, 3rem);
   padding: clamp(1.75rem, 3.5vw, 2.75rem);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(147, 197, 253, 0.2);
   border-radius: var(--radius-xl);
-  background-color: var(--color-surface-subtle);
-  box-shadow: var(--shadow-card);
+  background:
+    radial-gradient(ellipse 64% 92% at 88% 22%, rgba(29, 78, 174, 0.42) 0%, rgba(16, 40, 92, 0.16) 54%, transparent 100%),
+    linear-gradient(135deg, #061538 0%, #091d4a 48%, #071940 100%);
+  color: #ffffff;
+  box-shadow: 0 22px 44px -18px rgba(4, 12, 32, 0.45);
 }
 
 @media (min-width: 52rem) {
   .about-connect-card {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   }
+
+  .about-connect-actions {
+    margin-block-start: auto;
+    padding-block-start: 0.4rem;
+  }
+}
+
+.about-connect-media {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  max-block-size: 12.5rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-sky-50);
+}
+
+.about-connect-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 
 .about-connect-copy {
-  display: grid;
-  gap: 0.85rem;
-  justify-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding-block: 0.35rem;
+}
+
+.about-connect-copy .eyebrow {
+  color: #93c5fd;
+}
+
+.about-connect-copy .eyebrow-line {
+  background-color: rgba(147, 197, 253, 0.45);
 }
 
 .about-connect-copy h2 {
   margin: 0;
   font-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
   line-height: 1.18;
-  color: var(--color-navy-900);
+  color: #ffffff;
 }
 
 .about-connect-copy p {
@@ -4761,7 +4796,30 @@ button.cal-day:hover:not(.is-selected) {
   max-inline-size: 34rem;
   font-size: 0.8rem;
   line-height: 1.65;
-  color: var(--color-text-secondary);
+  color: rgba(226, 238, 255, 0.85);
+}
+
+.about-connect-actions .btn--navy {
+  background: #ffffff;
+  color: var(--color-navy-900);
+  box-shadow: 0 8px 24px rgba(4, 12, 32, 0.3);
+}
+
+.about-connect-actions .btn--navy:hover {
+  background: var(--color-sky-50);
+}
+
+.about-connect-actions .btn--white-elevated {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(186, 214, 255, 0.35);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.about-connect-actions .btn--white-elevated:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
 }
 
 .about-connect-actions {
@@ -4811,6 +4869,50 @@ button.cal-day:hover:not(.is-selected) {
   padding-block-start: 0.55rem;
   border-block-start: 1px solid var(--color-border);
   color: var(--color-text-muted);
+}
+
+.about-regional-emails {
+  margin-block-start: 1rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.about-regional-emails h4 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dm-accent-link, var(--color-royal-700));
+}
+
+.about-regional-emails dl {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.about-regional-emails dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dm-heading, var(--color-navy-900));
+}
+
+.about-regional-emails dd {
+  margin: 0.08rem 0 0;
+  font-size: 0.76rem;
+}
+
+.about-regional-emails dd a {
+  color: var(--dm-accent-link, var(--color-royal-700));
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.about-regional-emails dd a:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -7367,6 +7469,7 @@ button.cal-day:hover:not(.is-selected) {
 .popover-list button,
 .eyebrow,
 .btn--outline,
+.section h1,
 .section h2,
 .archipelago-pin,
 .archipelago-results-title,
@@ -7401,7 +7504,6 @@ button.cal-day:hover:not(.is-selected) {
 .function-card h3,
 .org-name,
 .org-division-pill,
-.about-connect-copy h2,
 .about-office-box .office-unit,
 .search-dialog,
 .search-results a,
@@ -7438,6 +7540,7 @@ button.cal-day:hover:not(.is-selected) {
 .section-link,
 .text-link,
 .news-link,
+.inline-source-link,
 .org-role,
 .org-lead-role,
 .admin-eyebrow,
@@ -7462,6 +7565,7 @@ button.cal-day:hover:not(.is-selected) {
 .region-section h2,
 .region-section .eyebrow,
 .newsletter-card h2,
+.about-connect-copy h2,
 .newsletter-card .eyebrow,
 .experience-pillar--dark h2,
 .experience-pillar--dark .eyebrow,
@@ -7650,7 +7754,8 @@ button.cal-day:hover:not(.is-selected) {
   border-block-start: 1px solid rgba(173, 206, 255, 0.2);
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .newsletter-card {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .newsletter-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .about-connect-card {
   background: linear-gradient(135deg, #1b3d7a 0%, #132b57 100%);
   border: 1px solid rgba(173, 206, 255, 0.24);
 }
