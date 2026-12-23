@@ -161,6 +161,16 @@
 
     <!-- Left Navigation Sidebar -->
     <aside class="admin-sidebar" id="admin-sidebar" aria-label="Dashboard navigation">
+      <!-- Mobile-Only Drawer Header (< 58rem only) -->
+      <div class="admin-mobile-drawer-head">
+        <span class="admin-mobile-drawer-title">CMS Menu</span>
+        <button class="admin-mobile-drawer-close" id="admin-sidebar-close" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
       <!-- Primary Left Sidebar Menu -->
       <nav class="admin-sidebar-nav" aria-label="Workspace sections">
         <p class="admin-nav-label">Workspace</p>
@@ -230,6 +240,14 @@
           <span class="admin-nav-text">Feedback</span>
           <span class="admin-nav-badge admin-nav-badge--alert" id="nav-count-feedback" hidden>0</span>
         </button>
+      </nav>
+
+      <!-- Mobile-Only Live Preview Quick Links (< 48rem only, when topbar preview nav is hidden) -->
+      <nav class="admin-mobile-preview" aria-label="Mobile live preview links">
+        <p class="admin-nav-label">Live Site</p>
+        <a class="admin-nav-link" href="./" target="_blank" rel="noopener noreferrer">Home Page <span aria-hidden="true">↗</span></a>
+        <a class="admin-nav-link" href="event" target="_blank" rel="noopener noreferrer">Events Directory <span aria-hidden="true">↗</span></a>
+        <a class="admin-nav-link" href="news" target="_blank" rel="noopener noreferrer">News Directory <span aria-hidden="true">↗</span></a>
       </nav>
 
       <!-- Sidebar Footer Actions -->
@@ -479,7 +497,6 @@
           <div class="admin-panel">
             <div class="admin-panel-head">
               <h2>4-Market Performance Matrix (2026 YTD &amp; 2025 Quality)</h2>
-              <a class="admin-link-btn" href="data" target="_blank" rel="noopener noreferrer">Open Public /data ↗</a>
             </div>
             <div class="data-table-scroll">
               <table class="data-table">

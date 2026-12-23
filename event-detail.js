@@ -190,6 +190,59 @@ function renderEventDetail() {
     sidebarCalendarLink.href = `./?date=${event.calendarIso}#event-calendar`;
   }
 
+  // Dedicated Mobile Quick-Summary & Register Bar (below title, hidden on desktop >= 56rem)
+  if (titleEl) {
+    let quickBar = document.getElementById('event-mobile-quickbar');
+    if (!quickBar) {
+      quickBar = document.createElement('div');
+      quickBar.id = 'event-mobile-quickbar';
+      quickBar.className = 'event-mobile-quickbar';
+      titleEl.after(quickBar);
+    }
+
+    const metaWrap = document.createElement('div');
+    metaWrap.className = 'event-mobile-quick-meta';
+
+    const dateRow = document.createElement('p');
+    dateRow.className = 'event-mobile-quick-row';
+    dateRow.append(createCalendarSvg(), document.createTextNode(t(event.dateRange)));
+
+    const locRow = document.createElement('p');
+    locRow.className = 'event-mobile-quick-row';
+    locRow.append(createPinSvg(), document.createTextNode(t(event.location)));
+
+    const statusBadge = document.createElement('span');
+    statusBadge.className = `event-reg-status event-reg-status--${regInfo.status} event-mobile-reg-pill`;
+    const dot = document.createElement('span');
+    dot.className = 'event-reg-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    statusBadge.append(dot, document.createTextNode(regInfo.label));
+
+    metaWrap.append(dateRow, locRow, statusBadge);
+
+    if (regInfo.isOpen) {
+      const mobileCta = document.createElement('a');
+      mobileCta.className = 'btn btn--navy event-register-btn event-mobile-register-cta';
+      const ctaText = document.createElement('span');
+      ctaText.textContent = regInfo.buttonLabel;
+      mobileCta.append(ctaText);
+      if (event.registerUrl) {
+        mobileCta.href = event.registerUrl;
+        mobileCta.target = '_blank';
+        mobileCta.rel = 'noopener noreferrer';
+      } else {
+        mobileCta.href = `mailto:marketing2@indonesia.travel?subject=${encodeURIComponent(`Registration Inquiry: ${event.title}`)}`;
+      }
+      quickBar.replaceChildren(metaWrap, mobileCta);
+    } else {
+      const calLink = document.createElement('a');
+      calLink.className = 'btn btn--outline event-mobile-register-cta';
+      calLink.href = `./?date=${event.calendarIso}#event-calendar`;
+      calLink.textContent = t('View on Event Calendar');
+      quickBar.replaceChildren(metaWrap, calLink);
+    }
+  }
+
   // Related Upcoming Events (3 other events, starting with the next chronological ones)
   const relatedGrid = document.getElementById('related-events-grid');
   if (relatedGrid) {

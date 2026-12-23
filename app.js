@@ -83,6 +83,21 @@ if (siteHeader && headerInner && siteMenu) {
     if (menuButton) {
       menuButton.setAttribute('aria-expanded', String(isOpen));
     }
+    if (!siteHeader.classList.contains('is-wide')) {
+      if (isOpen) {
+        // Auto-expand active dropdown group on mobile so current subpage is immediately visible
+        siteMenu.querySelectorAll('.nav-dropdown').forEach((dd) => {
+          const hasActiveChild = Boolean(dd.querySelector('a[aria-current="page"]'));
+          const trigger = dd.querySelector('.nav-dropdown-trigger');
+          const menu = dd.querySelector('.nav-dropdown-menu');
+          dd.classList.toggle('is-open', hasActiveChild);
+          if (trigger) trigger.setAttribute('aria-expanded', String(hasActiveChild));
+          if (menu) menu.hidden = !hasActiveChild;
+        });
+      } else {
+        closeAllNavDropdowns();
+      }
+    }
     syncHeaderPopoverState();
   });
 
@@ -97,7 +112,8 @@ if (siteHeader && headerInner && siteMenu) {
 
 function syncHeaderScrollState() {
   if (!siteHeader) return;
-  siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+  const top = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  siteHeader.classList.toggle('is-scrolled', top > 12);
 }
 
 function syncHeaderPopoverState() {
@@ -116,6 +132,7 @@ function syncHeaderPopoverState() {
 if (siteHeader) {
   syncHeaderScrollState();
   window.addEventListener('scroll', syncHeaderScrollState, { passive: true });
+  document.addEventListener('scroll', syncHeaderScrollState, { capture: true, passive: true });
 }
 
 /* Primary Nav Dropdown (About -> About Us & Feedback) */
@@ -1671,7 +1688,15 @@ if (mapStage && mapResults && mapDestGrid) {
 
   const regionPaths = new Map();
   const regionPins = new Map();
+  const regionMobilePills = new Map();
   let activeRegionId = null;
+
+  // Dedicated Mobile Quick-Select Island Pill Strip (< 48rem only via CSS)
+  const mobilePillsBar = document.createElement('div');
+  mobilePillsBar.className = 'archipelago-mobile-pills';
+  mobilePillsBar.setAttribute('role', 'group');
+  mobilePillsBar.setAttribute('aria-label', 'Quick select Indonesian region');
+  mapStage.before(mobilePillsBar);
 
   function renderDestinations(region) {
     if (mapRegionTitle) mapRegionTitle.textContent = t(region.name);
@@ -1723,6 +1748,9 @@ if (mapStage && mapResults && mapDestGrid) {
       const pinBtn = regionPins.get(region.id);
       const label = pinBtn?.querySelector('.archipelago-pin-label');
       if (label) label.textContent = t(region.name);
+      const pillBtn = regionMobilePills.get(region.id);
+      const pillLabel = pillBtn?.querySelector('.archipelago-mobile-pill-label');
+      if (pillLabel) pillLabel.textContent = t(region.name);
     }
     if (activeRegionId) {
       const activeRegion = INDONESIA_MAP.regions.find((r) => r.id === activeRegionId);
@@ -1739,6 +1767,10 @@ if (mapStage && mapResults && mapDestGrid) {
     for (const pin of regionPins.values()) {
       pin.classList.remove('is-active');
       pin.setAttribute('aria-pressed', 'false');
+    }
+    for (const pill of regionMobilePills.values()) {
+      pill.classList.remove('is-active');
+      pill.setAttribute('aria-pressed', 'false');
     }
     mapResults.hidden = true;
     mapDestGrid.replaceChildren();
@@ -1759,6 +1791,11 @@ if (mapStage && mapResults && mapDestGrid) {
       const isSelected = id === regionId;
       pin.classList.toggle('is-active', isSelected);
       pin.setAttribute('aria-pressed', String(isSelected));
+    }
+    for (const [id, pill] of regionMobilePills.entries()) {
+      const isSelected = id === regionId;
+      pill.classList.toggle('is-active', isSelected);
+      pill.setAttribute('aria-pressed', String(isSelected));
     }
 
     renderDestinations(region);
@@ -1821,6 +1858,28 @@ if (mapStage && mapResults && mapDestGrid) {
 
     pinsLayer.append(pinBtn);
     regionPins.set(region.id, pinBtn);
+
+    const mobilePill = document.createElement('button');
+    mobilePill.type = 'button';
+    mobilePill.className = 'archipelago-mobile-pill';
+    mobilePill.setAttribute('aria-pressed', 'false');
+    const pillIcon = document.createElement('span');
+    pillIcon.className = 'archipelago-mobile-pill-icon';
+    pillIcon.setAttribute('aria-hidden', 'true');
+    pillIcon.append(createPinSvg(12));
+    const pillText = document.createElement('span');
+    pillText.className = 'archipelago-mobile-pill-label';
+    pillText.textContent = t(region.name);
+    mobilePill.append(pillIcon, pillText);
+    mobilePill.addEventListener('click', () => {
+      if (activeRegionId === region.id) {
+        clearRegionSelection();
+      } else {
+        selectRegion(region.id);
+      }
+    });
+    mobilePillsBar.append(mobilePill);
+    regionMobilePills.set(region.id, mobilePill);
   }
 
   mapStage.replaceChildren(svg, pinsLayer);
@@ -2074,6 +2133,106 @@ window.addEventListener('wi:langchange', () => {
   renderHighlights();
   syncNavbarLayout(true);
 });
+
+/* ==========================================================================
+   11. Dedicated Mobile Bottom Navigation Dock (Public Pages < 760px Only)
+   ========================================================================== */
+function initMobileBottomNav() {
+  if (!siteHeader || document.getElementById('mobile-bottom-nav')) return;
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const lastSeg = (rawPath.split('/').pop() || 'index').replace(/\.html$/, '');
+  const activeKey =
+    lastSeg === '' || lastSeg === 'index' || lastSeg === 'manca'
+      ? 'home'
+      : lastSeg === 'event' || lastSeg === 'event-detail'
+        ? 'events'
+        : lastSeg === 'experience' || lastSeg === 'documentation'
+          ? 'experience'
+          : lastSeg === 'news'
+            ? 'news'
+            : '';
+
+  const items = [
+    {
+      key: 'home',
+      href: './',
+      labelKey: 'Home',
+      paths: ['M3 8.5L10 3L17 8.5V16.2A1.3 1.3 0 0 1 15.7 17.5H4.3A1.3 1.3 0 0 1 3 16.2V8.5Z', 'M7.5 17.5V11.5H12.5V17.5'],
+    },
+    {
+      key: 'events',
+      href: 'event',
+      labelKey: 'Events',
+      paths: ['M3.5 5.5A1.5 1.5 0 0 1 5 4H15A1.5 1.5 0 0 1 16.5 5.5V15.5A1.5 1.5 0 0 1 15 17H5A1.5 1.5 0 0 1 3.5 15.5V5.5Z', 'M3.5 8.2H16.5M6.8 2.5V5.2M13.2 2.5V5.2'],
+    },
+    {
+      key: 'experience',
+      href: 'experience',
+      labelKey: 'Experience',
+      paths: ['M10 2.5L12.1 7.6L17.5 8.1L13.4 11.7L14.6 17L10 14.2L5.4 17L6.6 11.7L2.5 8.1L7.9 7.6L10 2.5Z'],
+    },
+    {
+      key: 'news',
+      href: 'news',
+      labelKey: 'News',
+      paths: ['M4 4.5H13.5A1.5 1.5 0 0 1 15 6V15.5A1.5 1.5 0 0 0 16.5 14V7.5H15', 'M4 4.5V15A1.5 1.5 0 0 0 5.5 16.5H15.2', 'M6.8 8H12.2M6.8 11H12.2M6.8 13.8H10.2'],
+    },
+  ];
+
+  const nav = document.createElement('nav');
+  nav.id = 'mobile-bottom-nav';
+  nav.className = 'mobile-bottom-nav';
+  nav.setAttribute('aria-label', 'Mobile quick navigation');
+
+  const labelSpans = [];
+
+  for (const item of items) {
+    const link = document.createElement('a');
+    link.className = 'mobile-bottom-link';
+    link.href = item.href;
+    if (item.key === activeKey) {
+      link.classList.add('is-active');
+      link.setAttribute('aria-current', 'page');
+    }
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('width', '19');
+    svg.setAttribute('height', '19');
+    svg.setAttribute('aria-hidden', 'true');
+
+    for (const d of item.paths) {
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', 'currentColor');
+      p.setAttribute('stroke-width', '1.65');
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('stroke-linejoin', 'round');
+      svg.append(p);
+    }
+
+    const span = document.createElement('span');
+    span.className = 'mobile-bottom-label';
+    span.textContent = t(item.shortLabel || item.labelKey);
+    labelSpans.push({ span, key: item.shortLabel || item.labelKey });
+
+    link.append(svg, span);
+    nav.append(link);
+  }
+
+  document.body.append(nav);
+
+  window.addEventListener('wi:langchange', () => {
+    for (const entry of labelSpans) {
+      entry.span.textContent = t(entry.key);
+    }
+  });
+}
+
+initMobileBottomNav();
 
 // Initialize saved language (defaults to English 'EN')
 initI18n();

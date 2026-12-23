@@ -238,6 +238,7 @@ logoutBtn?.addEventListener('click', () => {
 const sidebarEl = document.getElementById('admin-sidebar');
 const sidebarToggleBtn = document.getElementById('admin-sidebar-toggle');
 const sidebarBackdrop = document.getElementById('admin-sidebar-backdrop');
+const sidebarCloseBtn = document.getElementById('admin-sidebar-close');
 const mobileTitleEl = document.getElementById('admin-mobile-title');
 const navButtons = document.querySelectorAll('.admin-nav-item[data-nav]');
 const viewsMap = {
@@ -286,6 +287,12 @@ sidebarToggleBtn?.addEventListener('click', () => {
 });
 
 sidebarBackdrop?.addEventListener('click', closeMobileSidebar);
+sidebarCloseBtn?.addEventListener('click', closeMobileSidebar);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && sidebarEl?.classList.contains('is-open')) {
+    closeMobileSidebar();
+  }
+});
 
 function switchView(viewName) {
   if (viewName === 'moderators' && !isAdmin()) return;
