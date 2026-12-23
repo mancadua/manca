@@ -2306,8 +2306,29 @@ button {
 
 @media (min-width: 56rem) {
   .markets-grid {
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    max-inline-size: 48rem;
   }
+
+  .markets-grid > li {
+    grid-column: span 2;
+  }
+
+  .markets-grid > li.market-card-item--taiwan {
+    grid-column: 4 / span 2;
+  }
+
+  .markets-grid > li.market-card-item--more {
+    grid-column: 6 / span 2;
+  }
+}
+
+.flag-icon--teto {
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
 }
 
 .market-card {
